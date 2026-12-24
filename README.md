@@ -3,15 +3,11 @@
 **Adrien Portier**
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/directed-polymers-fluctuations.pdf)
-[![Dimension one PDF](https://img.shields.io/badge/Dimension%20one-PDF-b31b1b.svg)](paper/kpz-dimension-one.pdf)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 The free energy of a directed polymer typically grows linearly with time. How large are its fluctuations around that growth? The full manuscript gives a power-law improvement over the diffusive variance bound $O(t)$ for a class of continuous-space polymers in every dimension. For the one-dimensional KPZ equation with a flat initial condition and spatially smooth noise, it gives a variance upper bound with an exponent arbitrarily close to the predicted $2/3$.
 
-| Manuscript | Files |
-| :--- | :--- |
-| *The KPZ equation in dimension one with spatially smooth noise* (24 December 2026 working note) | [PDF](paper/kpz-dimension-one.pdf) · [LaTeX](paper/kpz-dimension-one.tex) |
-| *Fluctuation bounds for directed polymers and the KPZ equation in every dimension* | [PDF](paper/directed-polymers-fluctuations.pdf) · [LaTeX](paper/directed-polymers-fluctuations.tex) |
+[Manuscript PDF](paper/directed-polymers-fluctuations.pdf) · [LaTeX source](paper/directed-polymers-fluctuations.tex)
 
 A directed polymer is a random path reweighted by the exponential of the energy it collects along its trajectory in a random environment. The partition function is the average of these weights over the original path measure. Its logarithm, with a temperature factor, is the free energy. For the Brownian polymer in a Gaussian environment that is white in time and smooth in space, the Feynman–Kac and Cole–Hopf formulas identify the free energy as a spatial process with the KPZ height for flat initial data.
 
@@ -19,7 +15,7 @@ A directed polymer is a random path reweighted by the exponential of the energy 
 
 ### Dimension one
 
-Let $h$ be the solution of the KPZ equation on $\mathbb{R}$ with $h(0,\cdot)=0$ and Gaussian noise that is white in time and smoothed in space by a smooth, compactly supported kernel. Theorem 1 of the working note and Theorem 1.1 of the full manuscript give, for every $p\ge 1$ and $\delta>0$,
+Let $h$ be the solution of the KPZ equation on $\mathbb{R}$ with $h(0,\cdot)=0$ and Gaussian noise that is white in time and smoothed in space by a smooth, compactly supported kernel. Theorem 1.1 of the manuscript gives, for every $p\ge 1$ and $\delta>0$,
 
 $$
 \bigl\|h(t,x)-\mathbb{E}h(t,x)\bigr\|_{L^p}\le C_{p,\delta}\,t^{1/3+\delta},\qquad t\ge 1,\quad x\in\mathbb{R}.
@@ -59,7 +55,7 @@ Theorem 1.4 extends the concentration bound to flat initial data and gives a bou
 
 ![Simulated variance of the KPZ height and three reference growth rates](assets/variance-bounds-dimension-one.png)
 
-> Figure 1 of the full manuscript. The circles show simulated values of $\operatorname{Var} h(t,0)/t$ with two standard errors. The three lines show the shapes of the variance bounds $t$, $t/\log t$ (for lattice polymers), and $t^{2/3}$ (the dimension-one upper bound with the arbitrarily small exponent omitted). Each prefactor is fitted to the simulated values. The simulation illustrates the different growth rates.
+> Figure 1 of the full manuscript. The circles show simulated values of Var <i>h</i>(<i>t</i>, 0)/<i>t</i> with two standard errors. The three lines show the shapes of the variance bounds $t$, $t/\log t$ (for lattice polymers), and $t^{2/3}$ (the dimension-one upper bound with the arbitrarily small exponent omitted). Each prefactor is fitted to the simulated values. The simulation illustrates the different growth rates.
 
 ## Reproduce the checks
 
@@ -79,11 +75,10 @@ for seed in 1 2 3 4 5 6; do python simulate_kpz.py "$seed" "block$seed.npz"; don
 python simulate_kpz.py average block1.npz block2.npz block3.npz block4.npz block5.npz block6.npz
 ```
 
-## Build the manuscripts
+## Build the manuscript
 
 ```sh
 cd paper
-latexmk -pdf kpz-dimension-one.tex
 latexmk -pdf directed-polymers-fluctuations.tex
 ```
 
