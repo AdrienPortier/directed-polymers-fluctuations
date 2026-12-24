@@ -11,81 +11,90 @@ The free energy of a directed polymer typically grows linearly with time. How la
 
 ## From directed polymers to the KPZ equation
 
-### 1. A directed polymer on a small grid
+### A Brownian path in a random environment
 
-Place a random number, called a weight, on each site of a grid. A walker starts at the origin. At each unit of time it moves one step forward, and one step up or down. It collects the weights of the sites that it visits, and the sum of these weights is the energy of its path. The grid of weights is the environment, and the path is a directed polymer: *directed* because it always moves forward in time. The name comes from physics, where such a path models a long molecule stretched in one direction through a medium with impurities.
+Fix a realization of a smooth, bounded potential $V(t,x)$ and an observation point $(t,x)$. Let $B$ be Brownian motion starting at $x$, with variance $\nu$ per unit time and generator $(\nu/2)\partial_{xx}$. We trace paths backward from the observation point, so $B_s$ is the position at physical time $t-s$. Along a fixed path, the weight $w_s$ accumulates according to the ordinary differential equation
 
-Every path is possible. Its probability under the polymer measure is its original walk probability multiplied by a factor proportional to $e^{\beta H}$, where $H$ is its energy. The number $\beta\ge0$ is called the inverse temperature. At $\beta=0$ all paths are equally likely; for large $\beta$ the paths of large energy dominate.
+$$
+\frac{\mathrm{d}w_s}{\mathrm{d}s}=\frac{V(t-s,B_s)}{\nu}\,w_s,\qquad w_0=1.
+$$
+
+Its terminal value is $w_t=\exp(H_t/\nu)$, where $H_t=\int_0^t V(t-s,B_s)\,\mathrm{d}s$ is the energy collected along the path. Write $\mathbb{P}_x$ for the Brownian path law and $\mathbb{E}_x$ for expectation under that law. The partition function $Z(t,x)$ and the polymer measure $\mathbb{Q}_{t,x}$ are
+
+$$
+Z(t,x)=\mathbb{E}_x[w_t],\qquad
+\frac{\mathrm{d}\mathbb{Q}_{t,x}}{\mathrm{d}\mathbb{P}_x}=\frac{w_t}{Z(t,x)}.
+$$
+
+The expectation in $Z$ is over paths with the environment held fixed. Varying the environment makes $Z$ a random field. The energy $H_t$ belongs to a single path, while the free energy $h(t,x)=\nu\log Z(t,x)$ summarizes the weighted ensemble of paths.
+
+### Feynman–Kac and Cole–Hopf
+
+The Feynman–Kac formula identifies $Z$ with the bounded solution of the heat equation with potential and flat initial data.
+
+$$
+\partial_t Z = \frac{\nu}{2}\partial_{xx}Z+\frac{V}{\nu}Z,
+\qquad Z(0,x)=1.
+$$
+
+To see the representation, apply Itô's formula to $w_s Z(t-s,B_s)$. Its drift vanishes by the equation. For a bounded solution and bounded $V$ on a finite time interval the product is a martingale. Its values at $s=0$ and $s=t$ give $Z(t,x)$ and $w_t$, respectively, so taking expectations recovers the partition function.
+
+Now use $Z=e^{h/\nu}$. Differentiation gives
+
+$$
+\frac{\partial_{xx}Z}{Z}
+=\frac{\partial_{xx}h}{\nu}+\frac{(\partial_xh)^2}{\nu^2},
+\qquad
+\partial_t h=\frac{\nu}{2}\partial_{xx}h+\frac12(\partial_xh)^2+V.
+$$
+
+This is the Cole–Hopf relation. The Brownian diffusion term produces both the smoothing term and the squared slope in the equation for the free energy.
+
+In the paper the Gaussian forcing is white in time and smoothed in space by a kernel $\varphi$. The time integral along a Brownian path is then a stochastic integral. The paper uses the Stratonovich form of the multiplicative heat equation. In Itô form its drift includes the additional term $\|\varphi\|_2^2 Z/(2\nu^2)$. This term cancels the quadratic-variation correction when Itô's formula is applied to $\nu\log Z$.
+
+### Reading the polymer measure on a grid
+
+A walker starts at the origin and goes one step forward in time and one step up or down. Each visited site contributes its weight to the path energy $H$. For three steps the reference walk assigns probability $1/8$ to each of its eight paths. The polymer reweights them by $e^{\beta H}$, where $\beta=1/\nu$ is the inverse temperature.
 
 ![A polymer of three steps, computed by hand](assets/polymer-tiny-example.png)
 
-> Made for this page. (a) Weights on the sites that a path of three steps can reach. The eight paths start at the origin; the thick one has the largest energy, $1+2+1=4$. (b) The energy of each path, the sum of the weights that it visits, and its probability under the polymer measure for $\beta=1$, which is proportional to $e^H$.
-
-### 2. The partition function and the free energy
-
-The partition function $Z$ is the average of $e^{\beta H}$ over all paths, each path of the walk being counted with its probability, here $1/8$. The free energy is its logarithm, $A=\log Z$. The example below uses $\beta=1$.
+> The thick path has energy $1+2+1=4$. The table shows the energy and polymer probability of each path when $\beta=1$. The partition function is the sum of the eight exponential weights divided by eight.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/eq-tiny-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/eq-tiny-light.svg">
-    <img alt="Partition function and free energy of the small example" src="assets/eq-tiny-light.svg">
+    <img alt="Partition function and free energy of the small grid example" src="assets/eq-tiny-light.svg">
   </picture>
 </p>
 
-The free energy is a softened maximum of the energies. It always lies between $\beta$ times the average energy of the paths, here $1.5$, and $\beta$ times the largest energy, here $4$. At $\beta=0$ it equals $0$, and as $\beta$ grows, $A/\beta$ tends to the largest energy. It measures how much a random environment can offer to a path that is free to choose its route.
-
-In a continuous-space model the walk is replaced by Brownian motion $B$ in $\mathbb{R}^d$. A random field $\omega(t,x)$ replaces the grid of weights, and the energy is integrated along the path.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-partition-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/eq-partition-light.svg">
-    <img alt="Partition function and free energy of a directed polymer" src="assets/eq-partition-light.svg">
-  </picture>
-</p>
-
-The expression for $Z_t$ is a Feynman–Kac expectation, with $\beta\omega$ as the random potential.
-
-On a large grid, the temperature changes the picture.
+At $\nu=1$ the free energy in this example is $\log Z$. Jensen's inequality puts it above the average path energy $1.5$, and the largest energy $4$ bounds it from above. With the reference walk held fixed, lowering the temperature shifts probability toward paths with larger energy.
 
 ![Paths of a directed polymer at two temperatures](assets/polymer-paths.png)
 
-> Made for this page, with simulated values that enter no proof. The same model on a grid of length $80$, with independent standard normal weights (darker squares have larger weights). Eight paths are drawn exactly from the polymer measure in the same environment. (a) At high temperature the environment hardly matters, and the paths look like random walks. (b) At low temperature the paths gather along routes of large total weight.
+> Eight paths drawn from the polymer measure in the same environment of independent standard normal weights. At high temperature the paths resemble samples from the reference walk. At low temperature they gather along routes of high total weight.
 
-### 3. The KPZ equation as a model of random growth
+### Why physicists read the free energy as height
 
-Now let the endpoint vary. Write $Z(t,x)$ for the partition function of the paths that end at the position $x$ at time $t$, and $h(t,x)=\log Z(t,x)$ for their free energy. For each $t$, the function $x\mapsto h(t,x)$ is a profile, like the height of a surface. As $t$ grows, this profile rises and becomes rough.
+At a fixed time $t$, the function $x\mapsto h(t,x)$ is the height profile of a growing interface. The smoothing term spreads a peak to its neighbors, and the noise perturbs the local growth. To see the geometric meaning of the squared slope, consider an interface moving in its normal direction at constant speed $v$. Its vertical speed at fixed $x$ is $v\sqrt{1+(\partial_x h)^2}$. After subtracting the flat growth speed $v$, the leading small-slope term is $(v/2)(\partial_x h)^2$. This gives the same slope dependence as the Brownian calculation.
 
 ![The free energy as a growing interface](assets/kpz-interface.png)
 
-> Made for this page, with simulated values that enter no proof. A lattice polymer with steps $-1$, $0$, or $+1$, standard normal weights, $\beta=1$, a flat start $Z(0,x)=1$, and $500$ sites on a circle. (a) The profiles $x\mapsto\log Z(t,x)$ at four times: the height grows linearly. (b) The same profiles minus their average over $x$: the roughness also grows, much more slowly than the height. Its standard deviation over $x$ is $2.2$ at $t=25$ and $8.5$ at $t=1600$.
+> A simulated lattice polymer starts from a flat profile on a circle with 500 sites. Panel (a) shows profiles at four times. Panel (b) subtracts each profile's spatial mean to make the growth of its roughness visible.
 
-Rough interfaces of this kind appear in many growth phenomena, for instance the front of a burning sheet of paper or the edge of a bacterial colony. Kardar, Parisi, and Zhang (1986) proposed the following equation to model this type of growth.
+### The fluctuation question
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-kpz-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/eq-kpz-light.svg">
-    <img alt="The Kardar-Parisi-Zhang equation" src="assets/eq-kpz-light.svg">
-  </picture>
-</p>
+Fix $t$ and $x$, then resample the environment. How large is the variation of $h(t,x)$ across realizations? Along a fixed path with independent contributions of equal variance, the standard deviation grows like $t^{1/2}$. In the one-dimensional KPZ model, the predicted fluctuation scale is $t^{1/3}$. Theorem 1.1 gives a bound of order $t^{1/3+\delta}$ for every $\delta>0$. The figure above shows roughness across positions in one realization, while the theorem controls fluctuations at one position across realizations.
 
-The first term smooths the profile by spreading a peak to its neighbors. The second term accounts for growth along the normal to the surface, which makes the vertical growth rate depend on the slope. The third term adds random forcing. For the Brownian polymer in the manuscript, the Feynman–Kac formula relates its partition function to the stochastic heat equation. The Cole–Hopf transform $h=\nu\log Z$, in the normalization of the manuscript, gives the KPZ height. Theorem 1.1 and Corollary 1.5 treat noise that is white in time and smooth in space.
+### Invariance under shears
 
-### 4. How large are the fluctuations?
-
-The free energy grows linearly, $A_t\approx\lambda t$. The manuscript studies the size of the fluctuations around this growth. For a fixed path receiving independent contributions of equal variance at each step, the variance grows like $t$, and the standard deviation like $t^{1/2}$. The polymer free energy averages over paths whose weights depend on the same environment. In dimension one, KPZ universality predicts variance of order $t^{2/3}$ and standard deviation of order $t^{1/3}$. The results below give a bound for one-dimensional KPZ with spatially smooth noise and a separate bound for continuous-space polymers in every dimension.
-
-### 5. Invariance under shears
-
-A shear moves each time slice sideways in proportion to time: the point $(t,x)$ goes to $(t,x-vt)$. It turns a straight segment of slope $v$ into a horizontal one.
+A shear moves each time slice sideways in proportion to time. The point $(t,x)$ goes to $(t,x-vt)$, turning a segment of slope $v$ into a horizontal one.
 
 ![Invariance under shears](assets/shear-invariance.png)
 
-> Made for this page. (a) An environment made of random points with a uniform density (a Poisson cloud), and a segment of slope $v=0.6$. (b) The same points after the shear $(t,x)\mapsto(t,x-vt)$: the segment becomes horizontal, and the cloud is again a Poisson cloud with the same density. The two pictures have the same distribution.
+> The same homogeneous Poisson cloud before and after the shear. The segment changes slope, and the cloud has the same distribution in both coordinate systems.
 
-A shear preserves area, so it leaves the law of the homogeneous Poisson cloud unchanged. For Gaussian noise that is white in time and stationary in space, translating each time slice preserves the law as well. In the models covered by the manuscript, shearing a Brownian bridge straightens the segment joining its endpoints. This leaves the distribution of the point-to-point free energy unchanged, so it depends only on the elapsed time. The proof uses this symmetry in the role played by rotation invariance in the work of Armstrong and Bou-Rabee (2026) on first-passage percolation.
+A shear preserves area and therefore the law of a homogeneous Poisson cloud. For Gaussian noise that is white in time and stationary in space, translating each time slice also preserves its law. In the models covered by the manuscript, shearing a Brownian bridge straightens the segment joining its endpoints. The law of the point-to-point free energy therefore depends only on the elapsed time. The proof in every dimension uses this symmetry in the role played by rotation invariance in the work of Armstrong and Bou-Rabee on first-passage percolation.
 
 ## Results
 
