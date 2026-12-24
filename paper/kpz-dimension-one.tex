@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black!70!blue,citecolor=black!70!blue,urlcolor=black!70!blue,pdfauthor={Adrien Portier}}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\EE}{\mathrm{E}}
+\newcommand{\Q}{\mathrm{Q}}
+\newcommand{\bb}{\mathrm{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\defeq}{\triangleq}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Fb}{\overline F}
+
+\title{The KPZ equation in dimension one with spatially smooth noise:\\ fluctuations of order at most $t^{1/3+\delta}$}
+\author{Working note, not yet reviewed}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Statement}
+
+Let $\nu>0$, let $\varphi$ be a smooth function on $\R$ supported in $[-1,1]$, let $\xi$ be a Gaussian white noise on $\R\times\R$, and let $h$ be the solution of the KPZ equation
+\begin{equation}\label{eq:kpz}
+\partial_th=\frac\nu2\,\partial_x^2h+\frac12(\partial_xh)^2+\xi^\varphi,\qquad h(0,\cdot)=0,\qquad \xi^\varphi(t,x)\defeq\int_\R\varphi(x-z)\,\xi(t,dz),
+\end{equation}
+defined by the Cole--Hopf transformation. The noise is white in time and smooth in space. No stationary measure of~\eqref{eq:kpz} is known explicitly for such a noise.
+
+\begin{theorem}\label{thm:main}
+For all $\delta>0$ and $p\ge1$ there exists a constant $C<\infty$, depending only on $\delta$, $p$, $\nu$, and $\varphi$, such that for all $t\ge1$ and $x\in\R$,
+\[
+\EE\big[\abs{h(t,x)-\EE[h(t,x)]}^p\big]^{1/p}\le C\,t^{1/3+\delta}.
+\]
+In particular $\Var h(t,x)\le C\,t^{2/3+2\delta}$. Moreover, there exists $C<\infty$, depending only on $\nu$ and $\varphi$, such that for all $t\ge2$ and all $x,y\in\R$ with $\abs{x-y}\le t$,
+\[
+\EE\big[(h(t,x)-h(t,y))^2\big]\le e^{C\sqrt{\log t}}\,\abs{x-y}.
+\]
+\end{theorem}
+
+For a path $\gamma$ on $[0,t]$, set $H(\gamma)\defeq\int_{[0,t]\times\R}\varphi(\gamma(s)-z)\,\xi(ds,dz)$. For a fixed path, $H(\gamma)$ is a centered Gaussian variable, and
+\begin{equation}\label{eq:cov}
+\Cov(H(\gamma),H(\gamma'))=\int_0^t\Phi(\gamma(s)-\gamma'(s))\,ds,\qquad\Phi(r)\defeq\int_\R\varphi(r+z)\varphi(z)\,dz .
+\end{equation}
+The function $\Phi$ is smooth, even, and supported in $[-2,2]$. Let $\bb_a$ denote expectation for a Brownian motion $\gamma$ with variance $\nu$ per unit time and $\gamma(0)=a$. Define
+\[
+Z(a)\defeq\bb_a\big[e^{H(\gamma)/\nu}\big],\qquad F(a)\defeq\nu\log Z(a),\qquad\Q_a[Y]\defeq\frac{\bb_a[Y(\gamma)\,e^{H(\gamma)/\nu}]}{Z(a)} .
+\]
+By the Feynman--Kac formula and the invariance of $\xi$ under time reversal, the processes $h(t,\cdot)$ and $F$ have the same distribution. It is therefore enough to study $F$. The process $F$ is stationary in $a$. Set $\Fb(a)\defeq F(a)-\EE[F(a)]$. The constants $C$, $c>0$ below depend only on $\nu$, $\varphi$, and the parameters indicated, and may change from line to line.
+
+\paragraph{Idea of the proof.} The derivative of $\ell\mapsto\EE[(F(0)-F(\ell))^2]$ is the expected time that two polymers in the same environment, started at $0$ and at $\ell$, spend close to each other before they meet, weighted by $-2\Phi'$. In dimension one the two polymers cannot cross without meeting, and they meet for the first time only once. This bounds the derivative by a factor $t^{o(1)}$. Hence $F(0)-F(\ell)$ has variance at most $t^{o(1)}\ell$. If $\ell$ exceeds the transverse displacement of the polymer, $F(0)$ and $F(\ell)$ are almost independent, so that $\Var F\le t^{o(1)}\ell$. The transverse displacement is itself controlled by the fluctuations of $F$, through $\ell^2/t\approx(\Var F)^{1/2}$. Solving the two relations gives $\ell\approx t^{2/3}$ and $\Var F\approx t^{2/3}$. The scheme that deduces the fluctuation scale from a linear bound on the spatial increments is the one of the draft~\cite{Armstrong} on planar first-passage percolation. The bound on the increments is obtained here in a different way.
+
+\paragraph{An elementary inequality.} Let $\pi$ be a probability measure on paths, possibly random, and let $H_\ast(\gamma)$ be, conditionally on $\pi$, a centered Gaussian family with $\Var(H_\ast(\gamma)\mid\pi)\le\sigma^2$. For every measurable $Y\ge0$, possibly depending on the noise,
+\begin{equation}\label{eq:trick}
+\EE\bigg[\frac{\pi[e^{H_\ast}Y]}{\pi[e^{H_\ast}]}\bigg]\le e^{3\sigma^2}\,\EE\big[\pi[Y^4]\big]^{1/4}.
+\end{equation}
+Indeed $1/\pi[e^{H_\ast}]\le\pi[e^{-H_\ast}]$ by Jensen's inequality, and two applications of the Cauchy--Schwarz inequality bound the left-hand side by
+\[
+\EE\big[\pi[e^{2H_\ast}Y^2]\big]^{1/2}\,\EE\big[\pi[e^{-2H_\ast}]\big]^{1/2}\le\EE\big[\pi[e^{4H_\ast}]\big]^{1/4}\,\EE\big[\pi[Y^4]\big]^{1/4}\,e^{\sigma^2}=e^{3\sigma^2}\,\EE\big[\pi[Y^4]\big]^{1/4}.
+\] The value of the constant $3$ plays no role below.
+
+\section{Two exact identities}
+
+For $a<b$ define
+\[
+J(a,b)\defeq-\int_0^t\Q_a\otimes\Q_b\big[\Phi'(\gamma'(s)-\gamma(s))\big]\,ds,
+\]
+where $\gamma$ has distribution $\Q_a$, $\gamma'$ has distribution $\Q_b$, and the two paths are independent given the noise.
+
+\begin{lemma}\label{lem:ibp}
+Let $\Psi$ be a polynomial, and set $G(\ell)\defeq\EE[(\Psi(\Fb(0))-\Psi(\Fb(\ell)))^2]$. Then $G(0)=0$, and for all $\ell>0$,
+\[
+G'(\ell)=2\,\EE\big[\Psi'(\Fb(0))\,\Psi'(\Fb(\ell))\,J(0,\ell)\big].
+\]
+\end{lemma}
+
+\begin{proof}
+Differentiating $F(a)=\nu\log\bb_0[e^{H(a+\gamma)/\nu}]$ gives $F'(a)=\Q_a[H'(\gamma)]$, where $H'(\gamma)\defeq\int\varphi'(\gamma(s)-z)\,\xi(ds,dz)$. By~\eqref{eq:cov}, $\Cov(H'(\gamma),H(\tilde\gamma))=\int_0^t\Phi'(\gamma(s)-\tilde\gamma(s))\,ds$. For $a<b$ write
+\[
+\partial_a\EE[\Psi(\Fb(a))\Psi(\Fb(b))]=\bb_a\,\EE\Big[H'(\gamma)\,\Psi'(\Fb(a))\Psi(\Fb(b))\,\frac{e^{H(\gamma)/\nu}}{Z(a)}\Big],
+\]
+and integrate by parts with respect to the Gaussian variable $H'(\gamma)$. Four terms appear.
+\begin{itemize}[itemsep=.2em]
+\item The derivative of $e^{H(\gamma)/\nu}$ gives a multiple of $\Phi'(0)=0$.
+\item The derivative of $1/Z(a)$ gives $-\nu^{-1}\EE[\Psi'(\Fb(a))\Psi(\Fb(b))\int_0^t\Q_a\otimes\Q_a[\Phi'(\gamma(s)-\tilde\gamma(s))]\,ds]$. It vanishes because $\Phi'$ is odd and $\gamma$, $\tilde\gamma$ are exchangeable.
+\item The derivative of $\Psi'(\Fb(a))$ gives a term with the same factor $\Q_a\otimes\Q_a[\Phi'(\gamma(s)-\tilde\gamma(s))]$, which vanishes for the same reason.
+\item The derivative of $\Psi(\Fb(b))$ gives $\EE[\Psi'(\Fb(a))\Psi'(\Fb(b))\int_0^t\Q_a\otimes\Q_b[\Phi'(\gamma(s)-\gamma'(s))]\,ds]=\EE[\Psi'(\Fb(a))\Psi'(\Fb(b))J(a,b)]$.
+\end{itemize}
+By stationarity, $\EE[\Psi(\Fb(a))\Psi(\Fb(b))]$ is a function $k(b-a)$, so $k'(\ell)=-\EE[\Psi'(\Fb(0))\Psi'(\Fb(\ell))J(0,\ell)]$. Since $G=2\EE[\Psi(\Fb(0))^2]-2k$, the claim follows. All variables involved have finite moments of every order, which justifies the differentiation and the integration by parts.
+\end{proof}
+
+Fix $a<b$. For $0<s<t$, let $\alpha_s$ and $\beta_s$ be the densities of $\gamma(s)$ under $\Q_a$ and $\Q_b$. They are smooth and positive. Let $p_s(a,x)$ be the density at $x$ of the measure $\bb_a[e^{H_{0,s}(\gamma)/\nu};\gamma(s)\in dx]$, and let $U_s(x)\defeq\bb_{s,x}[e^{H_{s,t}(\gamma)/\nu}]$, where $H_{r,s}$ is the energy accumulated on $[r,s]$. Then $\alpha_s=p_s(a,\cdot)U_s/Z(a)$ and $\beta_s=p_s(b,\cdot)U_s/Z(b)$.
+
+\begin{lemma}\label{lem:flux}
+Almost surely, for almost every $s\in\mathopen]0,t[$, the function $\alpha_s/\beta_s$ is nonincreasing. Consequently
+\[
+w_s\defeq\alpha_s\beta_s'-\alpha_s'\beta_s\ge0,\qquad D_s(x,y)\defeq\alpha_s(x)\beta_s(y)-\alpha_s(y)\beta_s(x)\ge0\quad(x<y).
+\]
+Moreover, almost surely, $\displaystyle\nu\int_0^t\int_\R w_s(x)\,dx\,ds\le2$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that the noise is replaced by a potential $V$ that is smooth in time and space and grows at most logarithmically in space.\par\emph{Monotonicity.} Let $x<y$. A path from $a$ to $y$ and a path from $b$ to $x$ must meet, since $a<b$ and $x<y$. Exchanging the two paths after their first meeting time preserves the product of the Brownian measures and the total energy, and maps these pairs onto the pairs of paths from $a$ to $x$ and from $b$ to $y$ that meet. Hence $p_s(a,y)\,p_s(b,x)\le p_s(a,x)\,p_s(b,y)$, so $\alpha_s/\beta_s$ is nonincreasing. The signs of $D_s$ and $w_s=-\beta_s^2(\alpha_s/\beta_s)'$ follow.
+
+\emph{Total flux.} We have $\partial_sp=\frac\nu2p''+\frac1\nu Vp$ and $-\partial_sU=\frac\nu2U''+\frac1\nu VU$, so
+\[
+\partial_s\alpha_s=\frac\nu2\bigg(\frac{p_s(a,\cdot)'U_s-p_s(a,\cdot)U_s'}{Z(a)}\bigg)',
+\]
+and the same identity holds for $\beta_s$ with $b$ in place of $a$. Let $\mathcal A_s(x)\defeq\int_{-\infty}^x\alpha_s$. An integration by parts gives
+\[
+\partial_s\int_\R\mathcal A_s\beta_s\,dx=\frac\nu2\int_\R\frac{U_s^2\,\big(p_s(a,\cdot)'p_s(b,\cdot)-p_s(a,\cdot)p_s(b,\cdot)'\big)}{Z(a)Z(b)}\,dx=-\frac\nu2\int_\R w_s\,dx .
+\]
+Since $\int\mathcal A_s\beta_s$ is a probability, integrating over $s\in\mathopen]0,t[$ yields $\frac\nu2\int_0^t\int w_s\le1$.\par\emph{White noise in time.} Apply the previous steps to the potentials $V^\varsigma$ obtained by convolution of $\xi^\varphi$ in time with a smooth kernel of width $\varsigma$. For each fixed path, the corresponding energies converge in $L^2$ to $H(\gamma)$ as $\varsigma\to0$, and their variances are at most $\Phi(0)t$. Therefore $p$, $U$, $Z$, $p'$, and $U'$ converge in probability at each $(s,x)$, and along a subsequence almost surely for almost every $(s,x)$. The monotonicity passes to the limit. Since $w_s\ge0$, Fatou's lemma preserves the bound on the total flux.
+\end{proof}
+
+Since $\Phi'$ is odd, the definition of $J$ and Lemma~\ref{lem:flux} give
+\begin{equation}\label{eq:JD}
+\begin{split}
+J(a,b)&=-\int_0^t\iint_{x<y}D_s(x,y)\,\Phi'(y-x)\,dx\,dy\,ds,\\
+\abs{J(a,b)}&\le\norm{\Phi'}_\infty\int_0^t\iint_{x<y<x+2}D_s(x,y)\,dx\,dy\,ds .
+\end{split}
+\end{equation}
+
+\begin{remark}
+If the noise is also white in space, $\Phi$ is a Dirac mass, and~\eqref{eq:JD} reduces to $J(a,b)=\frac12\int_0^t\int w_s\,dx\,ds$, which is $1/(2\nu)$ times the quenched probability that the two polymers meet before time $t$. Such an identity is known for the O'Connell--Yor polymer~\cite{RSZZ}, whose authors were inspired by the integration by parts of Gu and Quastel for the KPZ equation~\cite{GuQuastel}. For a smooth noise, $D_s(x,y)$ has to be compared with $w_s$ at distance up to $2$ from the diagonal. This is the purpose of the next section.
+\end{remark}
+
+\section{Comparison near the diagonal}
+
+\begin{lemma}\label{lem:osc}
+For every $A\ge1$ there exists $C_A<\infty$ such that the following holds for all $t\ge2$, $s\in[1,t-1]$, and $b\in[0,t]$. With probability at least $1-C_At^{-A}$, for all $y\in[-t^3,t^3]$ with $\beta_s(y)\ge t^{-A}$ and all $x$ with $\abs{x-y}\le2$,
+\[
+\abs{\log\beta_s(x)-\log\beta_s(y)}\le C_A\sqrt{\log t}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $f\defeq\log\beta_s$. Let $\Q^x$ be the measure $\Q_b$ conditioned on $\gamma(s)=x$, let $\eta(r)\defeq(1-\abs{r-s})_+$, and for a path $\gamma$ with $\gamma(s)=x$ set
+\[
+H'_\eta(\gamma)\defeq\int\eta(r)\varphi'(\gamma(r)-z)\,\xi(dr,dz),\qquad X_j(\gamma)\defeq H(\gamma+j\eta)-H(\gamma)-jH'_\eta(\gamma).
+\]
+
+\emph{Step 1: a lower bound on increments.} The map $\gamma\mapsto\gamma+j\eta$ sends paths with $\gamma(s)=x$ to paths with $\gamma(s)=x+j$. Since $\int\eta'^2=2$, the Cameron--Martin formula gives
+\begin{equation}\label{eq:shift}
+\frac{\beta_s(x+j)}{\beta_s(x)}=\Q^x\Big[\exp\Big(jL-\frac{j^2}\nu+\frac{X_j}\nu\Big)\Big],\qquad L\defeq\frac1\nu\big(H'_\eta(\gamma)-2x+\gamma(s-1)+\gamma(s+1)\big).
+\end{equation}
+Hence $f'(x)=\Q^x[L]$, and Jensen's inequality yields
+\begin{equation}\label{eq:lower}
+f(x+j)-f(x)\ge jf'(x)-\frac{j^2}\nu-\frac1\nu\Q^x\big[\abs{X_j}\big].
+\end{equation}
+For a fixed path, Taylor's formula gives $\Var X_j(\gamma)\le Cv_j^2$ with $v_j\defeq\min\{j^2,1+\abs j\}$. Let $\pi$ be the measure $\Q^x$ computed without the noise of the time slab $[s-1,s+1]$. It is independent of that noise, and $\Q^x[Y]=\pi[e^{H_{s-1,s+1}/\nu}Y]/\pi[e^{H_{s-1,s+1}/\nu}]$. By~\eqref{eq:trick} and Jensen's inequality, for all $\mu\ge0$, $x$, and $j\neq0$,
+\begin{equation}\label{eq:tail}
+\EE\exp\big(\mu\,\Q^x[\abs{X_j}]/v_j\big)\le Ce^{C\mu^2},\qquad\text{so that}\qquad\PP\big(\Q^x[\abs{X_j}]\ge mv_j\big)\le Ce^{-cm^2}\quad(m\ge0).
+\end{equation}
+
+\emph{Step 2: the slope at a given point.} Let $\Lambda\ge1$, and let $x$ be fixed. We claim that there is $C_1$ such that, for every $K\ge1$, with probability at least $1-Ce^{-cK\Lambda}$,
+\begin{equation}\label{eq:slope}
+f(x)\ge-2\Lambda\quad\Longrightarrow\quad\abs{f'(x)}\le C_1K\sqrt\Lambda .
+\end{equation}
+Put $R\defeq\sqrt\Lambda$. By convexity, \eqref{eq:tail} holds for $\int_R^{R+1}\Q^x[\abs{X_j}]v_j^{-1}\,dj$ in place of $\Q^x[\abs{X_j}]/v_j$, so this integral is at most $K\sqrt\Lambda$ outside an event of probability $Ce^{-cK^2\Lambda}$. Since $\int\beta_s=1$, Jensen's inequality for the average over $j\in[R,R+1]$ and~\eqref{eq:lower} give
+\[
+0\ge\log\int_R^{R+1}\beta_s(x+j)\,dj\ge f(x)+\big(R+\tfrac12\big)f'(x)-\frac{(R+1)^2}\nu-\frac{(R+2)K\sqrt\Lambda}\nu .
+\]
+If $f(x)\ge-2\Lambda$, this gives $f'(x)\le C_1K\Lambda/R=C_1K\sqrt\Lambda$. The interval $[-R-1,-R]$ gives the opposite bound.
+
+\emph{Step 3: a polynomial bound on the slope.} We show that there is an absolute constant $C_0$ with $\EE[\sup_{\abs x\le t^3+3}\abs{f'(x)}]\le Ct^{C_0}$. Differentiating the logarithm of~\eqref{eq:shift} twice at $j=0$ gives
+\[
+f''(x)=-\frac2\nu+\frac1\nu\Q^x\Big[\int\eta^2\varphi''(\gamma(r)-z)\,\xi(dr,dz)\Big]+\Var_{\Q^x}(L).
+\]
+By~\eqref{eq:trick} applied as in Step 1, the second term and $\Q^x[H'_\eta(\gamma)^2]$ have bounded expectation. For $Y\defeq2x-\gamma(s-1)-\gamma(s+1)$, apply~\eqref{eq:trick} to the whole noise, with $\pi$ the Brownian measure started at $b$ and conditioned on $\gamma(s)=x$, and $\sigma^2=\Phi(0)t/\nu^2$. Under this measure, $Y$ is Gaussian with variance at most $C$ and mean at most $\abs{x-b}/s\le Ct^3$ in absolute value. For a small constant $\theta>0$, it follows that $\EE\,\Q^x[e^{\theta Y^2}]\le e^{Ct^6}$, and Jensen's inequality gives $\EE\,\Q^x[Y^2]\le Ct^6$. Hence $\EE\abs{f'(0)}+\EE\int_{\abs x\le t^3+3}\abs{f''(x)}\,dx\le Ct^{9}$, which proves the claim.
+
+\emph{Step 4: conclusion.} Let $\Lambda\defeq A\log t$, which we may assume to be larger than any given constant, by increasing $C_A$. Set $N\defeq C_0+A$ and $\epsilon\defeq t^{-N}$. By Step 3 and Markov's inequality, $\abs{f'}\le t^N$ on $[-t^3-3,t^3+3]$ with probability at least $1-Ct^{-A}$. The number of points of $\epsilon\Z$ in this interval is at most $Ct^{N+3}$. By~\eqref{eq:tail} and~\eqref{eq:slope} with $K$ large enough depending on $A$ and $N$, with probability at least $1-Ct^{-A}$, every such point $z$ satisfies~\eqref{eq:slope} and $\Q^z[\abs{X_{\pm\epsilon}}]\le K\sqrt\Lambda\,\epsilon^2$. On the intersection of these events, let $f(y)\ge-\Lambda$ with $\abs y\le t^3$, and let $z_0,z_1,\dots$ be consecutive points of $\epsilon\Z$ starting at distance at most $\epsilon$ from $y$ and moving in one direction over a distance at most $2+\epsilon$. Then $\abs{f(z_0)-f(y)}\le1$. If $f(z_i)\ge-2\Lambda$, then~\eqref{eq:lower} and~\eqref{eq:slope} give
+\[
+f(z_{i+1})\ge f(z_i)-C\epsilon\sqrt\Lambda ,
+\]
+where $C$ depends on $A$. Since there are at most $3/\epsilon$ steps, induction on $i$ gives $f(z_i)\ge-\Lambda-1-C\sqrt\Lambda\ge-2\Lambda$ for all $i$. The same inequality with the roles of $z_i$ and $z_{i+1}$ exchanged gives $f(z_i)\ge f(z_{i+1})-C\epsilon\sqrt\Lambda$. Hence $\abs{f(z_i)-f(y)}\le1+C\sqrt\Lambda$ for all $i$. Every $x$ with $\abs{x-y}\le2$ lies within $\epsilon$ of some $z_i$, and $\abs{f'}\le\epsilon^{-1}$, so the proof is complete.
+\end{proof}
+
+\begin{proposition}\label{prop:J}
+For every $A\ge1$ there exists $C_A<\infty$ such that for all $t\ge2$ and $0\le a<b\le t$,
+\[
+\abs{J(a,b)}\le e^{C_A\sqrt{\log t}}+\mathcal E,\qquad0\le\mathcal E\le C_At,\qquad\EE[\mathcal E]\le C_At^{-A}.
+\]
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:JD}, the times $s\in[0,1]\cup[t-1,t]$ contribute at most $C$. Let $s\in[1,t-1]$, let $\mathcal G_s$ be the event of Lemma~\ref{lem:osc} with $A+2$ in place of $A$, and let $x<y<x+2$. Put $\rho\defeq\alpha_s/\beta_s$. If $\mathcal G_s$ holds, $\abs y\le t^3$, and $\beta_s(y)\ge t^{-A-2}$, then $\beta_s(x)\beta_s(y)\le e^{4C\sqrt{\log t}}\beta_s(z)^2$ for all $z\in[x,y]$, and therefore
+\[
+D_s(x,y)=\beta_s(x)\beta_s(y)\int_x^y\abs{\rho'(z)}\,dz\le e^{4C\sqrt{\log t}}\int_x^y\beta_s(z)^2\abs{\rho'(z)}\,dz=e^{4C\sqrt{\log t}}\int_x^yw_s(z)\,dz .
+\]
+Integrating over $x<y<x+2$ gives at most $2e^{4C\sqrt{\log t}}\int w_s$, whose integral over $s$ is at most $4\nu^{-1}e^{4C\sqrt{\log t}}$ by Lemma~\ref{lem:flux}. The pairs with $\beta_s(y)<t^{-A-2}$ contribute at most $2t^{-A-2}$ at each time, because $D_s(x,y)\le\alpha_s(x)\beta_s(y)$ and $\int\alpha_s=1$. The pairs with $\abs y>t^3$ contribute at most $\Q_b(\abs{\gamma(s)}>t^3)$, whose expectation is at most $Ct^{-A-2}$. Indeed, by~\eqref{eq:trick}, this expectation is at most $e^{Ct}$ times a power of the Brownian probability of the same event, which is at most $2e^{-ct^5}$. Finally, on the complement of $\mathcal G_s$ the contribution is at most $1$, and this event has probability at most $Ct^{-A-2}$. Integrating over $s$ gives the claim.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\emph{Increments.} Lemma~\ref{lem:ibp} with $\Psi(u)=u$ and Proposition~\ref{prop:J} give, for $0\le\ell\le t$,
+\[
+\EE[(F(0)-F(\ell))^2]=2\int_0^\ell\EE[J(0,\ell')]\,d\ell'\le e^{C\sqrt{\log t}}\,\ell .
+\]
+This is the second statement of the theorem.
+
+\emph{A bootstrap.} We say that the exponent $\kappa$ is admissible if for every $q\ge1$ there is $C_q<\infty$ with $\EE[\abs{\Fb(0)}^q]^{1/q}\le C_qt^\kappa$ for all $t\ge2$. The exponent $1/2$ is admissible: the Malliavin derivative of $F(0)$ has squared norm $\int_0^t\Q_0\otimes\Q_0[\Phi(\gamma(s)-\tilde\gamma(s))]\,ds\le\Phi(0)t$, and Gaussian concentration applies. We prove that if $\kappa\in[1/3,1/2]$ is admissible, then
+\begin{equation}\label{eq:boot}
+\kappa'\defeq\frac{1+\kappa}4+\delta'\quad\text{is admissible for every }\delta'\in\mathopen]0,1/10] .
+\end{equation}
+The map $\kappa\mapsto(1+\kappa)/4+\delta'$ is a contraction of ratio $1/4$ with fixed point $1/3+4\delta'/3$. A finite number of iterations started at $1/2$ thus gives an admissible exponent smaller than $1/3+2\delta'$. This proves the first statement of the theorem for $t\ge2$, and the case $1\le t\le2$ is contained in the admissibility of $1/2$ on bounded time intervals.
+
+Let $\kappa$ be admissible, and set
+\[
+\ell\defeq t^{(1+\kappa)/2+\delta'}\le t,\qquad m\defeq\ell/2-2 .
+\]
+We may assume that $t$ is large.
+
+\emph{Step 1: transverse displacement.} We show that for every $A$,
+\begin{equation}\label{eq:loc}
+\EE\,\Q_0\Big(\max_{0\le s\le t}\abs{\gamma(s)}>m\Big)\le C_At^{-A}.
+\end{equation}
+Let $0<s\le t$, $\theta\defeq m/(2\nu s)$, and $c(r)\defeq\nu\theta\min\{r,s\}$. By the Cameron--Martin formula,
+\[
+\Q_0\big[e^{\theta\gamma(s)}\big]=\frac{\bb_0[e^{H(\gamma)/\nu+\theta\gamma(s)}]}{Z(0)}=\exp\Big(\frac{\nu\theta^2s}2+\frac{\widetilde F-F(0)}\nu\Big),\qquad\widetilde F\defeq\nu\log\bb_0\big[e^{H(\gamma+c)/\nu}\big].
+\]
+Since $\xi$ is white in time and stationary in space, the shear $(r,z)\mapsto(r,z-c(r))$ preserves its distribution. Hence $\widetilde F$ has the same distribution as $F(0)$, and in particular the same mean. Markov's inequality gives
+\[
+\Q_0(\gamma(s)\ge m/2)\le\exp\Big(-\frac{m^2}{8\nu s}+\frac{\widetilde F-F(0)}\nu\Big).
+\]
+If $\widetilde F-F(0)\le m^2/(16t)$, the right-hand side is at most $\exp(-m^2/(16\nu t))$, which is smaller than any power of $t$. The complementary event has probability at most $2\PP(\abs{\Fb(0)}\ge m^2/(32t))$. Since $m^2/t\ge ct^{\kappa+2\delta'}$ and $\kappa$ is admissible, this probability is at most $C_qt^{-2\delta'q}$ for every $q$. The same bound holds for $-\gamma(s)$. We apply it to $s=t$ and to all integers $s\in[1,t]$. Between two consecutive such times, $\gamma$ is the sum of the linear interpolation and of a bridge. In the measure $\Q_0$ computed without the noise of this time slab, the bridge is a Brownian bridge, so~\eqref{eq:trick} bounds by $Ce^{-cm^2}$ the expected $\Q_0$-probability that it exceeds $m/2$. This proves~\eqref{eq:loc}.
+
+\emph{Step 2: decorrelation.} Let $F_\ast(a)\defeq\nu\log\bb_a[e^{H(\gamma)/\nu};\max_s\abs{\gamma(s)-a}\le m]$. This variable depends only on the noise in $[0,t]\times[a-m-1,a+m+1]$. Since $\ell>2m+2$, the variables $F_\ast(0)$ and $F_\ast(\ell)$ are independent, and they have the same distribution. Moreover $F(0)-F_\ast(0)=-\nu\log q$ with $q\defeq\Q_0(\max_s\abs{\gamma(s)}\le m)$. On $\{q\ge1/2\}$ we have $0\le-\log q\le2(1-q)$. The event $\{q<1/2\}$ has probability at most $C_At^{-A}$ by~\eqref{eq:loc}. By Jensen's inequality and $m\ge\sqrt t$, the variable $F_\ast(0)$ is bounded below by $-C$ plus a Gaussian variable of variance at most $\Phi(0)t$, so all moments of $F(0)-F_\ast(0)$ are bounded by powers of $t$. H\"older's inequality gives $\EE[(F(0)-F_\ast(0))^q]\le C_{A,q}t^{-A}$ for all $A$ and $q$. Consequently, for every integer $p\ge1$ and large $t$,
+\begin{equation}\label{eq:decor}
+\Big|\EE\big[\Fb(0)^p\,\Fb(\ell)^p\big]-\EE\big[\Fb(0)^p\big]^2\Big|\le1 .
+\end{equation}
+
+\emph{Step 3: moments.} Let $\mu_{2p}\defeq\EE[\Fb(0)^{2p}]$ and $\mathcal V\defeq t^{\delta'}\ell$. We show by induction on $p$ that $\mu_{2p}\le C_p\mathcal V^p$. Apply Lemma~\ref{lem:ibp} with $\Psi(u)=u^p$. By Proposition~\ref{prop:J}, the Cauchy--Schwarz inequality, and stationarity,
+\[
+G(\ell)\le2p^2\ell\Big(e^{C_A\sqrt{\log t}}\,\mu_{2p-2}+\mu_{4p-4}^{1/2}\,\EE[\mathcal E^2]^{1/2}\Big)\le C_p\mathcal V\mu_{2p-2}+1,
+\]
+because $\EE[\mathcal E^2]\le C_At^{1-A}$, $\mu_{4p-4}\le C_pt^{2p-2}$, and $A$ is arbitrary. Since $G(\ell)=2\mu_{2p}-2\EE[\Fb(0)^p\Fb(\ell)^p]$, \eqref{eq:decor} gives
+\[
+\mu_{2p}\le\EE\big[\Fb(0)^p\big]^2+C_p\mathcal V\mu_{2p-2}+2 .
+\]
+For $p=1$ the first term vanishes and $\mu_0=1$, so $\mu_2\le C\mathcal V$. For $p\ge2$ we have $p\le2p-2$, hence $\EE[\Fb(0)^p]^2\le\mu_{2p-2}^{p/(p-1)}\le C_p\mathcal V^p$ by the induction hypothesis, and $\mu_{2p}\le C_p\mathcal V^p$. It follows that $\EE[\abs{\Fb(0)}^{2p}]^{1/(2p)}\le C_p\mathcal V^{1/2}=C_pt^{(1+\kappa)/4+\delta'}$, which is~\eqref{eq:boot}. \qed
+
+\begin{remark}[Transverse displacement]
+By~\eqref{eq:loc} with $\kappa$ close to $1/3$, for every $\delta>0$ and $A$ the polymer satisfies $\EE\,\Q_0(\max_{0\le s\le t}\abs{\gamma(s)}>t^{2/3+\delta})\le C_{A,\delta}t^{-A}$.
+\end{remark}
+
+\begin{thebibliography}{9}\small
+\bibitem{GuQuastel} Y.~Gu and J.~Quastel, \emph{Integration by parts and invariant measure for KPZ}, arXiv:2409.08465.
+\bibitem{RSZZ} F.~Rassoul-Agha, X.~Shen, R.~Zhang, and G.~Zheng, \emph{Coalescence and fluctuations of O'Connell--Yor polymers via the free-energy correlation profile}, arXiv:2609.02064.
+\bibitem{Armstrong} S.~Armstrong, \emph{Two sources and the fluctuation scale in planar first-passage percolation}, research draft, GitHub repository \texttt{scottnarmstrong/FPP-fluctuations}, December 2026.
+\end{thebibliography}
+
+\end{document}
