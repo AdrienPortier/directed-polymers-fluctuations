@@ -5,7 +5,7 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/directed-polymers-fluctuations.pdf)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-The free energy $A_t$ of a directed polymer of length $t$ in a random environment grows linearly, $A_t\approx\lambda t$. Its fluctuations are expected to be of the order $t^{1/3}$ in dimension one and smaller in higher dimensions, but for most models even a variance of the order $t^{1-\varepsilon}$ had not been proved: for lattice polymers the best general bound is of the order $t/\log t$. The [manuscript](paper/directed-polymers-fluctuations.pdf) proves such a bound in every dimension and for every strength of the disorder, for polymers in $\mathbb{R}^d$ whose environment is invariant in distribution under shears. This repository contains the [LaTeX source](paper/directed-polymers-fluctuations.tex), the simulation behind Figure 1, and numerical checks of some inequalities of the proof.
+The free energy $A_t$ of a directed polymer of length $t$ in a random environment grows linearly, $A_t\approx\lambda t$. Its fluctuations are expected to be of the order $t^{1/3}$ in dimension one and smaller in higher dimensions, but for most models even a variance of the order $t^{1-\varepsilon}$ had not been proved: for lattice polymers the best general bound is of the order $t/\log t$. The [manuscript](paper/directed-polymers-fluctuations.pdf) proves two bounds. In dimension one, for the KPZ equation with a noise that is white in time and smooth in space, the variance is at most of the order $t^{2/3+\delta}$ for every $\delta\gt 0$, which is the predicted exponent up to $\delta$. In every dimension and for every strength of the disorder, the variance is at most of the order $t^{1-\varepsilon}$, for polymers in $\mathbb{R}^d$ whose environment is invariant in distribution under shears. This repository contains the [LaTeX source](paper/directed-polymers-fluctuations.tex), the simulations behind Figures 1 and 2, and numerical checks of some identities and inequalities of the proofs.
 
 ## The objects, from scratch
 
@@ -71,7 +71,7 @@ Rough interfaces of this kind appear in many growth phenomena, for instance the 
   </picture>
 </p>
 
-The first term smooths the profile: a peak spreads to its neighbors. The second term makes the surface grow along its normal direction, so that sloped parts gain height faster. The third term is random noise. For a polymer in a continuous environment, the free energy $h=\log Z$ solves this equation, with a noise given by the environment (Corollary 1.4 of the manuscript treats noise that is white in time and smooth in space).
+The first term smooths the profile: a peak spreads to its neighbors. The second term makes the surface grow along its normal direction, so that sloped parts gain height faster. The third term is random noise. For a polymer in a continuous environment, the free energy $h=\log Z$ solves this equation, with a noise given by the environment (Theorem 1.1 and Corollary 1.5 of the manuscript treat noise that is white in time and smooth in space).
 
 ### 4. What is known about the fluctuations
 
@@ -82,7 +82,10 @@ The free energy grows linearly, $A_t\approx\lambda t$, and the manuscript studie
 - In dimension three and higher at high temperature, the fluctuations of the free energy with a free endpoint stay bounded. In dimension two, and at low temperature in every dimension, the exponent is not known.
 - For general lattice polymers, the best bound on the variance is of the order $t/\log t$ (Alexander and Zygouras 2013), barely below the order $t$ of a fixed path.
 
-The manuscript proves a variance of the order $t^{1-\varepsilon}$, for some $\varepsilon\gt 0$, in every dimension and at every temperature, for polymers in continuous space whose environment is invariant under shears.
+The manuscript proves two upper bounds on the variance.
+
+- In dimension one, for the KPZ equation with a noise that is smooth in space and a flat start, the variance is at most of the order $t^{2/3+\delta}$ for every $\delta\gt 0$. No stationary measure is known explicitly for this noise.
+- In every dimension and at every temperature, the variance is at most of the order $t^{1-\varepsilon}$ for some $\varepsilon\gt 0$, for polymers in continuous space whose environment is invariant under shears. The proof gives no useful value of $\varepsilon$.
 
 ### 5. Invariance under shears
 
@@ -96,7 +99,29 @@ For environments such as a Poisson cloud or a Gaussian noise that is independent
 
 ## Results
 
-The energy of the polymer is independent in time, local in space, and invariant in distribution under shears, and it has an exponential moment (Assumption 1.1). Examples are the Brownian polymer in a Gaussian or Poisson environment and polymers with random kicks. Under this assumption there are constants $\varepsilon\in\\,]0,1[$ and $C\lt \infty$, which depend only on the dimension and on the constants of Assumption 1.1, such that for all integers $t\ge1$ and all endpoints $x,y\in\mathbb{R}^d$
+### Dimension one
+
+Let $h$ be the solution of the KPZ equation in dimension one with a Gaussian noise that is white in time and smooth in space, started from $h(0,\cdot)=0$. For all $x\in\mathbb{R}$,
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-dimension-one-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-dimension-one-light.svg">
+    <img alt="Variance bound for the KPZ equation in dimension one" src="assets/eq-dimension-one-light.svg">
+  </picture>
+</p>
+
+where the constant $C_\delta$ depends only on $\delta$ and on the equation (Theorem 1.1). The same order holds for all moments. The polymer stays within a distance $t^{2/3+\delta}$ of its starting point, up to a probability smaller than any power of $1/t$.
+
+![Orders of the known variance bounds and simulated values in dimension one](assets/variance-bounds-dimension-one.png)
+
+> Figure 1 of the manuscript. Variance of the KPZ height in dimension one, divided by $t$, on logarithmic scales. The circles are simulated values, with bars of two standard errors. The lines show the orders of three upper bounds: $t$ (Gaussian concentration), $t/\log t$ (proved for lattice polymers by Alexander and Zygouras in 2013), and $t^{2/3}$ (Theorem 1.1, up to the factor $t^\delta$, which is omitted here). Each line carries the smallest constant for which it lies above the simulated values; the constants of the theorems are not computed. With these constants, the second line is about $7$ times higher than the third one at $t=10^6$, and about $49$ times higher at $t=10^9$.
+
+The proof writes the variance of $h(t,0)-h(t,\ell)$ with the time that two polymers in the same environment spend close to each other before they meet. In dimension one two polymers cannot cross without meeting, so this variance is at most of the order $\ell$, up to a factor smaller than any power of $t$. Beyond the distance $t^{2/3+\delta}$ the two values are almost independent, which gives the bound.
+
+### Every dimension
+
+The energy of the polymer is independent in time, local in space, and invariant in distribution under shears, and it has an exponential moment (Assumption 1.2). Examples are the Brownian polymer in a Gaussian or Poisson environment and polymers with random kicks. Under this assumption there are constants $\varepsilon\in\\,]0,1[$ and $C\lt \infty$, which depend only on the dimension and on the constants of Assumption 1.2, such that for all integers $t\ge1$ and all endpoints $x,y\in\mathbb{R}^d$
 
 <p align="center">
   <picture>
@@ -110,22 +135,23 @@ Here $A(0,x;t,y)$ is the free energy of the polymers from $(0,x)$ to $(t,y)$, an
 
 | Statement | Bound | Reference |
 | :--- | :--- | :--- |
-| Point-to-point free energy | the bound displayed above | Theorem&nbsp;1.2 |
-| Flat initial condition and transverse displacement | the same bound, and E max<sub><i>τ</i> ≤ <i>t</i></sub> &#124;<i>γ</i>(<i>τ</i>)&#124;<sup>2</sup> ≤ <i>C</i> <i>t</i><sup>(3−<i>ε</i>)/2</sup> | Theorem&nbsp;1.3 |
-| KPZ equation, noise white in time and smooth in space | Var <i>h</i>(<i>t</i>, <i>x</i>) ≤ 2<i>C</i><sup>2</sup><i>t</i><sup>1−<i>ε</i></sup> | Corollary&nbsp;1.4 |
-| Temperature zero, inviscid Burgers equation with random kicks | the bound of Theorem&nbsp;1.2 | Corollary&nbsp;1.5 |
+| KPZ equation in dimension one, noise white in time and smooth in space | Var <i>h</i>(<i>t</i>, <i>x</i>) ≤ <i>C</i><sub><i>δ</i></sub><i>t</i><sup>2/3+<i>δ</i></sup> for every <i>δ</i> &gt; 0 | Theorem&nbsp;1.1 |
+| Point-to-point free energy | the bound displayed above | Theorem&nbsp;1.3 |
+| Flat initial condition and transverse displacement | the same bound, and E max<sub><i>τ</i> ≤ <i>t</i></sub> &#124;<i>γ</i>(<i>τ</i>)&#124;<sup>2</sup> ≤ <i>C</i> <i>t</i><sup>(3−<i>ε</i>)/2</sup> | Theorem&nbsp;1.4 |
+| KPZ equation in every dimension, noise white in time and smooth in space | Var <i>h</i>(<i>t</i>, <i>x</i>) ≤ 2<i>C</i><sup>2</sup><i>t</i><sup>1−<i>ε</i></sup> | Corollary&nbsp;1.5 |
+| Temperature zero, inviscid Burgers equation with random kicks | the bound of Theorem&nbsp;1.3 | Corollary&nbsp;1.6 |
 
 If the energy is bounded in a suitable sense, the constants are uniform for small temperatures, which gives the case of temperature zero.
 
-The method is the induction on scales that Armstrong and Bou-Rabee (2026) developed for first-passage percolation with a rotationally invariant environment. Here the invariance under shears replaces the invariance under rotations. Three points change: there are no geodesics at positive temperature, so the proof works with the polymer measure and compares partition functions with different endpoints; the energies are unbounded, and no concentration inequality is available in advance; and the invariance under shears holds exactly for all slopes.
+The method in every dimension is the induction on scales that Armstrong and Bou-Rabee (2026) developed for first-passage percolation with a rotationally invariant environment. Here the invariance under shears replaces the invariance under rotations. Three points change: there are no geodesics at positive temperature, so the proof works with the polymer measure and compares partition functions with different endpoints; the energies are unbounded, and no concentration inequality is available in advance; and the invariance under shears holds exactly for all slopes.
 
-![Structure of the proof (Figure 2 of the manuscript)](assets/proof-structure.png)
+![Structure of the proofs (Figure 3 of the manuscript)](assets/proof-structure.png)
 
-The proof is an induction on the length: if the bound holds up to the length $N/2$, it holds for $N$ with half of the constant. The polymer is cut into slabs whose free energies are independent. The Efron–Stein inequality alone only reproduces the bound of the previous scale. After an average over translations of the endpoints, each block of noise has a small influence, and the inequality of Benaïm and Rossignol gives an additional factor that tends to zero as the number of slabs grows.
+The proof in every dimension is an induction on the length: if the bound holds up to the length $N/2$, it holds for $N$ with half of the constant. The polymer is cut into slabs whose free energies are independent. The Efron–Stein inequality alone only reproduces the bound of the previous scale. After an average over translations of the endpoints, each block of noise has a small influence, and the inequality of Benaïm and Rossignol gives an additional factor that tends to zero as the number of slabs grows.
 
 ![Slabs and blocks in dimension one](assets/slabs-and-blocks.png)
 
-> Figure 3 of the manuscript (schematic, $d=1$). The horizontal axis is time, and the blocks of each slab have their own offset. The curves are polymers with translated endpoints. A block influences only the polymers that pass near it.
+> Figure 4 of the manuscript (schematic, $d=1$). The horizontal axis is time, and the blocks of each slab have their own offset. The curves are polymers with translated endpoints. A block influences only the polymers that pass near it.
 
 ## Illustration
 
@@ -133,14 +159,16 @@ This figure complements the manuscript. It shows simulated values and is not use
 
 ![Estimated standard deviation of the free energy in dimensions one to three](assets/fluctuations-by-dimension.png)
 
-> Figure 1 of the manuscript. Estimated standard deviation of the free energy with a flat initial condition, for polymers with random kicks of standard deviation $a$, on logarithmic scales; the bars show one standard error. The dashed line has slope $1/2$, which corresponds to a variance of the order $t$. In dimension one the growth agrees with the exponent $1/3$. In dimension two, and in dimension three with strong disorder, the growth is slower. With weak disorder in dimension three the fluctuations stay almost constant.
+> Figure 2 of the manuscript. Estimated standard deviation of the free energy with a flat initial condition, for polymers with random kicks of standard deviation $a$, on logarithmic scales; the bars show one standard error. The dashed line has slope $1/2$, which corresponds to a variance of the order $t$. In dimension one the growth agrees with the exponent $1/3$. In dimension two, and in dimension three with strong disorder, the growth is slower. With weak disorder in dimension three the fluctuations stay almost constant.
 
 ## Reproduce the checks
 
 | Script | What it does |
 | :--- | :--- |
 | [`check_steps.py`](verification/check_steps.py) | Tests some inequalities of the proof on small explicit examples. |
-| [`simulate.py`](verification/simulate.py) | Simulates the polymer with random kicks on a periodic grid and estimates the standard deviation of its free energy. |
+| [`check_identities.py`](verification/check_identities.py) | Tests by simulation the two identities behind the proof in dimension one. |
+| [`simulate_kpz.py`](verification/simulate_kpz.py) | Simulates the KPZ equation in dimension one and estimates the variance of its solution (Figure 1). |
+| [`simulate.py`](verification/simulate.py) | Simulates the polymer with random kicks on a periodic grid and estimates the standard deviation of its free energy (Figure 2). |
 | [`concept_figure.py`](verification/concept_figure.py) | Draws the lattice polymer paths shown on this page. |
 | [`examples_figure.py`](verification/examples_figure.py) | Draws the small example, the growing interface, and the shear shown on this page. |
 
@@ -150,13 +178,16 @@ python -m pip install -r requirements.txt
 python check_steps.py
 python concept_figure.py
 python examples_figure.py
+python check_identities.py 4 700 1 0.1          # time, samples, seed, grid step
+for s in 1 2 3 4 5 6; do python simulate_kpz.py $s block$s.npz; done
+python simulate_kpz.py average block1.npz block2.npz block3.npz block4.npz block5.npz block6.npz
 python simulate.py 1 8192 4096 24 1.0 d1.txt    # dimension, grid size, steps, samples, kick size, output
 python simulate.py 2 512 512 4 2.0 d2.txt
 python simulate.py 3 96 128 3 3.0 d3_strong.txt
 python simulate.py 3 96 128 3 1.0 d3_weak.txt
 ```
 
-The checks run in a few seconds; the four simulations of Figure 1 take much longer.
+The script `check_steps.py` runs in a few seconds. The simulations of Figures 1 and 2 take several minutes or more.
 
 ## Build the manuscript
 

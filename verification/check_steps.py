@@ -82,8 +82,8 @@ def arrays(trials, M=40, R=12):             # E sup_k sum (V_i(k_{i-1},k_i) - |k
     return out
 
 
-print('Lemma 2.3, largest quotient of the two sides (must be <= 1): %.4f' % lemma_br(4000))
-print('Lemma 7.1 (a), largest difference of the two sides (must be <= 0): %.2e' % influence(150))
-print('Lemma 4.2 (a), largest quotient of the two sides (must be <= 1): %.4f' % comparison(150))
+print('Lemma 3.3, largest quotient of the two sides (must be <= 1): %.4f' % lemma_br(4000))
+print('Lemma 8.1 (a), largest difference of the two sides (must be <= 0): %.2e' % influence(150))
+print('Lemma 5.2 (a), largest quotient of the two sides (must be <= 1): %.4f' % comparison(150))
 print('Gibbs variational formula, largest difference (must be <= 0): %.2e' % gibbs(150))
-print('Lemma 2.2, d = 1, expectation divided by M for M = 40 and 160: %.3f %.3f' % tuple(arrays(40)))
+print('Lemma 3.2, d = 1, expectation divided by M for M = 40 and 160: %.3f %.3f' % tuple(arrays(40)))
