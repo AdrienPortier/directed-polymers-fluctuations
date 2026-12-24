@@ -941,17 +941,13 @@ Since $\abs{\zeta_{0,0}}\le\sqrt d\,\ell_t$ and $\varrho\le O_2(C)$, the expecta
 Let $A_t^\nu$ be the free energy for the temperature $\nu$ and the energies $H_i(\gamma)=\omega_i(\gamma(i))$, and let $\lambda_\nu$ be its constant. The constants $\eps$ and $C$ of Theorem~\ref{thm:main} do not depend on $\nu$, and $\abs{\lambda_\nu}\le C$ by Lemma~\ref{lem:crude}. By~\eqref{eq:kick} and the Borel--Cantelli lemma, $\abs{\omega_i(z)}\le C(\omega)\log(2+\abs z)$ for all $z$ and $1\le i\le t$, almost surely. Since the $\omega_i$ are continuous, Laplace's method gives $A_t^\nu\to A_t^0$ almost surely as $\nu\to0$ for every $t$. We choose a sequence $\nu\to0$ along which $\lambda_\nu$ has a limit $\lambda_0$. By Fatou's lemma, \eqref{eq:main} holds for $A_t^0$ with $\lambda_0$ for all $t$. In particular, $\lambda_0=\lim_{t\to\infty}\EE[A_t^0]/t$.
 \end{proof}
 
-\section*{Code and data availability}
+\section*{Declarations}
 
-No data were used. In the folder \texttt{verification}, the program \texttt{simulate.py} computes the values in Figure~\ref{fig:sim}, and \texttt{check\_steps.py} tests some of the inequalities of the proof on small examples. The proofs do not depend on these programs.
+\paragraph{Code and data availability.} No data were used. The manuscript source and the programs \texttt{simulate.py} (computing the values in Figure~\ref{fig:sim}) and \texttt{check\_steps.py} (testing inequalities of the proof on small examples) are available in the folder \texttt{verification} at \url{https://github.com/AdrienPortier/directed-polymers-fluctuations}. The proofs do not depend on these programs.
 
-\section*{Funding}
+\paragraph{Funding.} This work received no external funding.
 
-This work received no external funding.
-
-\section*{Use of AI tools}
-
-An AI assistant (Claude Opus 5.5) assisted with the proofs, the programs, and the text. The final validation of the proofs and of the text is the responsibility of the author.
+\paragraph{Use of AI tools.} An AI assistant (Claude Opus 5.5) assisted with the proofs, the programs, and the text. The final validation of the proofs and of the text is the responsibility of the author.
 
 \begin{thebibliography}{99}\small
 
