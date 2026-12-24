@@ -7,9 +7,96 @@
 
 The free energy $A_t$ of a directed polymer of length $t$ in a random environment grows linearly, $A_t\approx\lambda t$. Its fluctuations are expected to be of the order $t^{1/3}$ in dimension one and smaller in higher dimensions, but for most models even a variance of the order $t^{1-\varepsilon}$ had not been proved: for lattice polymers the best general bound is of the order $t/\log t$. The [manuscript](paper/directed-polymers-fluctuations.pdf) proves such a bound in every dimension and for every strength of the disorder, for polymers in $\mathbb{R}^d$ whose environment is invariant in distribution under shears. This repository contains the [LaTeX source](paper/directed-polymers-fluctuations.tex), the simulation behind Figure 1, and numerical checks of some inequalities of the proof.
 
+## The objects, from scratch
+
+This section explains the objects of the manuscript without assuming any knowledge of statistical physics. It goes from a small example computed by hand to the statement of the main theorem.
+
+### 1. A directed polymer on a small grid
+
+Place a random number, called a weight, on each site of a grid. A walker starts at the origin. At each unit of time it moves one step forward, and one step up or down. It collects the weights of the sites that it visits, and the sum of these weights is the energy of its path. The grid of weights is the environment, and the path is a directed polymer: *directed* because it always moves forward in time. The name comes from physics, where such a path models a long molecule stretched in one direction through a medium with impurities.
+
+The polymer does not simply take the path of largest energy. Every path is possible, and a path with energy $H$ receives a probability proportional to $e^{\beta H}$. The number $\beta\ge0$ is called the inverse temperature. At $\beta=0$ all paths are equally likely; for large $\beta$ the paths of large energy dominate.
+
+![A polymer of three steps, computed by hand](assets/polymer-tiny-example.png)
+
+> Made for this page. (a) Weights on the sites that a path of three steps can reach. The eight paths start at the origin; the thick one has the largest energy, $1+2+1=4$. (b) The energy of each path, the sum of the weights that it visits, and its probability under the polymer measure for $\beta=1$, which is proportional to $e^{\text{energy}}$.
+
+### 2. The partition function and the free energy
+
+The partition function $Z$ is the average of $e^{\beta H}$ over all paths, each path of the walk being counted with its probability, here $1/8$. The free energy is its logarithm, $A=\log Z$. In the example, with $\beta=1$,
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-tiny-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-tiny-light.svg">
+    <img alt="Partition function and free energy of the small example" src="assets/eq-tiny-light.svg">
+  </picture>
+</p>
+
+The free energy is a softened maximum of the energies. It always lies between $\beta$ times the average energy of the paths, here $1.5$, and $\beta$ times the largest energy, here $4$. At $\beta=0$ it equals $0$, and as $\beta$ grows, $A/\beta$ tends to the largest energy. It measures how much a random environment can offer to a path that is free to choose its route.
+
+In the manuscript the walk is a Brownian motion $B$ in $\mathbb{R}^d$, the grid is replaced by a random field $\omega(t,x)$ of time and space, and the sum of the weights becomes an integral:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-partition-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-partition-light.svg">
+    <img alt="Partition function and free energy of a directed polymer" src="assets/eq-partition-light.svg">
+  </picture>
+</p>
+
+For a reader from stochastic calculus, $Z_t$ is a Feynman–Kac expectation with the random potential $\beta\\,\omega$, like the price of a claim under a random interest rate that depends on time and on the position of the underlying.
+
+On a large grid, the temperature changes the picture.
+
+![Paths of a directed polymer at two temperatures](assets/polymer-paths.png)
+
+> Made for this page, with simulated values that enter no proof. The same model on a grid of length $80$, with independent standard normal weights (darker squares have larger weights). Eight paths are drawn exactly from the polymer measure in the same environment. (a) At high temperature the environment hardly matters, and the paths look like random walks. (b) At low temperature the paths gather along routes of large total weight.
+
+### 3. KPZ: a randomly growing interface
+
+Now let the endpoint vary. Write $Z(t,x)$ for the partition function of the paths that end at the position $x$ at time $t$, and $h(t,x)=\log Z(t,x)$ for their free energy. For each $t$, the function $x\mapsto h(t,x)$ is a profile, like the height of a surface. As $t$ grows, this profile rises and becomes rough.
+
+![The free energy as a growing interface](assets/kpz-interface.png)
+
+> Made for this page, with simulated values that enter no proof. A lattice polymer with steps $-1$, $0$, or $+1$, standard normal weights, $\beta=1$, a flat start $Z(0,x)=1$, and $500$ sites on a circle. (a) The profiles $x\mapsto\log Z(t,x)$ at four times: the height grows linearly. (b) The same profiles minus their average over $x$: the roughness also grows, much more slowly than the height. Its standard deviation over $x$ is $2.2$ at $t=25$ and $8.5$ at $t=1600$.
+
+Rough interfaces of this kind appear in many growth phenomena, for instance the front of a burning sheet of paper or the edge of a bacterial colony. Kardar, Parisi, and Zhang (1986) proposed one equation for all of them, now called the KPZ equation:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-kpz-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-kpz-light.svg">
+    <img alt="The Kardar-Parisi-Zhang equation" src="assets/eq-kpz-light.svg">
+  </picture>
+</p>
+
+The first term smooths the profile: a peak spreads to its neighbors. The second term makes the surface grow along its normal direction, so that sloped parts gain height faster. The third term is random noise. For a polymer in a continuous environment, the free energy $h=\log Z$ solves this equation, with a noise given by the environment (Corollary 1.4 of the manuscript treats noise that is white in time and smooth in space).
+
+### 4. What is known about the fluctuations
+
+The free energy grows linearly, $A_t\approx\lambda t$, and the manuscript studies the size of $A_t-\lambda t$.
+
+- Along one fixed path, the energy is a sum of $t$ independent pieces. Its variance is then of the order $t$, and its fluctuations of the order $t^{1/2}$.
+- The polymer chooses its path according to the environment, and this choice reduces the fluctuations. In dimension one, the variance is of the order $t^{2/3}$, so that the fluctuations are of the order $t^{1/3}$; this has been proved for models with explicit stationary measures.
+- In dimension three and higher at high temperature, the fluctuations of the free energy with a free endpoint stay bounded. In dimension two, and at low temperature in every dimension, the exponent is not known.
+- For general lattice polymers, the best bound on the variance is of the order $t/\log t$ (Alexander and Zygouras 2013), barely below the order $t$ of a fixed path.
+
+The manuscript proves a variance of the order $t^{1-\varepsilon}$, for some $\varepsilon\gt 0$, in every dimension and at every temperature, for polymers in continuous space whose environment is invariant under shears.
+
+### 5. Invariance under shears
+
+A shear moves each time slice sideways in proportion to time: the point $(t,x)$ goes to $(t,x-vt)$. It turns a straight segment of slope $v$ into a horizontal one.
+
+![Invariance under shears](assets/shear-invariance.png)
+
+> Made for this page. (a) An environment made of random points with a uniform density (a Poisson cloud), and a segment of slope $v=0.6$. (b) The same points after the shear $(t,x)\mapsto(t,x-vt)$: the segment becomes horizontal, and the cloud is again a Poisson cloud with the same density. The two pictures have the same distribution.
+
+For environments such as a Poisson cloud or a Gaussian noise that is independent in time, the sheared environment has the same distribution as the original one, because a shear preserves areas. As a consequence, the free energy between two points has a distribution that depends only on the time between them, and not on the direction from one to the other. Lattice models do not have this property, because the grid has preferred directions. In the proof, this symmetry plays the role that rotation invariance plays in the work of Armstrong and Bou-Rabee (2026) on first-passage percolation.
+
 ## Results
 
-The energy of the polymer is independent in time, local in space, and invariant in distribution under shears, and it has an exponential moment (Assumption 1.1). Examples are the Brownian polymer in a Gaussian or Poisson environment and polymers with random kicks. Under this assumption there are constants $\varepsilon\in\,]0,1[$ and $C<\infty$, which depend only on the dimension and on the constants of Assumption 1.1, such that for all integers $t\ge1$ and all endpoints $x,y\in\mathbb{R}^d$
+The energy of the polymer is independent in time, local in space, and invariant in distribution under shears, and it has an exponential moment (Assumption 1.1). Examples are the Brownian polymer in a Gaussian or Poisson environment and polymers with random kicks. Under this assumption there are constants $\varepsilon\in\\,]0,1[$ and $C\lt \infty$, which depend only on the dimension and on the constants of Assumption 1.1, such that for all integers $t\ge1$ and all endpoints $x,y\in\mathbb{R}^d$
 
 <p align="center">
   <picture>
@@ -23,10 +110,10 @@ Here $A(0,x;t,y)$ is the free energy of the polymers from $(0,x)$ to $(t,y)$, an
 
 | Statement | Bound | Reference |
 | :--- | :--- | :--- |
-| Point-to-point free energy | the bound displayed above | Theorem 1.2 |
-| Flat initial condition and transverse displacement | the same bound, and $\mathrm{E}\max_{\tau\le t}\lvert\gamma(\tau)\rvert^2\le C\,t^{(3-\varepsilon)/2}$ | Theorem 1.3 |
-| KPZ equation, noise white in time and smooth in space | $\mathrm{Var}\,h(t,x)\le2C^2t^{1-\varepsilon}$ | Corollary 1.4 |
-| Temperature zero, inviscid Burgers equation with random kicks | the bound of Theorem 1.2 | Corollary 1.5 |
+| Point-to-point free energy | the bound displayed above | Theorem&nbsp;1.2 |
+| Flat initial condition and transverse displacement | the same bound, and E max<sub><i>τ</i> ≤ <i>t</i></sub> &#124;<i>γ</i>(<i>τ</i>)&#124;<sup>2</sup> ≤ <i>C</i> <i>t</i><sup>(3−<i>ε</i>)/2</sup> | Theorem&nbsp;1.3 |
+| KPZ equation, noise white in time and smooth in space | Var <i>h</i>(<i>t</i>, <i>x</i>) ≤ 2<i>C</i><sup>2</sup><i>t</i><sup>1−<i>ε</i></sup> | Corollary&nbsp;1.4 |
+| Temperature zero, inviscid Burgers equation with random kicks | the bound of Theorem&nbsp;1.2 | Corollary&nbsp;1.5 |
 
 If the energy is bounded in a suitable sense, the constants are uniform for small temperatures, which gives the case of temperature zero.
 
@@ -54,11 +141,15 @@ This figure complements the manuscript. It shows simulated values and is not use
 | :--- | :--- |
 | [`check_steps.py`](verification/check_steps.py) | Tests some inequalities of the proof on small explicit examples. |
 | [`simulate.py`](verification/simulate.py) | Simulates the polymer with random kicks on a periodic grid and estimates the standard deviation of its free energy. |
+| [`concept_figure.py`](verification/concept_figure.py) | Draws the lattice polymer paths shown on this page. |
+| [`examples_figure.py`](verification/examples_figure.py) | Draws the small example, the growing interface, and the shear shown on this page. |
 
 ```sh
 cd verification
 python -m pip install -r requirements.txt
 python check_steps.py
+python concept_figure.py
+python examples_figure.py
 python simulate.py 1 8192 4096 24 1.0 d1.txt    # dimension, grid size, steps, samples, kick size, output
 python simulate.py 2 512 512 4 2.0 d2.txt
 python simulate.py 3 96 128 3 3.0 d3_strong.txt
