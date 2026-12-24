@@ -9,16 +9,26 @@ The free energy $A_t$ of a directed polymer of length $t$ in a random environmen
 
 ## Results
 
-The energy of the polymer is independent in time, local in space, and invariant in distribution under shears, and it has an exponential moment (Assumption 1.1). Examples are the Brownian polymer in a Gaussian or Poisson environment and polymers with random kicks.
+The energy of the polymer is independent in time, local in space, and invariant in distribution under shears, and it has an exponential moment (Assumption 1.1). Examples are the Brownian polymer in a Gaussian or Poisson environment and polymers with random kicks. Under this assumption there are constants $\varepsilon\in\,]0,1[$ and $C<\infty$, which depend only on the dimension and on the constants of Assumption 1.1, such that for all integers $t\ge1$ and all endpoints $x,y\in\mathbb{R}^d$
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-main-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-main-light.svg">
+    <img alt="Exponential concentration of the free energy and the variance bound" src="assets/eq-main-light.svg">
+  </picture>
+</p>
+
+Here $A(0,x;t,y)$ is the free energy of the polymers from $(0,x)$ to $(t,y)$, and $\lambda$ is its growth rate.
 
 | Statement | Bound | Reference |
 | :--- | :--- | :--- |
-| Point-to-point free energy | $\mathrm{E}\exp\big(\lvert A(0,x;t,y)-\lambda t\rvert/(C\,t^{(1-\varepsilon)/2})\big)\le2$, hence $\mathrm{Var}\,A\le2C^2t^{1-\varepsilon}$ | Theorem 1.2 |
+| Point-to-point free energy | the bound displayed above | Theorem 1.2 |
 | Flat initial condition and transverse displacement | the same bound, and $\mathrm{E}\max_{\tau\le t}\lvert\gamma(\tau)\rvert^2\le C\,t^{(3-\varepsilon)/2}$ | Theorem 1.3 |
 | KPZ equation, noise white in time and smooth in space | $\mathrm{Var}\,h(t,x)\le2C^2t^{1-\varepsilon}$ | Corollary 1.4 |
 | Temperature zero, inviscid Burgers equation with random kicks | the bound of Theorem 1.2 | Corollary 1.5 |
 
-The constants $\varepsilon\in\,]0,1[$ and $C$ depend only on the dimension and on the constants of Assumption 1.1. If the energy is bounded in a suitable sense, they are uniform for small temperatures, which gives the case of temperature zero.
+If the energy is bounded in a suitable sense, the constants are uniform for small temperatures, which gives the case of temperature zero.
 
 The method is the induction on scales that Armstrong and Bou-Rabee (2026) developed for first-passage percolation with a rotationally invariant environment. Here the invariance under shears replaces the invariance under rotations. Three points change: there are no geodesics at positive temperature, so the proof works with the polymer measure and compares partition functions with different endpoints; the energies are unbounded, and no concentration inequality is available in advance; and the invariance under shears holds exactly for all slopes.
 

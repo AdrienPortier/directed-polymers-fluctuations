@@ -8,7 +8,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{xcolor,framed}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17, illustration/.style={
   width=7.6cm, height=5.6cm, axis lines=left, axis line style={black!45,-}, tick style={black!45},
@@ -129,7 +129,7 @@ The free energy with flat initial condition is
 \begin{equation}\label{eq:flat}
 A^{\mathrm{flat}}_t\defeq\nu\log\int_{\R^d}g_{\nu t}(x)\,e^{A(0,x;t,0)/\nu}\,dx .
 \end{equation}
-The \emph{polymer Gibbs measure} from $(s,x)$ to $(t,y)$ is the probability measure on continuous paths $\gamma:[s,t]\to\R^d$ whose density with respect to the Brownian bridge law $\br_{s,x}^{t,y}$ is proportional to $e^{H_{s,t}(\gamma)/\nu}$. We denote expectation under the polymer measure from $(0,0)$ to $(t,0)$ by $\pol{\cdot}$.
+The \emph{polymer Gibbs measure} from $(s,x)$ to $(t,y)$ is the probability measure on continuous paths $\gamma:[s,t]\to\R^d$ whose density with respect to the Brownian bridge distribution $\br_{s,x}^{t,y}$ is proportional to $e^{H_{s,t}(\gamma)/\nu}$. We denote expectation under the polymer measure from $(0,0)$ to $(t,0)$ by $\pol{\cdot}$.
 \end{definition}
 
 Two immediate consequences of Assumption~\ref{ass} underpin the statements below. First, applying Assumption~\ref{ass}~(3) on each unit slice to the affine function $\alpha:[s,t]\to\R^d$ satisfying $\alpha(s)=a$ and $\alpha(t)=b$ yields exact distributional shear invariance of the free-energy field:
@@ -227,7 +227,7 @@ Then~\eqref{eq:main} holds with $A_t^0$ in place of $A(0,x;t,y)$, for constants 
 
 \subsection{Context and comparison with first-passage percolation}
 
-To situate Theorems~\ref{thm:main} and~\ref{thm:conseq} within the literature, recall first the landscape for directed polymers and the KPZ equation~\cite{KardarParisiZhang1986}. In dimension $d=1$, exact variance bounds of order $t^{2/3}$ are known for models with explicit stationary measures~\cite{BalazsQuastelSeppalainen2011,Seppalainen2012}. In dimensions $d\ge3$, weak disorder produces bounded fluctuations for the free-endpoint free energy~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, whereas at strong disorder (and in $d=2$) the fluctuation exponent remains unsettled~\cite{LapasGomesOliveira2026}. For general lattice directed polymers with nearly gamma disorder in arbitrary dimension, Alexander and Zygouras~\cite{AlexanderZygouras2013} proved subgaussian concentration on the scale $(t/\log t)^{1/2}$, giving variance of order $t/\log t$; related links between sublinear variance and interface roughness were developed by Chatterjee~\cite{Chatterjee2023}. Regarding transverse fluctuations, M\'ejane~\cite{Mejane2004} proved the upper bound $3/4$ in every dimension for Gaussian random kicks, Bakhtin and Li~\cite{BakhtinLi2019} established concentration on scale $t^{1/2}$ up to logarithms and the $3/4$ transverse exponent bound for one-dimensional kicked polymers, and Bezerra, Tindel, and Viens~\cite{BezerraTindelViens2008} proved superdiffusivity lower bounds in dimension one for Brownian polymers in Gaussian environments. To our knowledge, no previous power-law bound $\Var A_t\le Ct^{1-\eps}$ or transverse bound strictly below $3/4$ was known for non-integrable directed polymer models.
+To situate Theorems~\ref{thm:main} and~\ref{thm:conseq} within the literature, recall first the known results on directed polymers and the KPZ equation~\cite{KardarParisiZhang1986}. In dimension $d=1$, exact variance bounds of order $t^{2/3}$ are known for models with explicit stationary measures~\cite{BalazsQuastelSeppalainen2011,Seppalainen2012}. In dimensions $d\ge3$, weak disorder produces bounded fluctuations for the free-endpoint free energy~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, whereas at strong disorder (and in $d=2$) the fluctuation exponent remains unsettled~\cite{LapasGomesOliveira2026}. For general lattice directed polymers with nearly gamma disorder in arbitrary dimension, Alexander and Zygouras~\cite{AlexanderZygouras2013} proved subgaussian concentration on the scale $(t/\log t)^{1/2}$, giving variance of order $t/\log t$; related links between sublinear variance and interface roughness were developed by Chatterjee~\cite{Chatterjee2023}. Regarding transverse fluctuations, M\'ejane~\cite{Mejane2004} proved the upper bound $3/4$ in every dimension for Gaussian random kicks, Bakhtin and Li~\cite{BakhtinLi2019} established concentration on scale $t^{1/2}$ up to logarithms and the $3/4$ transverse exponent bound for one-dimensional kicked polymers, and Bezerra, Tindel, and Viens~\cite{BezerraTindelViens2008} proved superdiffusivity lower bounds in dimension one for Brownian polymers in Gaussian environments. To our knowledge, no previous power-law bound $\Var A_t\le Ct^{1-\eps}$ or transverse bound strictly below $3/4$ was known for non-integrable directed polymer models.
 
 A parallel evolution occurred in first-passage percolation, where Kesten~\cite{Kesten1993} asked for a power-law variance bound and Benjamini, Kalai, and Schramm~\cite{BenjaminiKalaiSchramm2003} achieved the first sublinear improvement, of order $t/\log t$. Recently, Basu, Sidoravicius, and Sly~\cite{BasuSidoraviciusSly2026} broke the $t/\log t$ barrier in two dimensions for rotationally invariant models, and Armstrong and Bou-Rabee~\cite{ArmstrongBouRabee2026} obtained a power-law bound $t^{1-\eps}$ in every dimension $d\ge2$ via an induction on scales. Our proof adapts the multiscale induction of~\cite{ArmstrongBouRabee2026} to shear-invariant directed polymers at positive temperature.
 
@@ -275,20 +275,92 @@ The induction step proceeds in four stages:
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[>=Stealth, font=\small,
-  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=10mm, text width=36mm}]
-\node[box] (u) at (0,0) {Proposition~\ref{prop:uniform}\\ uniform bounds};
-\node[box] (t) at (5.2,0) {Proposition~\ref{prop:transverse}\\ transverse fluctuations};
-\node[box] (c) at (10.4,0) {Lemma~\ref{lem:cont}\\ continuity};
-\node[box] (h) at (0,-1.8) {Lemmas~\ref{lem:chain}, \ref{lem:extend}\\ chains of slabs};
-\node[box] (g) at (5.2,-1.8) {Proposition~\ref{prop:gain}\\ gain of variance};
-\node[box] (m) at (10.4,-1.8) {Lemma~\ref{lem:mean}\\ mean};
-\node[box] (s) at (5.2,-3.6) {Proposition~\ref{prop:step}\\ induction step};
-\node[box] (r) at (10.4,-3.6) {Theorem~\ref{thm:main}};
-\draw[->] (u) -- (t); \draw[->] (t) -- (c); \draw[->] (u) -- (h); \draw[->] (h) -- (g); \draw[->] (t) -- (g); \draw[->] (c) -- (g);
-\draw[->] (c) -- (m); \draw[->] (g) -- (m); \draw[->] (g) -- (s); \draw[->] (m) -- (s); \draw[->] (h) -- (s); \draw[->] (s) -- (r);
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\fontsize{8.3}{10.1}\selectfont,
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\thinmuskip=3mu\medmuskip=4mu\thickmuskip=5mu},
+  box/.style={draw=black!50, rounded corners=3pt, align=center, inner sep=3.5pt, minimum height=10mm, text width=40mm},
+  analytic/.style={box, fill=green!12!white},
+  certified/.style={box, draw=orange!70!black, fill=orange!13},
+  literature/.style={box, fill=black!13},
+  result/.style={box, draw=black, very thick, fill=green!7!white},
+  open/.style={box, draw=red!55!black, dashed, fill=red!4},
+  dependency/.style={-{Stealth[length=2mm]}, black!65, thick, rounded corners=3pt},
+  heading/.style={font=\bfseries\fontsize{8.5}{10}\selectfont, text=black!65},
+  panel/.style={draw=black!40, rounded corners=4pt, inner sep=6pt, fill=black!2}
+]
+
+% Generated by maps.py; edit the specification there.
+
+\node[heading] at (0.0,1.00) {Preliminaries (Sec.~\ref*{sec:prelim})};
+\node[heading] at (4.8,1.00) {Under the hypothesis};
+\node[heading] at (9.6,1.00) {Induction step};
+\node[heading] at (14.4,1.00) {Results};
+\node[analytic] (crude) at (0.00,0.00) {\textbf{A priori bounds}\\
+  Partition functions\\
+  Lemmas~\ref*{lem:crude} and~\ref*{lem:arrays}};
+\node[literature] (br) at (0.00,-1.73) {\textbf{Poincar\'e-type inequality}\\
+  Falik and Samorodnitsky;\\ Bena\"im and Rossignol\\
+  Lemma~\ref*{lem:br}};
+\node[analytic] (unif) at (4.80,0.00) {\textbf{Uniform bounds}\\
+  All endpoints\\
+  Proposition~\ref*{prop:uniform}};
+\node[analytic] (trans) at (4.80,-3.10) {\textbf{Confinement}\\
+  Continuity in the endpoints\\
+  Proposition~\ref*{prop:transverse}, Lemma~\ref*{lem:cont}};
+\node[analytic] (chain) at (4.80,-4.65) {\textbf{Chains of slabs}\\
+  From $N/2$ up to $8N$\\
+  Lemmas~\ref*{lem:chain} and~\ref*{lem:extend}};
+\node[analytic] (gain) at (9.60,-1.73) {\textbf{Gain of variance}\\
+  $\Var A_t\le\delta_KQ_t^2$\\
+  Proposition~\ref*{prop:gain}};
+\node[analytic] (mean) at (9.60,-3.10) {\textbf{Control of the mean}\\
+  $0\le-\EE[A_t]\le\delta_KQ_t$\\
+  Lemma~\ref*{lem:mean}};
+\node[analytic] (step) at (9.60,-4.65) {\textbf{Induction step}\\
+  Scale $Q_N$ replaced by $Q_N/2$\\
+  Proposition~\ref*{prop:step}};
+\node[result] (conseq) at (14.40,-3.10) {\textbf{Point-to-line energy}\\
+  Transverse fluctuations\\
+  Theorem~\ref*{thm:conseq}};
+\node[result] (main) at (14.40,-4.65) {\textbf{Subdiffusive bound}\\
+  $\Var A\le2C^2t^{1-\eps}$, all $d\ge1$\\
+  Theorem~\ref*{thm:main}};
+\node[result] (kpz) at (14.40,-6.20) {\textbf{Smoothed KPZ equation}\\
+  $\Var h(t,x)\le2C^2t^{1-\eps}$\\
+  Corollary~\ref*{cor:kpz}};
+\node[result] (zero) at (14.40,-7.75) {\textbf{Zero temperature}\\
+  The same bound for $A_t^0$\\
+  Corollary~\ref*{cor:zero}};
+\coordinate (panel0) at ($(main.east)+(0.5,0)$);
+\begin{scope}[on background layer]
+  \node[panel, fit=(conseq)(main)(kpz)(zero)(panel0)] {};
+  \draw[dependency] (crude) -- (unif);
+  \draw[dependency] (unif) -- (trans);
+  \draw[dependency] (trans) -- (chain);
+  \draw[dependency] (br) -- (gain);
+  \draw[dependency] (unif.east) -- ++(0.4,0) |- (gain.west);
+  \draw[dependency] (gain) -- (mean);
+  \draw[dependency] (mean) -- (step);
+  \draw[dependency] (chain) -- (step);
+  \draw[dependency] (step) -- (main);
+  \draw[dependency] (main) -- (conseq);
+  \draw[dependency] (main) -- (kpz);
+  \draw[dependency] (main.east) -- ++(0.42,0) |- (zero.east);
+\end{scope}
+\begin{scope}[shift={(-1.90,-8.50)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
+  \draw[draw=black, very thick, fill=green!7!white, rounded corners=1pt] (0,1.57) rectangle ++(0.28,0.24);
+  \node at (0.4,1.69) {Result of the paper};
+  \draw[draw=black!50, fill=green!12!white, rounded corners=1pt] (0,1.15) rectangle ++(0.28,0.24);
+  \node at (0.4,1.27) {Analytical step};
+  \draw[draw=black!50, fill=black!13, rounded corners=1pt] (0,0.73) rectangle ++(0.28,0.24);
+  \node at (0.4,0.85) {Literature};
+  \draw[dependency] (0,0.43) -- ++(0.56,0);
+  \node at (0.65,0.43) {Used in the proof};
+\end{scope}
 \end{tikzpicture}
-\caption{Logical architecture of the multiscale induction leading to Theorem~\ref{thm:main}. Uniform endpoint estimates (Proposition~\ref{prop:uniform}) feed both the transverse confinement and endpoint-continuity chain (Proposition~\ref{prop:transverse}, Lemma~\ref{lem:cont}) and the slab-chain bounds (Lemmas~\ref{lem:chain} and~\ref{lem:extend}); together these supply the inputs for the variance gain (Proposition~\ref{prop:gain}) and mean-gap bound (Lemma~\ref{lem:mean}) that close the induction step (Proposition~\ref{prop:step}).}\label{fig:scheme}
+}
+\caption{Structure of the proofs. Each arrow points from a statement to a step or a result whose proof uses it.}\label{fig:scheme}
 \end{figure}
 
 \section{Preliminaries}\label{sec:prelim}
@@ -471,7 +543,7 @@ while the logarithmic error terms sum to at most $C(1+\log t)^2\le CQ_t$. For th
 
 For $0\le j<J$, the pair $((r_j,z_j),(r_{j+1},z_{j+1}))$ takes at most $C^{j+1}$ values. For each such pair, the average of $-A(r_j,w;r_{j+1},w')$ over the two unit cubes is at most $O_1(C_*Q_{2^{-j}t})$ by~\eqref{eq:HT}. Since $Q_{2^{-j}t}\le2\cdot2^{-2j/5}Q_t$, the union bound~\eqref{eq:Omax} bounds the maximum at level $j$ by $O_1(C(1+j)2^{-2j/5}Q_t)$, and summing over $j$ via~\eqref{eq:Osum} gives $O_1(CQ_t)$. The initial step from $(0,0)$ to $(r_0,z_0)$ takes at most $C$ possible values and has length at most $2t\le T$. For the final step from $r_J$ to $r$ we invoke Lemma~\ref{lem:crude}: the times $r_J,r$ and the unit cubes containing the endpoints take at most $C(t+\ell_t)^C$ values, so the maximum is at most $O_1(C\log(2+t+\ell_t))\le O_1(Q_t)$ by~\eqref{eq:logs}. This proves~\eqref{eq:box}.
 
-\emph{All points.} For $q\in\Z^d$, let $S_q$ be the set of pairs $(r,z)$ with $r\in\Z\cap[t,2t]$ and $z-\frac rt\ell_tq\in[-2\ell_t,2\ell_t]^d$. Since $1\le r/t\le2$, the sets $S_q$ cover $(\Z\cap[t,2t])\times\R^d$, and $\abs z^2\ge\ell_t^2(\abs q^2/2-C)$ on $S_q$. Applying Assumption~\ref{ass}~(3) to the shear $\alpha(\tau)=\tau\ell_tq/t$, the supremum of $-A(0,0;\cdot)$ over $S_q$ has the same law as its supremum over $S_0$. Since $\ell_t^2/t=Q_t$, combining~\eqref{eq:box} with~\eqref{eq:Osup} yields~\eqref{eq:lower}. The time-reversed statement follows by the same argument.
+\emph{All points.} For $q\in\Z^d$, let $S_q$ be the set of pairs $(r,z)$ with $r\in\Z\cap[t,2t]$ and $z-\frac rt\ell_tq\in[-2\ell_t,2\ell_t]^d$. Since $1\le r/t\le2$, the sets $S_q$ cover $(\Z\cap[t,2t])\times\R^d$, and $\abs z^2\ge\ell_t^2(\abs q^2/2-C)$ on $S_q$. Applying Assumption~\ref{ass}~(3) to the shear $\alpha(\tau)=\tau\ell_tq/t$, the supremum of $-A(0,0;\cdot)$ over $S_q$ has the same distribution as its supremum over $S_0$. Since $\ell_t^2/t=Q_t$, combining~\eqref{eq:box} with~\eqref{eq:Osup} yields~\eqref{eq:lower}. The time-reversed statement follows by the same argument.
 \end{proof}
 
 We next establish the partition-function comparison lemma that replaces the triangle inequality at positive temperature. For $b=(r_b,x_b)\in\Z\times\R^d$, an integer $r<r_b$, and $z\in\R^d$, set
@@ -556,7 +628,7 @@ Both time intervals have lengths between $t$ and $3t$. Applying~\eqref{eq:upper}
 \Bigpol{\one\Big\{\max_{i\in\Z\cap[0,r]}\abs{\gamma(i)}\ge\rho\ell_t\Big\}}\le\exp\Big(\frac{Y-\rho^2Q_t/12}\nu\Big).
 \end{equation}
 
-\emph{Non-integer times.} Suppose that $\abs{\gamma(i)}<\rho\ell_t/2$ for all integers $i\in[0,r]$, yet $\abs{\gamma(\tau)}\ge\rho\ell_t$ for some $\tau\in[i-1,i]$. Then the deviation of $\gamma$ from its linear interpolation on $[i-1,i]$ exceeds $\rho\ell_t/2$ at some time. Under the Brownian bridge law, this event has probability at most $2d\exp(-\rho^2\ell_t^2/(2d\nu))$. Conditionally on $\gamma(i-1)\in k'+[0,1]^d$ and $\gamma(i)\in k''+[0,1]^d$, the Cauchy--Schwarz inequality and~\eqref{eq:m} bound its probability under the polymer measure by
+\emph{Non-integer times.} Suppose that $\abs{\gamma(i)}<\rho\ell_t/2$ for all integers $i\in[0,r]$, yet $\abs{\gamma(\tau)}\ge\rho\ell_t$ for some $\tau\in[i-1,i]$. Then the deviation of $\gamma$ from its linear interpolation on $[i-1,i]$ exceeds $\rho\ell_t/2$ at some time. Under the Brownian bridge distribution, this event has probability at most $2d\exp(-\rho^2\ell_t^2/(2d\nu))$. Conditionally on $\gamma(i-1)\in k'+[0,1]^d$ and $\gamma(i)\in k''+[0,1]^d$, the Cauchy--Schwarz inequality and~\eqref{eq:m} bound its probability under the polymer measure by
 \[
 \frac{\br_{i-1,\gamma(i-1)}^{i,\gamma(i)}\big[e^{2H_i/\nu}\big]^{1/2}}{\br_{i-1,\gamma(i-1)}^{i,\gamma(i)}\big[e^{H_i/\nu}\big]}\,(2d)^{1/2}e^{-\rho^2\ell_t^2/(4d\nu)}\le(2d)^{1/2}\exp\Big(\frac{2\mm_i(k',k'')-\rho^2\ell_t^2/(4d)}\nu\Big).
 \]
@@ -783,7 +855,7 @@ F_x^G-F_x&=\nu\log\Bigpol{\exp\Big(\frac{(A^G_{(i)}-A_{(i)})(\gamma(t_{i-1}),\ga
 \end{split}
 \]
 
-(b) Since $A^G_{(i)}$ has the same law as $A_{(i)}$, \eqref{eq:cubes} yields $\EE[\Delta_G(j,k)^{2p}]^{1/(2p)}\le C(p)$, which settles the claim when $D\defeq\dist_G(j,k)\le32\sqrt d$. Suppose now that $D>32\sqrt d$, and consider the event $\{\varrho_i(j,k)<D/2\}$. Because the rescaled linear path $\zeta_{j,k}/\ell$ stays within distance $\sqrt d$ of the segment $[j,k]$, any path $\gamma$ satisfying $\abs{\gamma-\zeta_{j,k}}<D\ell/2$ on $[t_{i-1},t_i]$ lies at distance greater than $1$ from the spatial projection of $G$; by Assumption~\ref{ass}~(2), its energies under $\xi$ and $\xi^G$ coincide. For all $u\in I(j)$ and $v\in I(k)$, equation~\eqref{eq:rho} therefore implies
+(b) Since $A^G_{(i)}$ has the same distribution as $A_{(i)}$, \eqref{eq:cubes} yields $\EE[\Delta_G(j,k)^{2p}]^{1/(2p)}\le C(p)$, which settles the claim when $D\defeq\dist_G(j,k)\le32\sqrt d$. Suppose now that $D>32\sqrt d$, and consider the event $\{\varrho_i(j,k)<D/2\}$. Because the rescaled linear path $\zeta_{j,k}/\ell$ stays within distance $\sqrt d$ of the segment $[j,k]$, any path $\gamma$ satisfying $\abs{\gamma-\zeta_{j,k}}<D\ell/2$ on $[t_{i-1},t_i]$ lies at distance greater than $1$ from the spatial projection of $G$; by Assumption~\ref{ass}~(2), its energies under $\xi$ and $\xi^G$ coincide. For all $u\in I(j)$ and $v\in I(k)$, equation~\eqref{eq:rho} therefore implies
 \[
 A^G_{(i)}(u,v)-A_{(i)}(u,v)\ge\nu\log\big(1-e^{-c_0D^2Q_n/(4\nu)}\big)\ge-2\nu e^{-c_0D^2Q_n/(4\nu)}\ge-2e^{-cD^2},
 \]
@@ -819,7 +891,7 @@ Viewed as a function of $(w,w')$, $\widetilde X_G$ takes at most $J_L\defeq(2L^2
 \]
 By Lemma~\ref{lem:cont}, we can choose $\iota$ depending only on $d$, $B$, $p$, and $L$ so that the supremum of the first term has $L^p$ norm at most $1/L$, since at most $CL^{2d}$ pairs of cubes are involved. By~\eqref{eq:cubes}, the supremum of the second term exceeds $x\ge0$ with probability at most $CL^{2d}e^{-c(L+x)}$. Thus~\eqref{eq:finite} holds with $\widetilde X_G$ in place of $X_G$.
 
-\emph{Eliminating small probabilities.} View $\widetilde X_G$ as a function of $(w,w')$; by Assumption~\ref{ass}~(3) its law does not depend on $G\in\mathcal G_i$. Let $\chi$ be a value attaining the largest probability, which is at least $1/J_L$. Define $X_G\defeq\widetilde X_G$ whenever the realized value of $\widetilde X_G$ has probability at least $\beta_L$, and $X_G\defeq\chi$ otherwise. Provided $\beta_L\le1/J_L$, every value in the range of $X_G$ has probability at least $\beta_L$. Moreover, $X_G$ and $\widetilde X_G$ differ with probability at most $J_L\beta_L$ and by at most $2L+1$. Choosing $\beta_L$ small enough that $(2L+1)(J_L\beta_L)^{1/p}\le1/L$ yields~\eqref{eq:finite}. Note that while the distribution of $\widetilde X_G$ depends on the slab length $t_i-t_{i-1}\in\{n,n+1\}$, the bound $\beta_L$ does not.
+\emph{Eliminating small probabilities.} View $\widetilde X_G$ as a function of $(w,w')$; by Assumption~\ref{ass}~(3) its distribution does not depend on $G\in\mathcal G_i$. Let $\chi$ be a value attaining the largest probability, which is at least $1/J_L$. Define $X_G\defeq\widetilde X_G$ whenever the realized value of $\widetilde X_G$ has probability at least $\beta_L$, and $X_G\defeq\chi$ otherwise. Provided $\beta_L\le1/J_L$, every value in the range of $X_G$ has probability at least $\beta_L$. Moreover, $X_G$ and $\widetilde X_G$ differ with probability at most $J_L\beta_L$ and by at most $2L+1$. Choosing $\beta_L$ small enough that $(2L+1)(J_L\beta_L)^{1/p}\le1/L$ yields~\eqref{eq:finite}. Note that while the distribution of $\widetilde X_G$ depends on the slab length $t_i-t_{i-1}\in\{n,n+1\}$, the bound $\beta_L$ does not.
 \end{proof}
 
 From now on, let $X_G$, $G\in\mathcal G$, be the discrete block variables provided by Lemma~\ref{lem:finite} with $p=8(d+1)$.
@@ -861,7 +933,7 @@ Let $\mathcal X$ be the $\sigma$-algebra generated by all discrete block summari
 \end{lemma}
 
 \begin{proof}
-(a) Conditionally on $\mathcal X$, the block noises $\xi|_G$, $G\in\mathcal G$, remain mutually independent. Applying the Efron--Stein inequality~\cite{BoucheronLugosiMassart2003} to the conditional law and using Jensen's inequality gives
+(a) Conditionally on $\mathcal X$, the block noises $\xi|_G$, $G\in\mathcal G$, remain mutually independent. Applying the Efron--Stein inequality~\cite{BoucheronLugosiMassart2003} to the conditional distribution and using Jensen's inequality gives
 \[
 \EE\big[\Var[\overline F\mid\mathcal X]\big]\le\frac12\sum_{G\in\mathcal G}\EE\big[(\overline F-\overline F^G)^2\big]\le\frac1{2m_*}\sum_{m=0}^{m_*-1}\sum_{G\in\mathcal G}\EE\big[(F_{mL\ell e_1}-F^G_{mL\ell e_1})^2\big],
 \]
@@ -925,7 +997,7 @@ The lower bound $0\le-\EE[A_t]$ is~\eqref{eq:lambda0}. Consider $M$ consecutive 
 \[
 U_i(j,k)\defeq\frac1{Q_t}\sup_{u\in I_t(j),\ v\in I_t(k)}\bigabs{A(t_{i-1},u;t_i,v)-\EE[A_t]} .
 \]
-We claim that $\EE[U_i(j,k)^{4(d+1)}]^{1/(4(d+1))}\le\delta_K$. By~\eqref{eq:shear}, every $A(t_{i-1},u;t_i,v)$ has the law of $A_t$. Interpolating the variance bound of Proposition~\ref{prop:gain} against the exponential moment~\eqref{eq:expmom} via H\"older's inequality shows that $(A_t-\EE[A_t])/Q_t$ has $L^{4(d+1)}$ norm at most $\delta_K$. For any fixed $\iota>0$, the same holds for the maximum over a grid of mesh $\iota\ell_t$ in $I_t(j)\times I_t(k)$, while Lemma~\ref{lem:cont} makes the discretization error arbitrarily small once $\iota$ is chosen small. Selecting first $\iota$ small, then $K$ large, and finally $N$ large establishes the claim.
+We claim that $\EE[U_i(j,k)^{4(d+1)}]^{1/(4(d+1))}\le\delta_K$. By~\eqref{eq:shear}, every $A(t_{i-1},u;t_i,v)$ has the distribution of $A_t$. Interpolating the variance bound of Proposition~\ref{prop:gain} against the exponential moment~\eqref{eq:expmom} via H\"older's inequality shows that $(A_t-\EE[A_t])/Q_t$ has $L^{4(d+1)}$ norm at most $\delta_K$. For any fixed $\iota>0$, the same holds for the maximum over a grid of mesh $\iota\ell_t$ in $I_t(j)\times I_t(k)$, while Lemma~\ref{lem:cont} makes the discretization error arbitrarily small once $\iota$ is chosen small. Selecting first $\iota$ small, then $K$ large, and finally $N$ large establishes the claim.
 
 By the Gibbs variational principle (Jensen's inequality under the polymer measure) and the slab decomposition~\eqref{eq:Ai},
 \[
