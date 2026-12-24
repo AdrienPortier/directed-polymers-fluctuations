@@ -13,33 +13,33 @@ The free energy of a directed polymer typically grows linearly with time. How la
 
 ### A Brownian path in a random environment
 
-Fix a realization of a smooth, bounded potential $V(t,x)$ and an observation point $(t,x)$. Let $B$ be Brownian motion starting at $x$, with variance $\nu$ per unit time and generator $(\nu/2)\partial_{xx}$. We trace paths backward from the observation point, so $B_s$ is the position at physical time $t-s$. Along a fixed path, the weight $w_s$ accumulates according to the ordinary differential equation
+Fix a realization of a smooth, bounded potential $`V(t,x)`$ and an observation point $`(t,x)`$. Let $`B`$ be Brownian motion starting at $`x`$, with variance $`\nu`$ per unit time and generator $`(\nu/2)\partial_{xx}`$. We trace paths backward from the observation point, so $`B_s`$ is the position at physical time $`t-s`$. Along a fixed path, the weight $`w_s`$ accumulates according to the ordinary differential equation
 
 $$
-\frac{\mathrm{d}w_s}{\mathrm{d}s}=\frac{V(t-s,B_s)}{\nu}\,w_s,\qquad w_0=1.
+\frac{\mathrm{d}w_s}{\mathrm{d}s}=\frac{V(t-s,B_s)}{\nu} w_s,\qquad w_0=1.
 $$
 
-Its terminal value is $w_t=\exp(H_t/\nu)$, where $H_t=\int_0^t V(t-s,B_s)\,\mathrm{d}s$ is the energy collected along the path. Write $\mathbb{P}_x$ for the Brownian path law and $\mathbb{E}_x$ for expectation under that law. The partition function $Z(t,x)$ and the polymer measure $\mathbb{Q}_{t,x}$ are
+Its terminal value is $`w_t=\exp(H_t/\nu)`$, where $`H_t=\int_0^t V(t-s,B_s)\,\mathrm{d}s`$ is the energy collected along the path. Write $`\mathbb{P}_x`$ for the Brownian path law and $`\mathbb{E}_x`$ for expectation under that law. The partition function $`Z(t,x)`$ and the polymer measure $`\mathbb{Q}_{t,x}`$ are
 
 $$
 Z(t,x)=\mathbb{E}_x[w_t],\qquad
 \frac{\mathrm{d}\mathbb{Q}_{t,x}}{\mathrm{d}\mathbb{P}_x}=\frac{w_t}{Z(t,x)}.
 $$
 
-The expectation in $Z$ is over paths with the environment held fixed. Varying the environment makes $Z$ a random field. The energy $H_t$ belongs to a single path, while the free energy $h(t,x)=\nu\log Z(t,x)$ summarizes the weighted ensemble of paths.
+The expectation in $`Z`$ is over paths with the environment held fixed. Varying the environment makes $`Z`$ a random field. The energy $`H_t`$ belongs to a single path, while the free energy $`h(t,x)=\nu\log Z(t,x)`$ summarizes the weighted ensemble of paths.
 
 ### Feynman–Kac and Cole–Hopf
 
-The Feynman–Kac formula identifies $Z$ with the bounded solution of the heat equation with potential and flat initial data.
+The Feynman–Kac formula identifies $`Z`$ with the bounded solution of the heat equation with potential and flat initial data.
 
 $$
 \partial_t Z = \frac{\nu}{2}\partial_{xx}Z+\frac{V}{\nu}Z,
 \qquad Z(0,x)=1.
 $$
 
-To see the representation, apply Itô's formula to $w_s Z(t-s,B_s)$. Its drift vanishes by the equation. For a bounded solution and bounded $V$ on a finite time interval the product is a martingale. Its values at $s=0$ and $s=t$ give $Z(t,x)$ and $w_t$, respectively, so taking expectations recovers the partition function.
+To see the representation, apply Itô's formula to $`w_s Z(t-s,B_s)`$. Its drift vanishes by the equation. For a bounded solution and bounded $`V`$ on a finite time interval the product is a martingale. Its values at $`s=0`$ and $`s=t`$ give $`Z(t,x)`$ and $`w_t`$, respectively, so taking expectations recovers the partition function.
 
-Now use $Z=e^{h/\nu}$. Differentiation gives
+Now use $`Z=e^{h/\nu}`$. Differentiation gives
 
 $$
 \frac{\partial_{xx}Z}{Z}
@@ -50,15 +50,15 @@ $$
 
 This is the Cole–Hopf relation. The Brownian diffusion term produces both the smoothing term and the squared slope in the equation for the free energy.
 
-In the paper the Gaussian forcing is white in time and smoothed in space by a kernel $\varphi$. The time integral along a Brownian path is then a stochastic integral. The paper uses the Stratonovich form of the multiplicative heat equation. In Itô form its drift includes the additional term $\|\varphi\|_2^2 Z/(2\nu^2)$. This term cancels the quadratic-variation correction when Itô's formula is applied to $\nu\log Z$.
+In the paper the Gaussian forcing is white in time and smoothed in space by a kernel $`\varphi`$. The time integral along a Brownian path is then a stochastic integral. The paper uses the Stratonovich form of the multiplicative heat equation. In Itô form its drift includes the additional term $`\|\varphi\|_2^2 Z/(2\nu^2)`$. This term cancels the quadratic-variation correction when Itô's formula is applied to $`\nu\log Z`$.
 
 ### Reading the polymer measure on a grid
 
-A walker starts at the origin and goes one step forward in time and one step up or down. Each visited site contributes its weight to the path energy $H$. For three steps the reference walk assigns probability $1/8$ to each of its eight paths. The polymer reweights them by $e^{\beta H}$, where $\beta=1/\nu$ is the inverse temperature.
+A walker starts at the origin and goes one step forward in time and one step up or down. Each visited site contributes its weight to the path energy $`H`$. For three steps the reference walk assigns probability $`1/8`$ to each of its eight paths. The polymer reweights them by $`e^{\beta H}`$, where $`\beta=1/\nu`$ is the inverse temperature.
 
 ![A polymer of three steps, computed by hand](assets/polymer-tiny-example.png)
 
-> The thick path has energy $1+2+1=4$. The table shows the energy and polymer probability of each path when $\beta=1$. The partition function is the sum of the eight exponential weights divided by eight.
+> The thick path has energy $`1+2+1=4`$. The table shows the energy and polymer probability of each path when $`\beta=1`$. The partition function is the sum of the eight exponential weights divided by eight.
 
 <p align="center">
   <picture>
@@ -68,7 +68,7 @@ A walker starts at the origin and goes one step forward in time and one step up 
   </picture>
 </p>
 
-At $\nu=1$ the free energy in this example is $\log Z$. Jensen's inequality puts it above the average path energy $1.5$, and the largest energy $4$ bounds it from above. With the reference walk held fixed, lowering the temperature shifts probability toward paths with larger energy.
+At $`\nu=1`$ the free energy in this example is $`\log Z`$. Jensen's inequality puts it above the average path energy $`1.5`$, and the largest energy $`4`$ bounds it from above. With the reference walk held fixed, lowering the temperature shifts probability toward paths with larger energy.
 
 ![Paths of a directed polymer at two temperatures](assets/polymer-paths.png)
 
@@ -76,7 +76,7 @@ At $\nu=1$ the free energy in this example is $\log Z$. Jensen's inequality puts
 
 ### Why physicists read the free energy as height
 
-At a fixed time $t$, the function $x\mapsto h(t,x)$ is the height profile of a growing interface. The smoothing term spreads a peak to its neighbors, and the noise perturbs the local growth. To see the geometric meaning of the squared slope, consider an interface moving in its normal direction at constant speed $v$. Its vertical speed at fixed $x$ is $v\sqrt{1+(\partial_x h)^2}$. After subtracting the flat growth speed $v$, the leading small-slope term is $(v/2)(\partial_x h)^2$. This gives the same slope dependence as the Brownian calculation.
+At a fixed time $`t`$, the function $`x\mapsto h(t,x)`$ is the height profile of a growing interface. The smoothing term spreads a peak to its neighbors, and the noise perturbs the local growth. To see the geometric meaning of the squared slope, consider an interface moving in its normal direction at constant speed $`v`$. Its vertical speed at fixed $`x`$ is $`v\sqrt{1+(\partial_x h)^2}`$. After subtracting the flat growth speed $`v`$, the leading small-slope term is $`(v/2)(\partial_x h)^2`$. This gives the same slope dependence as the Brownian calculation.
 
 ![The free energy as a growing interface](assets/kpz-interface.png)
 
@@ -84,11 +84,11 @@ At a fixed time $t$, the function $x\mapsto h(t,x)$ is the height profile of a g
 
 ### The fluctuation question
 
-Fix $t$ and $x$, then resample the environment. How large is the variation of $h(t,x)$ across realizations? Along a fixed path with independent contributions of equal variance, the standard deviation grows like $t^{1/2}$. In the one-dimensional KPZ model, the predicted fluctuation scale is $t^{1/3}$. Theorem 1.1 gives a bound of order $t^{1/3+\delta}$ for every $\delta>0$. The figure above shows roughness across positions in one realization, while the theorem controls fluctuations at one position across realizations.
+Fix $`t`$ and $`x`$, then resample the environment. How large is the variation of $`h(t,x)`$ across realizations? Along a fixed path with independent contributions of equal variance, the standard deviation grows like $`t^{1/2}`$. In the one-dimensional KPZ model, the predicted fluctuation scale is $`t^{1/3}`$. Theorem 1.1 gives a bound of order $`t^{1/3+\delta}`$ for every $`\delta>0`$. The figure above shows roughness across positions in one realization, while the theorem controls fluctuations at one position across realizations.
 
 ### Invariance under shears
 
-A shear moves each time slice sideways in proportion to time. The point $(t,x)$ goes to $(t,x-vt)$, turning a segment of slope $v$ into a horizontal one.
+A shear moves each time slice sideways in proportion to time. The point $`(t,x)`$ goes to $`(t,x-vt)`$, turning a segment of slope $`v`$ into a horizontal one.
 
 ![Invariance under shears](assets/shear-invariance.png)
 
