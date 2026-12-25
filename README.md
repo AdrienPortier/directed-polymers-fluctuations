@@ -5,7 +5,7 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/directed-polymers-fluctuations.pdf)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-The free energy of a directed polymer typically grows linearly with time. How large are its fluctuations around that growth? The full manuscript gives a power-law improvement over the diffusive variance bound $O(t)$ for a class of continuous-space polymers in every dimension. For the one-dimensional KPZ equation with a flat initial condition and spatially smooth noise, it gives a variance upper bound with an exponent arbitrarily close to the predicted $2/3$.
+The free energy of a directed polymer typically grows linearly with time. How large are its fluctuations around that growth? The full manuscript gives a power-law improvement over the diffusive variance bound $O(t)$ for a class of continuous-space polymers in every dimension. For the one-dimensional KPZ equation with a flat initial condition and spatially smooth noise, it proves that the variance is at most of order $`t^{2/3}`$, the predicted order, up to the factor $`e^{C\sqrt{\log t}}`$, and at least of order $`t^{2/5}`$.
 
 [Manuscript PDF](paper/directed-polymers-fluctuations.pdf) · [LaTeX source](paper/directed-polymers-fluctuations.tex)
 
@@ -84,7 +84,7 @@ At a fixed time $`t`$, the function $`x\mapsto h(t,x)`$ is the height profile of
 
 ### The fluctuation question
 
-Fix $`t`$ and $`x`$, then resample the environment. How large is the variation of $`h(t,x)`$ across realizations? Along a fixed path with independent contributions of equal variance, the standard deviation grows like $`t^{1/2}`$. In the one-dimensional KPZ model, the predicted fluctuation scale is $`t^{1/3}`$. Theorem 1.1 gives a bound of order $`t^{1/3+\delta}`$ for every $`\delta>0`$. The figure above shows roughness across positions in one realization, while the theorem controls fluctuations at one position across realizations.
+Fix $`t`$ and $`x`$, then resample the environment. How large is the variation of $`h(t,x)`$ across realizations? Along a fixed path with independent contributions of equal variance, the standard deviation grows like $`t^{1/2}`$. In the one-dimensional KPZ model, the predicted fluctuation scale is $`t^{1/3}`$. Theorem 1.1 gives a bound of order $`t^{1/3}`$, up to a factor $`e^{C\sqrt{\log t}}`$ that grows more slowly than every power of $`t`$. The figure above shows roughness across positions in one realization, while the theorem controls fluctuations at one position across realizations.
 
 ### Invariance under shears
 
@@ -100,29 +100,29 @@ A shear preserves area and therefore the law of a homogeneous Poisson cloud. For
 
 ### Dimension one
 
-Let $h$ be the solution of the KPZ equation on $\mathbb{R}$ with $h(0,\cdot)=0$ and Gaussian noise that is white in time and smoothed in space by a smooth, compactly supported kernel. Theorem 1.1 of the manuscript gives, for every $p\ge 1$ and $\delta>0$,
+Let $h$ be the solution of the KPZ equation on $\mathbb{R}$ with $h(0,\cdot)=0$ and Gaussian noise that is white in time and smoothed in space by a smooth, compactly supported kernel. Theorem 1.1 of the manuscript gives a constant $C$ that depends only on the viscosity and on the kernel, such that for every $`p\ge 1`$, $`t\ge 2`$, and $`x\in\mathbb{R}`$,
 
-$$
-\bigl\|h(t,x)-\mathbb{E}h(t,x)\bigr\|_{L^p}\le C_{p,\delta}\,t^{1/3+\delta},\qquad t\ge 1,\quad x\in\mathbb{R}.
-$$
+```math
+\Bigl(\mathbb{E}\bigl|h(t,x)-\mathbb{E}h(t,x)\bigr|^p\Bigr)^{1/p}\le t^{1/3}\,e^{C\sqrt{\log t}+Cp}.
+```
 
-Taking $p=2$ and relabeling the arbitrarily small exponent gives the variance bound.
+With $p=2$ this is the upper bound below. The lower bound holds if the integral of the kernel is not zero.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/eq-dimension-one-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/eq-dimension-one-light.svg">
-    <img alt="Variance of the KPZ height at most C delta times t to the power 2/3 plus delta" src="assets/eq-dimension-one-light.svg">
+    <img alt="Variance of the KPZ height between c times t to the power 2/5 and t to the power 2/3 times the exponential of C times the square root of log t" src="assets/eq-dimension-one-light.svg">
   </picture>
 </p>
 
-The theorem also bounds the second moment of the spatial increment by $e^{C\sqrt{\log t}}|x-y|$ for $t\ge 2$ and $|x-y|\le t$. For every $\delta>0$, the expected polymer probability of leaving a tube of radius $t^{2/3+\delta}$ decays faster than any power of $t$.
+The theorem also bounds the moments of the spatial increments: the increment over a distance $`|x-y|\le t`$ is of order at most $`|x-y|^{1/2}e^{C\sqrt{\log t}}`$. The polymer leaves a tube of radius $`r\,t^{2/3}e^{C\sqrt{\log t}}`$ with an expected probability at most $`C e^{-(\log r)^2/C}`$. Theorem 1.2 extends these results to the point-to-point free energy, and the upper bound to initial conditions of at most linear growth. Theorem 1.7 extends them to Gaussian random kicks at integer times.
 
-The proof uses Gaussian integration by parts to express the derivative of the spatial increment variance through a two-polymer overlap. The fact that paths in one dimension must meet before they cross bounds the total flux of the two endpoint densities. A comparison near the diagonal controls the overlap by that flux. Finally, localization in disjoint spatial tubes gives decorrelation, and a bootstrap on the moment exponent takes it from $1/2$ to arbitrarily close to $1/3$.
+The proof uses Gaussian integration by parts to express the derivative of the spatial increment variance through a two-polymer overlap. The fact that paths in one dimension must meet before they cross bounds the total flux of the two endpoint densities. A comparison near the diagonal controls the overlap by that flux. The increments then have the order of those of a Brownian motion, up to the factor $`e^{C\sqrt{\log t}}`$, and this fixes the scale $`t^{2/3}`$ of the transverse displacement and the scale $`t^{1/3}`$ of the fluctuations. For the lower bound, the total noise in a strip around the polymer has a covariance with the height that can be computed.
 
 ### Every dimension
 
-For continuous-space polymers in $\mathbb{R}^d$, Assumption 1.2 of the full manuscript requires independent time slabs, locality in space, invariance in law under affine shears, and an exponential moment bound on the local free energy. Theorem 1.3 gives exponential concentration of the point-to-point free energy $A(0,x;t,y)$ around its limiting linear growth $\lambda t$ for every integer $t\ge 1$.
+For continuous-space polymers in $\mathbb{R}^d$, Assumption 1.3 of the full manuscript requires independent time slabs, locality in space, invariance in law under affine shears, and an exponential moment bound on the local free energy. Theorem 1.4 gives exponential concentration of the point-to-point free energy $A(0,x;t,y)$ around its limiting linear growth $\lambda t$ for every integer $t\ge 1$.
 
 <p align="center">
   <picture>
@@ -132,21 +132,22 @@ For continuous-space polymers in $\mathbb{R}^d$, Assumption 1.2 of the full manu
   </picture>
 </p>
 
-Theorem 1.4 extends the concentration bound to flat initial data and gives a bound on transverse displacement. Corollaries 1.5 and 1.6 apply the result to the KPZ equation with spatially smooth noise and to the inviscid Burgers equation with random kicks, respectively. The proof uses shear invariance to compare endpoints, then averages over translations in a multiscale induction to reduce the influence of individual noise blocks.
+Theorem 1.5 extends the concentration bound to flat initial data and gives a bound on transverse displacement. Corollaries 1.6 and 1.8 apply the result to the KPZ equation with spatially smooth noise and to the inviscid Burgers equation with random kicks, respectively. The proof uses shear invariance to compare endpoints, then averages over translations in a multiscale induction to reduce the influence of individual noise blocks.
 
 ![Structure of the proofs in the full manuscript](assets/proof-structure.png)
 
 ## Illustration
 
-![Simulated variance of the KPZ height and three reference growth rates](assets/variance-bounds-dimension-one.png)
+![Simulated variance of the KPZ height and four reference growth rates](assets/variance-bounds-dimension-one.png)
 
-> Figure 1 of the full manuscript. The circles show simulated values of Var <i>h</i>(<i>t</i>, 0)/<i>t</i> with two standard errors. The three lines show the shapes of the variance bounds $t$, $t/\log t$ (for lattice polymers), and $t^{2/3}$ (the dimension-one upper bound with the arbitrarily small exponent omitted). Each prefactor is fitted to the simulated values. The simulation illustrates the different growth rates.
+> Figure 1 of the full manuscript. The circles show simulated values of Var <i>h</i>(<i>t</i>, 0)/<i>t</i> with two standard errors. The first three lines show the orders of the upper bounds: $t$ (Gaussian concentration), $t/\log t$ (known for lattice polymers), and $`t^{2/3}`$ (Theorem 1.1, without the factor $`e^{C\sqrt{\log t}}`$). The dotted line shows the order $`t^{2/5}`$ of the lower bound. Each constant is fitted to the simulated values, because the constants of the theorems are not computed. The simulation illustrates the different growth rates.
 
 ## Reproduce the checks
 
 | Script | What it does |
 | :--- | :--- |
 | [`check_identities.py`](verification/check_identities.py) | Compares both sides of the Gaussian integration-by-parts and flux identities numerically. |
+| [`check_dimension_one.py`](verification/check_dimension_one.py) | Tests by simulation the identities behind Theorems 1.1, 1.2, and 1.7 for polymers with random kicks. |
 | [`simulate_kpz.py`](verification/simulate_kpz.py) | Estimates the height variance for Figure 1 on a periodic spatial grid. |
 | [`check_steps.py`](verification/check_steps.py) | Checks selected inequalities on small explicit examples. |
 | [`simulate.py`](verification/simulate.py) | Simulates the polymers with random kicks illustrated in Figure 2 of the full manuscript. |
@@ -156,6 +157,7 @@ cd verification
 python -m pip install -r requirements.txt
 python check_steps.py
 python check_identities.py 4 700 1 0.1
+python check_dimension_one.py 4000
 for seed in 1 2 3 4 5 6; do python simulate_kpz.py "$seed" "block$seed.npz"; done
 python simulate_kpz.py average block1.npz block2.npz block3.npz block4.npz block5.npz block6.npz
 ```
