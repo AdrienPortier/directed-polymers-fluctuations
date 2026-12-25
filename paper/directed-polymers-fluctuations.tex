@@ -80,7 +80,9 @@
 \maketitle
 
 \begin{abstract}
-We study continuous-space directed polymers in $\R^d$, $d\ge1$, whose random energy is independent across time, local in space, and invariant in distribution under affine shear transformations. Prime examples include Brownian polymers in Gaussian or Poisson random environments and the Kardar--Parisi--Zhang equation driven by noise that is white in time and smooth in space. In dimension one, for this equation with flat initial condition, we prove that the height $h$ satisfies $c\,t^{2/5}\le\Var h(t,x)\le t^{2/3}e^{C\sqrt{\log t}}$ for all $t\ge2$, where the lower bound requires that the spatial correlation function of the noise has a nonzero integral. The exponent $2/3$ is the one predicted by KPZ universality, and no stationary measure is known explicitly for this noise. The upper bound also holds for the point-to-point free energy, for initial conditions of at most linear growth, and for Gaussian random kicks at integer times. In every dimension, we prove that there exist $\eps\in\mathopen]0,1[$ and $C<\infty$ such that the point-to-point free energy $A_t$ over time $t$ satisfies $\EE\exp(\abs{A_t-\lambda t}/(Ct^{(1-\eps)/2}))\le2$ for all integers $t\ge1$, where $\lambda=\lim_{t\to\infty}\EE[A_t]/t$ is the limiting free-energy density. In particular, $\Var A_t\le2C^2t^{1-\eps}$ in every dimension and at every disorder strength, improving upon the logarithmic $t/\log t$ barrier known for general lattice polymers. When the exponential moment bound on the local energy is uniform at small temperatures, our constants are independent of temperature, so the bound extends to zero temperature and the inviscid Burgers equation with random kicks. We also obtain the same subdiffusive concentration for the flat initial condition and show that typical transverse displacements are of order at most $t^{3/4-\eps/4}$. The proof in dimension one combines a Gaussian integration by parts with the fact that two polymers cannot cross without meeting. The proof in every dimension adapts the multiscale induction of Armstrong and Bou-Rabee for rotationally invariant first-passage percolation to directed polymers at positive temperature, with shear invariance playing the geometric role of rotational invariance.
+We prove fluctuation bounds for directed polymers in $\R^d$ and for the Kardar--Parisi--Zhang (KPZ) equation, without using a stationary measure. In dimension one, let $h$ be the solution of the KPZ equation with flat initial condition, driven by a Gaussian noise that is white in time and smooth in space. We show that $c\,t^{2/5}\le\Var h(t,x)\le t^{2/3}e^{C\sqrt{\log t}}$ for all $t\ge2$, where the lower bound requires that the spatial correlation function of the noise has a nonzero integral. The exponent $2/3$ is the one predicted by KPZ universality, and no stationary measure is known explicitly for this noise. The upper bound also holds for the point-to-point free energy, for initial conditions of at most linear growth, and for Gaussian random kicks at integer times. The proof combines a Gaussian integration by parts with the fact that two polymers cannot cross without meeting.
+
+In every dimension $d\ge1$, we consider continuous-space polymers whose random energy is independent across time, local in space, and invariant in distribution under affine shears. Examples are Brownian polymers in Gaussian or Poisson environments. We prove that there exists $\eps>0$ such that the variance of the free energy over time $t$ is at most $Ct^{1-\eps}$, at every strength of the disorder, with an exponential moment on the corresponding scale. For the Gaussian environment, the best previous general bound was of order $t/\log t$. We also show that typical transverse displacements are of order at most $t^{3/4-\eps/4}$, and we extend the variance bound to random kicks at zero temperature. The proof adapts the multiscale induction of Armstrong and Bou-Rabee for first-passage percolation, and shear invariance replaces rotational invariance.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Directed polymer, random environment, free energy, KPZ equation, Burgers equation, fluctuation exponent, superconcentration.
@@ -95,7 +97,7 @@ The simplest example has two paths. They have the same probability $\frac12$ and
 \[
 A=\nu\log\frac{e^{\omega_-/\nu}+e^{\omega_+/\nu}}2 .
 \]
-The polymer chooses the path of energy $\omega_+$ with probability $e^{\omega_+/\nu}/(e^{\omega_-/\nu}+e^{\omega_+/\nu})$. For $\omega_-=0$, $\omega_+=1$, and $\nu=1$, this probability is about $0.73$, and $A\approx0.62$. As $\nu\to\infty$, the probability tends to $\frac12$, and $A$ tends to the mean energy $(\omega_-+\omega_+)/2$. As $\nu\to0$, the polymer concentrates on the path with the larger energy, and $A$ tends to $\max(\omega_-,\omega_+)$. The free energy is thus a smooth version of a maximum over paths. If the energies are random, then $A$ is random, and its variance is the subject of this article.
+The polymer chooses the path of energy $\omega_+$ with probability $e^{\omega_+/\nu}/(e^{\omega_-/\nu}+e^{\omega_+/\nu})$. For $\omega_-=0$, $\omega_+=1$, and $\nu=1$, this probability is about $0.73$, and $A\approx0.62$. As $\nu\to\infty$, the probability tends to $\frac12$, and $A$ tends to the mean energy $(\omega_-+\omega_+)/2$. As $\nu\to0$, the polymer concentrates on the path with the larger energy, and $A$ tends to $\max(\omega_-,\omega_+)$. The free energy is thus a smooth version of a maximum over paths. If the energies are random, then $A$ is random, and its variance is the subject of this article. Suppose that $\omega_-$ and $\omega_+$ are independent normal variables with mean $0$ and variance $1$. As $\nu\to\infty$, $\Var A$ tends to $\frac12$, the variance of the mean energy. As $\nu\to0$, it tends to $1-\frac1\pi\approx0.68$, the variance of the maximum. In both cases, it is smaller than the variance $1$ of a single energy.
 
 For a long polymer, the paths are those of a Brownian motion. Figure~\ref{fig:intro} shows a random medium and three paths. A path collects energy from the medium, and it pays a cost for its displacements. The free energy, as a function of the endpoint of the paths, also describes the height of a random growing interface.
 
@@ -131,12 +133,12 @@ For a long polymer, the paths are those of a Brownian motion. Figure~\ref{fig:in
 \node[font=\footnotesize, anchor=west, inner sep=1pt] at (axis cs:40.2,25) {$64$};
 \end{axis}
 \end{tikzpicture}
-\caption{A simulated random medium and a growing interface. On the left, at each time $1,\dots,16$, a path receives the random energy at its position, and darker cells have a larger energy. The cost of a jump of length $r$ is $r^2/2$. The three paths start at $0$. The straight path has energy $-3.5$ and cost $0$. The path that maximizes the energy minus the cost has energy $17.7$ and cost $2.8$. The path that goes at each time to the largest energy at distance at most $3$ has energy $26.0$, but its cost is $30.6$. At temperature $1$, the density of the polymer at a path is proportional to the exponential of the energy minus the cost. On the right, the height $h(t,\cdot)$ is the free energy at temperature $1$ of the paths that end at $x$ with a free starting point, for another realization of the same medium and four times. The model is that of Example~\ref{ex:kicks} on a grid of spacing $\frac14$.}\label{fig:intro}
+\caption{A simulated random medium and a growing interface. On the left, at each time $1,\dots,16$, a path receives the random energy at its position, and darker cells have a larger energy. The cost of a jump of length $r$ is $r^2/2$. The three paths start at $0$. The straight path has energy $-3.5$ and cost $0$. The path that maximizes the energy minus the cost has energy $17.7$ and cost $2.8$. The path that goes at each time to the largest energy at distance at most $3$ has energy $26.0$, but its cost is $30.6$. At temperature $1$, the density of the polymer at a path is proportional to the exponential of the energy minus the cost. On the right, the height $h(t,\cdot)$ is the free energy at temperature $1$ of the paths that end at $x$ with a free starting point, for another medium with the same distribution and four times. The model is that of Example~\ref{ex:kicks} on a grid of spacing $\frac14$.}\label{fig:intro}
 \end{figure}
 
 When the disorder is independent across time slices, the free energy $A_t$ over time horizon $t$ grows linearly with $t$, and quantifying the typical scale of its fluctuations around its deterministic growth rate is a central problem in probability and statistical mechanics. Under the Cole--Hopf transformation, the free energy coincides with the height function of the Kardar--Parisi--Zhang (KPZ) equation~\cite{KardarParisiZhang1986}. In spatial dimension $d=1$, KPZ universality predicts variance of order $t^{2/3}$, a scaling established rigorously for models admitting an explicit stationary measure~\cite{BalazsQuastelSeppalainen2011,Seppalainen2012,KolodziejekSorensenZeng2026}. In dimensions $d\ge2$ at strong disorder, even the value of the fluctuation exponent remains open; see~\cite{LapasGomesOliveira2026} for a recent discussion.
 
-Outside integrable settings, standard concentration inequalities yield only the diffusive bound $\Var A_t\le Ct$. Until recently, the best general bound improved upon linear growth by a logarithmic factor: mirroring the $t/\log t$ variance bound of Benjamini, Kalai, and Schramm~\cite{BenjaminiKalaiSchramm2003} in first-passage percolation, Alexander and Zygouras~\cite{AlexanderZygouras2013} established subgaussian concentration on the scale $(t/\log t)^{1/2}$ for lattice directed polymers in every dimension, while Chatterjee~\cite{Chatterjee2023} connected sublinear variance to surface roughness. In rotationally invariant first-passage percolation, Basu, Sidoravicius, and Sly~\cite{BasuSidoraviciusSly2026} improved the bound of order $t/\log t$ in the plane, and Armstrong and Bou-Rabee~\cite{ArmstrongBouRabee2026} subsequently introduced a multiscale induction proving a power-law variance bound $t^{1-\eps}$ in every dimension $d\ge2$.
+Outside integrable settings, standard concentration inequalities yield only the diffusive bound $\Var A_t\le Ct$. Until recently, the best general bound improved upon linear growth by a logarithmic factor: mirroring the $t/\log t$ variance bound of Benjamini, Kalai, and Schramm~\cite{BenjaminiKalaiSchramm2003} in first-passage percolation, Alexander and Zygouras~\cite{AlexanderZygouras2013} established subgaussian concentration on the scale $(t/\log t)^{1/2}$ for lattice directed polymers in every dimension. For a Brownian polymer in a Gaussian environment that is white in time and smooth in space, and hence for the KPZ equation with such a noise, Gu and Komorowski~\cite{GuKomorowski2022} proved that the variance is at most $Ct/\log t$ in every dimension. In a related direction, Chatterjee~\cite{Chatterjee2023} connected sublinear variance to surface roughness. In rotationally invariant first-passage percolation, Basu, Sidoravicius, and Sly~\cite{BasuSidoraviciusSly2026} proved a power-law variance bound $t^{1-\eps}$ in the plane, and Armstrong and Bou-Rabee~\cite{ArmstrongBouRabee2026} introduced a multiscale induction that gives such a bound in every dimension $d\ge2$.
 
 In this article we prove two groups of bounds. The first one concerns dimension one. For the KPZ equation driven by a Gaussian noise that is white in time and smooth in space, with flat initial condition, Theorem~\ref{thm:one} gives
 \[
@@ -157,6 +159,8 @@ Result & Model & Variance of the free energy\\
 \midrule
 Bal\'azs et al.~\cite{BalazsQuastelSeppalainen2011} & KPZ equation, $d=1$, noise white in space, stationary measure & of order $t^{2/3}$\\
 Alexander and Zygouras~\cite{AlexanderZygouras2013} & lattice polymers, every $d$ & at most $Ct/\log t$\\
+Gu and Komorowski~\cite{GuKomorowski2022} & Gaussian environment white in time and smooth in space, KPZ equation, every $d$ & at most $Ct/\log t$\\
+Basu et al.~\cite{BasuSidoraviciusSly2026} & rotationally invariant first-passage percolation, $d=2$ & at most $Ct^{1-\eps}$\\
 Armstrong and Bou-Rabee~\cite{ArmstrongBouRabee2026} & rotationally invariant first-passage percolation, $d\ge2$ & at most $Ct^{1-\eps}$\\
 Comets and Yoshida~\cite{CometsYoshida2004b} & Poisson environment, $d=1$ & at least $c\,t^{1/4-\delta}$\\
 \midrule
@@ -164,7 +168,7 @@ Theorems~\ref{thm:one} and~\ref{thm:initial} & KPZ equation, $d=1$, noise smooth
 Theorem~\ref{thm:main} & shear-invariant polymers, every $d$ & at most $Ct^{1-\eps}$\\
 \bottomrule
 \end{tabular}
-\caption{Known bounds and bounds of this article. In first-passage percolation, $t$ is the distance and the passage time replaces the free energy. The lower bound of Theorem~\ref{thm:one} is stated for the flat initial condition.}\label{tab:known}
+\caption{Known bounds and bounds of this article. In first-passage percolation, $t$ is the distance and the passage time replaces the free energy. The lower bound $c\,t^{2/5}$ is proved for the flat initial condition and for the point-to-point free energy, if $\int\varphi\ne0$.}\label{tab:known}
 \end{table}
 
 \subsection{The KPZ equation in dimension one}\label{sec:kpzone}
@@ -179,7 +183,7 @@ The height $h$ is the free energy of a directed polymer. Let $\br_a$ denote the 
 \begin{equation}\label{eq:energyone}
 H(\gamma)\defeq\int_{[0,t]\times\R}\varphi(\gamma(s)-z)\,\xi(ds,dz).
 \end{equation}
-By the Feynman--Kac formula and the invariance of $\xi$ under time reversal, the processes $h(t,\cdot)$ and $a\mapsto\nu\log\br_a[e^{H(\gamma)/\nu}]$ have the same distribution. The \emph{polymer started at $a$} is the random probability measure on paths whose density with respect to this Brownian motion is proportional to $e^{H(\gamma)/\nu}$. Its endpoint $\gamma(t)$ is free. We denote the expectation under this measure by $\pol\cdot_a$.
+By the Feynman--Kac formula and the invariance of $\xi$ under time reversal, the processes $h(t,\cdot)$ and $a\mapsto\nu\log\br_a[e^{H(\gamma)/\nu}]$ have the same distribution. The \emph{polymer started at $a$} is the random probability measure on paths whose density with respect to this Brownian motion is proportional to $e^{H(\gamma)/\nu}$. Its endpoint $\gamma(t)$ is free. We denote the expectation under this measure by $\pol\cdot_a$. Because of the time reversal, the point $x$ of $h(t,x)$ corresponds to the starting point $a$ of the paths.
 
 \begin{mainresult}
 \begin{theorem}\label{thm:one}
@@ -203,7 +207,7 @@ In particular, $\Var h(t,x)\le t^{2/3}\,e^{C\sqrt{\log t}}$.
 \end{theorem}
 \end{mainresult}
 
-In~(iii), the brackets denote the expectation over the paths for a given noise, and $\EE$ is the expectation over the noise. The factor $e^{C\sqrt{\log t}}$ grows more slowly than every power of $t$. Hence $\Var h(t,x)\le C_\delta t^{2/3+\delta}$ for every $\delta>0$. The exponents $1/3$ for the fluctuations and $2/3$ for the transverse displacement are the ones predicted by KPZ universality. The exponent $2/5$ of the lower bound is smaller than the predicted one. The theorem describes the behavior for large $t$. The constant $C$ is not computed, and $t^{2/3}e^{C\sqrt{\log t}}$ is smaller than $t$ only if $\log t>9C^2$. This means $t>8.1\cdot10^3$ if $C=1$, and $t>4.3\cdot10^{15}$ if $C=2$.
+In~(iii), the brackets denote the expectation over the paths for a given noise, and $\EE$ is the expectation over the noise. The factor $e^{C\sqrt{\log t}}$ grows more slowly than every power of $t$. Hence $\Var h(t,x)\le C_\delta t^{2/3+\delta}$ for every $\delta>0$. The exponents $1/3$ for the fluctuations and $2/3$ for the transverse displacement are the ones predicted by KPZ universality. The exponent $2/5$ of the lower bound is smaller than the predicted one. The theorem describes the behavior for large $t$. The constant $C$ is not computed, and $t^{2/3}e^{C\sqrt{\log t}}$ is smaller than $t$ only if $\log t>9C^2$. This means $t>8.1\cdot10^3$ if $C=1$, and $t>4.3\cdot10^{15}$ if $C=2$. It is smaller than $t/\log t$ only for $t$ larger than about $10^{10.6}$ if $C=1$, and about $10^{25}$ if $C=2$. The factor $e^{Cp}$ in~(i) gives tails of the form $e^{-c(\log r)^2}$ for the fluctuations, as in~(iii). They are weaker than exponential tails.
 
 The next theorem concerns other initial conditions. For $x,y\in\R$, let $A(0,x;t,y)$ be $\nu$ times the logarithm of the expectation of $e^{H(\gamma)/\nu}$ for a Brownian bridge $\gamma$ on $[0,t]$ from $x$ to $y$ with variance $\nu$ per unit time. This is the point-to-point free energy. Its distribution does not depend on $x$ and $y$, as recalled in~\eqref{eq:shear}. Set $A_t\defeq A(0,0;t,0)$, and let $g_s$ be the density of the normal distribution with mean $0$ and variance $s$.
 
@@ -223,25 +227,26 @@ In particular, $\Var h(t,x)\le t^{2/3}\,e^{C\sqrt{\log t}}$.
 
 The function $\nu\log\int_\R g_{\nu t}(x-y)\,e^{h_0(y)/\nu}\,dy$ is the solution of~\eqref{eq:kpzone} without noise. Theorem~\ref{thm:initial}~(ii) thus states that the noise adds the deterministic term $\EE[A_t]$, which does not depend on $h_0$, and a fluctuation of order at most $t^{1/3}e^{C\sqrt{\log t}}$. Theorem~\ref{thm:kickone} below gives the corresponding statements for random kicks.
 
-For a noise that is also white in space, Bal\'azs, Quastel, and Sepp\"al\"ainen~\cite{BalazsQuastelSeppalainen2011} proved that the variance is of order $t^{2/3}$ when the equation starts from its stationary measure, and Gu and Komorowski~\cite{GuKomorowski2023} gave a second proof. On a torus, Dunlap, Gu, and Komorowski~\cite{DunlapGuKomorowski2023} proved variance bounds of the expected order when the length of the torus is at most of order $t^{2/3}$. They state the extension to noises that are colored in space as a natural conjecture~\cite[Section~5.3]{DunlapGuKomorowski2023}. These proofs use the explicit stationary measure, which is a Brownian motion or a Brownian bridge. For the noise in~\eqref{eq:kpzone}, no explicit stationary measure is known, and the proofs of Theorems~\ref{thm:one} and~\ref{thm:initial} use none. We have not found an upper bound of this order for such a noise in the literature.
+For a noise that is also white in space, Bal\'azs, Quastel, and Sepp\"al\"ainen~\cite{BalazsQuastelSeppalainen2011} proved that the variance is of order $t^{2/3}$ when the equation starts from its stationary measure, and Gu and Komorowski~\cite{GuKomorowski2023} gave a second proof. On a torus, Dunlap, Gu, and Komorowski~\cite{DunlapGuKomorowski2023} proved variance bounds of the expected order when the length of the torus is at most of order $t^{2/3}$. They state the extension to noises that are colored in space as a natural conjecture~\cite[Section~5.3]{DunlapGuKomorowski2023}. These proofs use the explicit stationary measure, which is a Brownian motion or a Brownian bridge. For the noise in~\eqref{eq:kpzone}, no explicit stationary measure is known, and the proofs of Theorems~\ref{thm:one} and~\ref{thm:initial} use none. For such a noise, the best general upper bound that we have found in the literature is $Ct/\log t$~\cite{GuKomorowski2022}.
 
 For the lower bound, Comets and Yoshida~\cite{CometsYoshida2004b} proved that the variance of the free energy of a Brownian polymer in a Poisson environment in dimension one is at least $ct^{1/4-\delta}$ for every $\delta>0$. They also explained that the relations $2\chi\ge1-\zeta$ and $\chi\ge2\zeta-1$ between the exponent $\chi$ of the fluctuations and the exponent $\zeta$ of the transverse displacement lead to $\chi\ge1/5$ at a heuristic level~\cite[Remark~3.2.2]{CometsYoshida2004b}. The proof of Theorem~\ref{thm:one}~(iv) follows this argument. The invariance of the noise under shears makes the second relation rigorous at every fixed time $t$.
 
-Figure~\ref{fig:bounds} compares the orders of the known bounds with simulated values. The ratio of $t/\log t$ to $t^{2/3}$ is $t^{1/3}/\log t$. It is about $1.4$ at $t=10^3$, $7$ at $t=10^6$, and $48$ at $t=10^9$. These numbers compare the orders without the constants and without the factor $e^{C\sqrt{\log t}}$. The variance lies between the dotted line and the line of order $t^{2/3}$, up to constants and up to the factor $e^{C\sqrt{\log t}}$. Theorems~\ref{thm:one} and~\ref{thm:initial} are proved in Section~\ref{sec:one}.
+Figure~\ref{fig:bounds} compares the orders of the known bounds with simulated values. The factor $e^{C\sqrt{\log t}}$ is important at moderate times. For $C=1$, the bound of Theorem~\ref{thm:one} becomes smaller than the order $t/\log t$ only at the crossing on the right of the figure. Theorems~\ref{thm:one} and~\ref{thm:initial} are proved in Section~\ref{sec:one}.
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[illustration, width=11.4cm, height=7.4cm, xmode=log, ymode=log, log basis x=10, log basis y=10, xlabel={time $t$}, ylabel={$\Var h(t,0)/t$}, xmin=0.8, xmax=1e9, ymin=4e-4, ymax=1.3, xtick={1,1e3,1e6,1e9}, xticklabels={$1$,$10^3$,$10^6$,$10^9$}, ytick={0.001,0.01,0.1,1}, yticklabels={$0.001$,$0.01$,$0.1$,$1$}, legend style={at={(1.03,0.5)}, anchor=west}]
-\addplot[black!75, series] coordinates {(1,0.6017) (1e9,0.6017)};
-\addplot[seriestwo, series, dash pattern=on 6pt off 3pt] coordinates {(3,0.55375) (4.686,0.39385) (7.32,0.30561) (11.43,0.24967) (17.86,0.21104) (27.9,0.18276) (43.58,0.16117) (68.08,0.14414) (106.3,0.13036) (166.1,0.11899) (259.5,0.10944) (405.4,0.10131) (633.2,0.09431) (989.1,0.08821) (1545,0.08285) (2414,0.07811) (3770,0.07388) (5889,0.07008) (9199,0.06666) (1.437e+04,0.06355) (2.245e+04,0.06072) (3.506e+04,0.05813) (5.477e+04,0.05576) (8.556e+04,0.05357) (1.336e+05,0.05154) (2.088e+05,0.04967) (3.261e+05,0.04792) (5.094e+05,0.04629) (7.957e+05,0.04477) (1.243e+06,0.04335) (1.942e+06,0.04202) (3.033e+06,0.04076) (4.738e+06,0.03958) (7.401e+06,0.03846) (1.156e+07,0.03741) (1.806e+07,0.03641) (2.821e+07,0.03546) (4.406e+07,0.03456) (6.883e+07,0.03371) (1.075e+08,0.03290) (1.68e+08,0.03212) (2.624e+08,0.03138) (4.098e+08,0.03068) (6.402e+08,0.03000) (1e+09,0.02936)};
-\addplot[seriesone, series, line width=1.7pt] coordinates {(1,0.6017) (1e9,0.0006017)};
+\begin{axis}[illustration, width=11.4cm, height=7.4cm, xmode=log, ymode=log, log basis x=10, log basis y=10, xlabel={time $t$}, ylabel={$\Var h(t,0)/t$}, xmin=0.8, xmax=1e15, ymin=4e-4, ymax=1.6, xtick={1,1e3,1e6,1e9,1e12,1e15}, xticklabels={$1$,$10^3$,$10^6$,$10^9$,$10^{12}$,$10^{15}$}, ytick={0.001,0.01,0.1,1}, yticklabels={$0.001$,$0.01$,$0.1$,$1$}, legend style={at={(1.03,0.5)}, anchor=west}]
+\addplot[black!75, series] coordinates {(1,0.6017) (1e15,0.6017)};
+\addplot[seriestwo, series, dash pattern=on 6pt off 3pt] coordinates {(3,0.55375) (5.238,0.36738) (9.146,0.27487) (15.97,0.21957) (27.88,0.18280) (48.68,0.15658) (85,0.13694) (148.4,0.12167) (259.1,0.10947) (452.4,0.09949) (790,0.09118) (1379,0.08415) (2408,0.07813) (4205,0.07291) (7342,0.06834) (1.282e+04,0.06432) (2.238e+04,0.06074) (3.908e+04,0.05754) (6.823e+04,0.05466) (1.191e+05,0.05205) (2.08e+05,0.04968) (3.632e+05,0.04752) (6.341e+05,0.04554) (1.107e+06,0.04371) (1.933e+06,0.04203) (3.375e+06,0.04047) (5.893e+06,0.03902) (1.029e+07,0.03768) (1.797e+07,0.03642) (3.137e+07,0.03524) (5.477e+07,0.03414) (9.563e+07,0.03311) (1.67e+08,0.03213) (2.915e+08,0.03121) (5.09e+08,0.03034) (8.888e+08,0.02952) (1.552e+09,0.02875) (2.71e+09,0.02801) (4.731e+09,0.02731) (8.26e+09,0.02664) (1.442e+10,0.02601) (2.518e+10,0.02540) (4.397e+10,0.02482) (7.677e+10,0.02427) (1.34e+11,0.02374) (2.34e+11,0.02324) (4.086e+11,0.02275) (7.135e+11,0.02229) (1.246e+12,0.02184) (2.175e+12,0.02141) (3.798e+12,0.02100) (6.631e+12,0.02061) (1.158e+13,0.02022) (2.021e+13,0.01986) (3.529e+13,0.01950) (6.163e+13,0.01916) (1.076e+14,0.01883) (1.879e+14,0.01851) (3.28e+14,0.01820) (5.727e+14,0.01790) (1e+15,0.01761)};
+\addplot[seriesone, series, line width=1.7pt] coordinates {(1,0.60170) (1.778,1.06060) (3.162,1.19868) (5.623,1.25921) (10,1.27367) (17.78,1.25750) (31.62,1.22039) (56.23,1.16906) (100,1.10839) (177.8,1.04207) (316.2,0.97282) (562.3,0.90273) (1000,0.83333) (1778,0.76576) (3162,0.70082) (5623,0.63907) (1e+04,0.58085) (1.778e+04,0.52638) (3.162e+04,0.47572) (5.623e+04,0.42887) (1e+05,0.38575) (1.778e+05,0.34623) (3.162e+05,0.31014) (5.623e+05,0.27731) (1e+06,0.24752) (1.778e+06,0.22058) (3.162e+06,0.19628) (5.623e+06,0.17440) (1e+07,0.15475) (1.778e+07,0.13714) (3.162e+07,0.12138) (5.623e+07,0.10731) (1e+08,0.09477) (1.778e+08,0.08361) (3.162e+08,0.07368) (5.623e+08,0.06488) (1e+09,0.05707) (1.778e+09,0.05016) (3.162e+09,0.04405) (5.623e+09,0.03865) (1e+10,0.03389) (1.778e+10,0.02969) (3.162e+10,0.02599) (5.623e+10,0.02274) (1e+11,0.01988) (1.778e+11,0.01737) (3.162e+11,0.01517) (5.623e+11,0.01323) (1e+12,0.01154) (1.778e+12,0.01006) (3.162e+12,0.00876) (5.623e+12,0.00763) (1e+13,0.00664) (1.778e+13,0.00577) (3.162e+13,0.00502) (5.623e+13,0.00436) (1e+14,0.00379) (1.778e+14,0.00329) (3.162e+14,0.00285) (5.623e+14,0.00248) (1e+15,0.00215)};
+\addplot[seriesone, series, line width=.9pt, dash pattern=on 1.5pt off 1.5pt] coordinates {(1,0.6017) (1e15,6.017e-6)};
 \addplot[only marks, mark=*, mark size=1.7pt, mark options={fill=white, draw=black, line width=.6pt}, error bars/.cd, y dir=both, y explicit, error bar style={line width=.5pt}, error mark options={rotate=90, mark size=1.4pt, line width=.5pt}] coordinates {(1,0.6017) +- (0,0.0103) (2,0.4682) +- (0,0.0078) (3,0.3975) +- (0,0.0069) (4,0.3619) +- (0,0.0075) (6,0.3064) +- (0,0.0065) (8,0.2782) +- (0,0.0078) (11,0.2470) +- (0,0.0069) (16,0.2194) +- (0,0.0065) (23,0.1876) +- (0,0.0068) (32,0.1659) +- (0,0.0060) (45,0.1443) +- (0,0.0059) (64,0.1235) +- (0,0.0054) (91,0.1077) +- (0,0.0058) (128,0.0979) +- (0,0.0058) (181,0.0855) +- (0,0.0055) (256,0.0795) +- (0,0.0052) (362,0.0702) +- (0,0.0051) (512,0.0606) +- (0,0.0059) (724,0.0593) +- (0,0.0075) (1024,0.0508) +- (0,0.0066)};
-\addplot[black!75, series, dotted] coordinates {(1,0.6017) (1e9,2.3954e-6)};
-\legend{{order $t$}, {order $t/\log t$}, {order $t^{2/3}$}, {simulation}, {order $t^{2/5}$}}
+\addplot[black!75, series, dotted] coordinates {(1,0.6017) (1e15,6.017e-10)};
+\legend{{order $t$}, {order $t/\log t$}, {$t^{2/3}e^{C\sqrt{\log t}}$, $C=1$}, {order $t^{2/3}$}, {simulation}, {order $t^{2/5}$}}
 \end{axis}
 \end{tikzpicture}
-\caption{Variance of the KPZ height in dimension one, divided by $t$. The circles are simulated values for~\eqref{eq:kpzone} with $\nu=1$ and $\varphi(x)$ proportional to $\exp(-1/(1-x^2))$ on $\mathopen]-1,1[$, normalized by $\int\varphi^2=1$. The simulation uses $48$ independent copies on a circle of length $1024$, and the bars show two standard errors. The first three lines show the orders of upper bounds: $t$ (Gaussian concentration), $t/\log t$ (proved for lattice polymers in~\cite{AlexanderZygouras2013}), and $t^{2/3}$ (Theorem~\ref{thm:one}, up to the factor $e^{C\sqrt{\log t}}$ that is omitted here). Each of them carries the smallest constant for which it lies above the simulated values. The dotted line shows the order $t^{2/5}$ of the lower bound in Theorem~\ref{thm:one}, with the largest constant for which it lies below the simulated values. The constants of the theorems are not computed.}\label{fig:bounds}
+\caption{Variance of the KPZ height in dimension one, divided by $t$. The circles are simulated values for~\eqref{eq:kpzone} with $\nu=1$ and $\varphi(x)$ proportional to $\exp(-1/(1-x^2))$ on $\mathopen]-1,1[$, normalized by $\int\varphi^2=1$. The simulation uses $48$ independent copies on a circle of length $1024$, and the bars show two standard errors. The gray line, the dashed line, and the thick line show upper bounds: $t$ (Gaussian concentration), $t/\log t$ (\cite{GuKomorowski2022}), and $t^{2/3}e^{C\sqrt{\log t}}$ (Theorem~\ref{thm:one}) for the illustrative value $C=1$. The thin line shows the predicted order $t^{2/3}$. Each upper line carries the smallest constant for which it lies above the simulated values. The dotted line shows the order $t^{2/5}$ of the lower bound in Theorem~\ref{thm:one}, with the largest constant for which it lies below the simulated values. The constants of the theorems are not computed.}\label{fig:bounds}
 \end{figure}
 
 \subsection{Directed polymers and main results}\label{sec:model}
@@ -317,7 +322,7 @@ Under Assumption~\ref{ass}, there exists a constant $C<\infty$, depending only o
 \end{mainresult}
 
 \begin{remark}[Disorder regimes and the exponent $\eps$]\label{rem:regimes}
-The second inequality of Theorem~\ref{thm:conseq} shows that the transverse displacement of the polymer is of order at most $t^{3/4-\eps/4}$. In dimension $d\ge3$ and weak disorder, the fluctuations of the free-endpoint free energy already remain bounded as $t\to\infty$~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, so Theorems~\ref{thm:main} and~\ref{thm:conseq} are non-optimal in that regime. They are of interest in the strong-disorder regime, which contains all $d\in\{1,2\}$ as well as sufficiently strong disorder in every $d\ge3$. As in~\cite{ArmstrongBouRabee2026}, the multiscale induction yields a strictly positive $\eps$ depending only on $d$ and $B$, but does not provide a practically useful quantitative value of $\eps$. For a Gaussian environment in dimension one, Theorems~\ref{thm:one}, \ref{thm:initial}, and~\ref{thm:kickone} give explicit exponents.
+The second inequality of Theorem~\ref{thm:conseq} shows that the transverse displacement of the polymer is of order at most $t^{3/4-\eps/4}$. In dimension $d\ge3$ and weak disorder, the fluctuations of the free-endpoint free energy already remain bounded as $t\to\infty$~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, so Theorems~\ref{thm:main} and~\ref{thm:conseq} are non-optimal in that regime. They are of interest in the strong-disorder regime, which for lattice polymers contains all $d\in\{1,2\}$ and sufficiently strong disorder in every $d\ge3$~\cite{Comets2017}. As in~\cite{ArmstrongBouRabee2026}, the multiscale induction yields a strictly positive $\eps$ depending only on $d$ and $B$, but does not provide a practically useful quantitative value of $\eps$. For a Gaussian environment in dimension one, Theorems~\ref{thm:one}, \ref{thm:initial}, and~\ref{thm:kickone} give explicit exponents.
 \end{remark}
 
 \subsection{Models covered: KPZ, Poisson polymers, and zero temperature}\label{sec:examples}
@@ -346,10 +351,10 @@ Let $d\ge1$, $\nu>0$, let $\varphi$ be a smooth compactly supported function on 
 In particular, $\Var h(t,x)\le2C^2t^{1-\eps}$.
 \end{corollary}
 
-When $\nu\le1$ and $\varphi$ is supported in the unit ball, Corollary~\ref{cor:kpz} is an immediate consequence of Theorem~\ref{thm:conseq} and spatial stationarity. The general case reduces to this one by rescaling $h'(t,x)=r^{-2}h(t,rx)$ for a sufficiently large $r>0$, which solves~\eqref{eq:kpz} with viscosity $\nu/r^2$ in place of $\nu$ and a smooth-in-space, white-in-time noise whose spatial correlation range is divided by $r$. In dimension one, Theorem~\ref{thm:one} gives the exponent $1/3$ up to the factor $e^{C\sqrt{\log t}}$ for all moments, while Corollary~\ref{cor:kpz} controls an exponential moment.
+When $\nu\le1$ and $\varphi$ is supported in the unit ball, Corollary~\ref{cor:kpz} is an immediate consequence of Theorem~\ref{thm:conseq} and spatial stationarity. The general case reduces to this one by rescaling $h'(t,x)=r^{-2}h(t,rx)$ for a sufficiently large $r>0$, which solves~\eqref{eq:kpz} with viscosity $\nu/r^2$ in place of $\nu$ and a smooth-in-space, white-in-time noise whose spatial correlation range is divided by $r$. The restriction to integer times comes from the decomposition into time steps of length $1$. In dimension one, Theorem~\ref{thm:one} gives the exponent $1/3$ up to the factor $e^{C\sqrt{\log t}}$ for all moments, while Corollary~\ref{cor:kpz} controls an exponential moment.
 
 \begin{example}[Poisson environment]\label{ex:poisson}
-Let $\xi$ be a homogeneous Poisson point process on $\R\times\R^d$, let $\varphi$ be a continuous function supported in the closed unit ball, and let $H_i(\gamma)$ be the sum of $\varphi(\gamma(\tau)-z)$ over all points $(\tau,z)$ of $\xi$ with $\tau\in\mathopen]i-1,i]$. This is a smoothed version of the Brownian polymer in a Poisson environment studied by Comets and Yoshida~\cite{CometsYoshida2004}. For any bridge $\gamma^\circ$ from $(0,0)$ to $(1,0)$, the supremum $S(\gamma^\circ)$ defined as in Example~\ref{ex:gauss} is at most $\norm\varphi_\infty$ times the number of Poisson points lying within distance $1+2\sqrt d$ of $\gamma^\circ([0,1])$, a Poisson random variable whose parameter is bounded uniformly in $\gamma^\circ$. Assumption~\ref{ass} therefore holds as in Example~\ref{ex:gauss}.
+Let $\xi$ be a homogeneous Poisson point process on $\R\times\R^d$, let $\varphi$ be a continuous function supported in the closed unit ball, and let $H_i(\gamma)$ be the sum of $\varphi(\gamma(\tau)-z)$ over all points $(\tau,z)$ of $\xi$ with $\tau\in\mathopen]i-1,i]$. This is a smoothed version of the Brownian polymer in a Poisson environment studied by Comets and Yoshida~\cite{CometsYoshida2004}. For any bridge $\gamma^\circ$ from $(0,0)$ to $(1,0)$, the supremum $S(\gamma^\circ)$ defined as in Example~\ref{ex:gauss} is at most $\norm\varphi_\infty$ times the number of Poisson points $(\tau,z)$ with $\tau\in\mathopen]0,1]$ and $\abs{z-\gamma^\circ(\tau)}\le1+2\sqrt d$. This number is a Poisson variable whose parameter is the volume of a ball of radius $1+2\sqrt d$, for every $\gamma^\circ$. Assumption~\ref{ass} therefore holds as in Example~\ref{ex:gauss}.
 \end{example}
 
 \begin{example}[Random kicks and zero temperature]\label{ex:kicks}
@@ -384,9 +389,9 @@ Then~\eqref{eq:main} holds with $A_t^0$ in place of $A(0,x;t,y)$, for constants 
 
 \subsection{Context and comparison with first-passage percolation}
 
-To situate Theorems~\ref{thm:main} and~\ref{thm:conseq} within the literature, recall first the known results on directed polymers and the KPZ equation~\cite{KardarParisiZhang1986}. In dimension $d=1$, variance bounds of order $t^{2/3}$ are known for models with explicit stationary measures~\cite{BalazsQuastelSeppalainen2011,Seppalainen2012}, including a recent class of lattice models with product stationary measures that are not expected to be exactly solvable~\cite{KolodziejekSorensenZeng2026}. In dimensions $d\ge3$, weak disorder produces bounded fluctuations for the free-endpoint free energy~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, whereas at strong disorder (and in $d=2$) the fluctuation exponent remains unsettled~\cite{LapasGomesOliveira2026}. For general lattice directed polymers with nearly gamma disorder in arbitrary dimension, Alexander and Zygouras~\cite{AlexanderZygouras2013} proved subgaussian concentration on the scale $(t/\log t)^{1/2}$, giving variance of order $t/\log t$; related links between sublinear variance and interface roughness were developed by Chatterjee~\cite{Chatterjee2023}. Regarding transverse fluctuations, M\'ejane~\cite{Mejane2004} proved the upper bound $3/4$ in every dimension for Gaussian random kicks, Bakhtin and Li~\cite{BakhtinLi2019} established concentration on scale $t^{1/2}$ up to logarithms and the $3/4$ transverse exponent bound for one-dimensional kicked polymers, and Bezerra, Tindel, and Viens~\cite{BezerraTindelViens2008} proved superdiffusivity lower bounds in dimension one for Brownian polymers in Gaussian environments. To our knowledge, no previous power-law bound $\Var A_t\le Ct^{1-\eps}$ or transverse bound strictly below $3/4$ was known for directed polymer models without an explicit stationary measure.
+To situate Theorems~\ref{thm:main} and~\ref{thm:conseq} within the literature, recall first the known results on directed polymers and the KPZ equation~\cite{KardarParisiZhang1986}. In dimension $d=1$, variance bounds of order $t^{2/3}$ are known for models with explicit stationary measures~\cite{BalazsQuastelSeppalainen2011,Seppalainen2012}, including a recent class of lattice models with product stationary measures that are not expected to be exactly solvable~\cite{KolodziejekSorensenZeng2026}. In dimensions $d\ge3$, weak disorder produces bounded fluctuations for the free-endpoint free energy~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, whereas at strong disorder (and in $d=2$) the fluctuation exponent remains unsettled~\cite{LapasGomesOliveira2026}. For general lattice directed polymers with nearly gamma disorder in arbitrary dimension, Alexander and Zygouras~\cite{AlexanderZygouras2013} proved subgaussian concentration on the scale $(t/\log t)^{1/2}$, giving a variance of order at most $t/\log t$. Gu and Komorowski~\cite{GuKomorowski2022} proved the bound $Ct/\log t$ for the Gaussian environment of Example~\ref{ex:gauss}. Links between sublinear variance and interface roughness were developed by Chatterjee~\cite{Chatterjee2023}. Regarding transverse fluctuations, M\'ejane~\cite{Mejane2004} proved the upper bound $3/4$ in every dimension for Gaussian random kicks, Bakhtin and Li~\cite{BakhtinLi2019} established concentration on scale $t^{1/2}$ up to logarithms and the $3/4$ transverse exponent bound for one-dimensional kicked polymers, and Bezerra, Tindel, and Viens~\cite{BezerraTindelViens2008} proved superdiffusivity lower bounds in dimension one for Brownian polymers in Gaussian environments. To our knowledge, no previous power-law bound $\Var A_t\le Ct^{1-\eps}$ or transverse bound strictly below $3/4$ was known for directed polymer models without an explicit stationary measure.
 
-In first-passage percolation, Kesten~\cite{Kesten1993} asked for a power-law variance bound and Benjamini, Kalai, and Schramm~\cite{BenjaminiKalaiSchramm2003} achieved the first sublinear improvement, of order $t/\log t$. Recently, Basu, Sidoravicius, and Sly~\cite{BasuSidoraviciusSly2026} improved this bound in two dimensions for rotationally invariant models, and Armstrong and Bou-Rabee~\cite{ArmstrongBouRabee2026} obtained a power-law bound $t^{1-\eps}$ in every dimension $d\ge2$ via an induction on scales. Our proof of Theorem~\ref{thm:main} adapts the multiscale induction of~\cite{ArmstrongBouRabee2026} to shear-invariant directed polymers at positive temperature. In the plane, a recent draft of Armstrong~\cite{ArmstrongDraft2026}, not yet published, proposes a bound at the scale $n^{1/3}$ for first-passage percolation over the distance $n$. The proof of the upper bound in Theorem~\ref{thm:one} follows its scheme in the last step, as explained in Section~\ref{sec:one}.
+In first-passage percolation, Kesten~\cite{Kesten1993} asked for a power-law variance bound and Benjamini, Kalai, and Schramm~\cite{BenjaminiKalaiSchramm2003} achieved the first sublinear improvement, of order $t/\log t$. Recently, Basu, Sidoravicius, and Sly~\cite{BasuSidoraviciusSly2026} obtained a power-law bound $t^{1-\eps}$ in two dimensions for rotationally invariant models, and Armstrong and Bou-Rabee~\cite{ArmstrongBouRabee2026} in every dimension $d\ge2$ via an induction on scales. Our proof of Theorem~\ref{thm:main} adapts the multiscale induction of~\cite{ArmstrongBouRabee2026} to shear-invariant directed polymers at positive temperature. In the plane, a recent draft of Armstrong~\cite{ArmstrongDraft2026}, not yet published, proposes the variance bound $Cn^{2/3}$, without a correction factor, for rotationally invariant first-passage percolation over the distance $n$. The proof of the upper bound in Theorem~\ref{thm:one} follows its scheme in the last step, as explained in Section~\ref{sec:one}.
 
 \begin{remark}[Role of shear invariance and exclusion of lattice models]\label{rem:shear}
 The proof uses exact shear invariance (Assumption~\ref{ass}~(3)) at every scale. In first-passage percolation, rotational invariance forces the limiting norm to be Euclidean, supplying uniform curvature of the limit shape in every direction. In the directed setting, shifting a Brownian bridge from $(s,0)$ to $(t,0)$ by an affine path $\alpha$ with $\alpha(s)=x$ and $\alpha(t)=y$ corresponds, via the Cameron--Martin--Girsanov formula, to the exact quadratic energy cost $\abs{y-x}^2/(2(t-s))$ appearing in~\eqref{eq:ZA}. Under Assumption~\ref{ass}~(3), the residual free-energy field $A(s,x;t,y)$ is therefore strictly stationary in $(x,y)$ for all slopes, as recorded in~\eqref{eq:shear}. The parabolic cost is exact for every slope, whereas rotational invariance gives a parabolic cost only asymptotically at small angles. Discrete lattice polymers lack exact continuous shear invariance and are therefore not covered by Theorem~\ref{thm:main}.
@@ -403,7 +408,7 @@ Three features distinguish our setting from the zero-temperature, rotationally i
 
 \subsection{Simulation and proof overview}\label{sec:method}
 
-Before turning to the proofs, Figure~\ref{fig:sim} illustrates the fluctuation regimes empirically for the random-kick energy $H_i(\gamma)=\omega_i(\gamma(i-1))$ at $\nu=1$, where the fields $\omega_i$ are independent Gaussian fields of standard deviation $a$ and spatial correlation range $2$, simulated on a spatial grid of spacing $1/2$ with periodic boundary conditions. For $d=1$ the estimated standard deviation of $A_t^{\mathrm{flat}}$ tracks the predicted slope $1/3$; for $d=2$ and for strong disorder ($a=3$) in $d=3$ the growth is slower still; and for weak disorder ($a=1$) in $d=3$ the fluctuations nearly saturate at large $t$. In all four cases the slope lies clearly below the diffusive value $1/2$. These simulations serve purely as an illustration; no rigorous result in this paper relies on them. For $d=1$ and kicks with a finite correlation range on the whole line, Theorem~\ref{thm:kickone} proves that the slope lies asymptotically between $1/5$ and $1/3$.
+Before turning to the proofs, Figure~\ref{fig:sim} illustrates the fluctuation regimes empirically for the random-kick energy $H_i(\gamma)=\omega_i(\gamma(i-1))$ at $\nu=1$, where the fields $\omega_i$ are independent Gaussian fields of standard deviation $a$ and spatial correlation range $2$, simulated on a spatial grid of spacing $1/2$ with periodic boundary conditions. For $d=1$ the estimated standard deviation of $A_t^{\mathrm{flat}}$ is close to the predicted slope $1/3$ (dotted line) for large $t$; for $d=2$ and for strong disorder ($a=3$) in $d=3$ the growth is slower still; and for weak disorder ($a=1$) in $d=3$ the fluctuations nearly saturate at large $t$. In all four cases the slope lies clearly below the diffusive value $1/2$. These simulations serve purely as an illustration; no rigorous result in this paper relies on them. For $d=1$ and kicks with a finite correlation range on the whole line, Theorem~\ref{thm:kickone} proves that the slope lies asymptotically between $1/5$ and $1/3$.
 
 \begin{figure}[ht]
 \centering
@@ -414,10 +419,11 @@ Before turning to the proofs, Figure~\ref{fig:sim} illustrates the fluctuation r
 \addplot[seriesthree, series, mark=*, mark size=1.5pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=.5pt}, error mark options={rotate=90, mark size=1.4pt, line width=.5pt}] coordinates {(1,0.906) +- (0,0.011) (2,1.132) +- (0,0.014) (3,1.287) +- (0,0.009) (4,1.379) +- (0,0.031) (6,1.552) +- (0,0.067) (8,1.637) +- (0,0.083) (11,1.794) +- (0,0.091) (16,2.026) +- (0,0.091) (23,2.104) +- (0,0.103) (32,2.146) +- (0,0.070) (45,2.237) +- (0,0.062) (64,2.393) +- (0,0.117) (91,2.677) +- (0,0.109) (128,2.622) +- (0,0.127)};
 \addplot[seriesthree, series, mark=*, mark size=1.7pt, mark options={fill=white, draw=seriesthree}, error bars/.cd, y dir=both, y explicit, error bar style={line width=.5pt}, error mark options={rotate=90, mark size=1.4pt, line width=.5pt}] coordinates {(1,0.220) +- (0,0.001) (2,0.260) +- (0,0.003) (3,0.282) +- (0,0.001) (4,0.293) +- (0,0.001) (6,0.308) +- (0,0.003) (8,0.320) +- (0,0.005) (11,0.328) +- (0,0.002) (16,0.344) +- (0,0.006) (23,0.350) +- (0,0.003) (32,0.347) +- (0,0.003) (45,0.356) +- (0,0.005) (64,0.358) +- (0,0.005) (91,0.362) +- (0,0.003) (128,0.378) +- (0,0.005)};
 \addplot[reference] coordinates {(6,3.6) (90,13.943)};
-\legend{{$d=1$, $a=1$}, {$d=2$, $a=2$}, {$d=3$, $a=3$}, {$d=3$, $a=1$}, {slope $1/2$}}
+\addplot[black!75, series, dotted] coordinates {(30,2.9) (3000,13.46)};
+\legend{{$d=1$, $a=1$}, {$d=2$, $a=2$}, {$d=3$, $a=3$}, {$d=3$, $a=1$}, {slope $1/2$}, {slope $1/3$}}
 \end{axis}
 \end{tikzpicture}
-\caption{Estimated standard deviation of $A_t^{\mathrm{flat}}$ for polymers with Gaussian random kicks of standard deviation $a$, plotted on log--log axes. Error bars indicate one standard error; diffusive scaling ($\Var A_t^{\mathrm{flat}}\asymp t$) corresponds to the dashed reference line of slope $1/2$.}\label{fig:sim}
+\caption{Estimated standard deviation of $A_t^{\mathrm{flat}}$ for polymers with Gaussian random kicks of standard deviation $a$, plotted on log--log axes. Error bars indicate one standard error; diffusive scaling ($\Var A_t^{\mathrm{flat}}\asymp t$) corresponds to the dashed line of slope $1/2$, and the dotted line has slope $1/3$. The simulation uses a periodic box, so the values at the largest times may contain finite-size effects.}\label{fig:sim}
 \end{figure}
 
 Theorems~\ref{thm:one}, \ref{thm:initial}, and~\ref{thm:kickone} are proved in Section~\ref{sec:one}, which is independent of the other sections. We now outline the proof of Theorem~\ref{thm:main} (Figure~\ref{fig:scheme} summarizes the structure of all the proofs). After shifting the energies so that $\lambda=0$, we carry out an induction on the polymer length $N$ at the subdiffusive fluctuation scale $Q_s=\Theta s^{1/2-1/K}$, where $K\ge10$ is a large integer depending only on $d$ and $B$. Assuming exponential-moment control of $\abs{A_s}$ on scale $Q_s$ for all $1\le s\le N/2$, we prove the same bound at scale $N$ with half the constant, $Q_N/2$ (Proposition~\ref{prop:step}). The matching transverse scale is $\ell_s=(sQ_s)^{1/2}$, chosen precisely so that a lateral excursion of size $\ell_s$ over time $s$ incurs a Brownian bridge energy cost $\ell_s^2/(2s)=Q_s/2$ commensurate with the free-energy fluctuations.
@@ -451,8 +457,8 @@ The induction step proceeds in four stages:
 
 \node[heading] at (0.0,1.00) {Preliminaries (Sec.~\ref*{sec:prelim})};
 \node[heading] at (4.8,1.00) {Under the hypothesis};
-\node[heading] at (9.6,1.00) {Induction step};
-\node[heading] at (14.4,1.00) {Results};
+\node[heading] at (10.5,1.00) {Induction step};
+\node[heading] at (15.3,1.00) {Results};
 \node[heading] at (0.0,5.15) {Dimension one (Sec.~\ref*{sec:one})};
 \node[analytic] (crude) at (0.00,0.00) {\textbf{A priori bounds}\\
   Partition functions\\
@@ -469,25 +475,25 @@ The induction step proceeds in four stages:
 \node[analytic] (chain) at (4.80,-4.65) {\textbf{Chains of slabs}\\
   From $N/2$ up to $8N$\\
   Lemmas~\ref*{lem:chain} and~\ref*{lem:extend}};
-\node[analytic] (gain) at (9.60,-1.73) {\textbf{Gain of variance}\\
+\node[analytic] (gain) at (10.50,-1.73) {\textbf{Gain of variance}\\
   $\Var A_t\le\delta_KQ_t^2$\\
   Proposition~\ref*{prop:gain}};
-\node[analytic] (mean) at (9.60,-3.10) {\textbf{Control of the mean}\\
+\node[analytic] (mean) at (10.50,-3.10) {\textbf{Control of the mean}\\
   $0\le-\EE[A_t]\le\delta_KQ_t$\\
   Lemma~\ref*{lem:mean}};
-\node[analytic] (step) at (9.60,-4.65) {\textbf{Induction step}\\
+\node[analytic] (step) at (10.50,-4.65) {\textbf{Induction step}\\
   Scale $Q_N$ replaced by $Q_N/2$\\
   Proposition~\ref*{prop:step}};
-\node[result] (conseq) at (14.40,-3.10) {\textbf{Point-to-line energy}\\
+\node[result] (conseq) at (15.30,-3.10) {\textbf{Point-to-line energy}\\
   Transverse fluctuations\\
   Theorem~\ref*{thm:conseq}};
-\node[result] (main) at (14.40,-4.65) {\textbf{Subdiffusive bound}\\
+\node[result] (main) at (15.30,-4.65) {\textbf{Subdiffusive bound}\\
   $\Var A\le2C^2t^{1-\eps}$, all $d\ge1$\\
   Theorem~\ref*{thm:main}};
-\node[result] (kpz) at (14.40,-6.20) {\textbf{Smoothed KPZ equation}\\
+\node[result] (kpz) at (15.30,-1.55) {\textbf{Smoothed KPZ equation}\\
   $\Var h(t,x)\le2C^2t^{1-\eps}$\\
   Corollary~\ref*{cor:kpz}};
-\node[result] (zero) at (14.40,-7.75) {\textbf{Zero temperature}\\
+\node[result] (zero) at (15.30,-6.20) {\textbf{Zero temperature}\\
   The same bound for $A_t^0$\\
   Corollary~\ref*{cor:zero}};
 \node[analytic] (flux) at (0.00,2.51) {\textbf{Paths that cross must meet}\\
@@ -496,19 +502,19 @@ The induction step proceeds in four stages:
 \node[analytic] (near) at (4.80,2.51) {\textbf{Comparison near the diagonal}\\
   Moments of $J(a,b)$\\
   Lemma~\ref*{lem:osc}, Proposition~\ref*{prop:J}};
-\node[analytic] (incr) at (9.60,2.51) {\textbf{Integration by parts}\\
+\node[analytic] (incr) at (10.50,2.51) {\textbf{Integration by parts}\\
   $\norm{F(\ell)-F(0)}_{2p}\lesssim\ell^{1/2}$\\
   Lemmas~\ref*{lem:ibp} and~\ref*{lem:increments}};
-\node[result] (one) at (14.40,2.51) {\textbf{KPZ in dimension one}\\
+\node[result] (one) at (15.30,2.51) {\textbf{KPZ in dimension one}\\
   $\Var h(t,x)\le t^{2/3}e^{C\sqrt{\log t}}$\\
   Theorems~\ref*{thm:one}, \ref*{thm:initial}, \ref*{thm:kickone}};
 \node[analytic] (exit) at (4.80,4.11) {\textbf{Shear invariance}\\
   Displacement of the polymer\\
   Lemma~\ref*{lem:exit}};
-\node[analytic] (recur) at (9.60,4.11) {\textbf{Independent copies}\\
+\node[analytic] (recur) at (10.50,4.11) {\textbf{Independent copies}\\
   Bound of $N(p)$ by $N(2p)$\\
   Proposition~\ref*{prop:recursion}};
-\node[result] (lower) at (14.40,4.11) {\textbf{Lower bound}\\
+\node[result] (lower) at (15.30,4.11) {\textbf{Lower bound}\\
   $\Var h(t,x)\ge c\,t^{2/5}$\\
   Theorem~\ref*{thm:one}~(iv)};
 \coordinate (panel0) at ($(main.east)+(0.5,0)$);
@@ -525,16 +531,20 @@ The induction step proceeds in four stages:
   \draw[dependency] (unif) -- (trans);
   \draw[dependency] (trans) -- (chain);
   \draw[dependency] (br) -- (gain);
-  \draw[dependency] (unif.east) -- ++(0.4,0) |- (gain.west);
+  \draw[dependency] (unif.east) -- ++(0.4,0) |- ($(gain.west)+(0,.25)$);
+  \draw[dependency] (trans.east) -- ++(0.35,0) |- ($(gain.west)+(0,-.3)$);
+  \draw[dependency] ($(chain.east)+(0,.2)$) -- ++(0.85,0) |- ($(gain.west)+(0,-.3)$);
+  \draw[dependency] ($(chain.east)+(0,.2)$) -- ++(0.85,0) |- (mean.west);
+  \draw[dependency] (crude.west) -- ++(-0.35,0) |- (chain.west);
   \draw[dependency] (gain) -- (mean);
   \draw[dependency] (mean) -- (step);
   \draw[dependency] (chain) -- (step);
   \draw[dependency] (step) -- (main);
   \draw[dependency] (main) -- (conseq);
-  \draw[dependency] (main) -- (kpz);
-  \draw[dependency] (main.east) -- ++(0.42,0) |- (zero.east);
+  \draw[dependency] (conseq) -- (kpz);
+  \draw[dependency] (main) -- (zero);
 \end{scope}
-\begin{scope}[shift={(-1.90,-8.50)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
+\begin{scope}[shift={(-1.90,-7.60)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
   \draw[draw=black, very thick, fill=green!7!white, rounded corners=1pt] (0,1.57) rectangle ++(0.28,0.24);
   \node at (0.4,1.69) {Result of the paper};
   \draw[draw=black!50, fill=green!12!white, rounded corners=1pt] (0,1.15) rectangle ++(0.28,0.24);
@@ -581,7 +591,7 @@ In this section, the constants $C<\infty$ and $c>0$ depend only on $\nu$, $\varp
 N(p)\le C\sqrt{pt}\qquad\text{and}\qquad\EE\big[e^{\overline F(0)/\nu}\big]\le e^{Ct}.
 \end{equation}
 
-\paragraph{Idea of the proof.} The derivative of $\ell\mapsto\EE[(F(\ell)-F(0))^2]$ is an expected time. It is the time that two polymers in the same environment, started at $0$ and at $\ell$, spend close to each other before they meet, weighted by $-2\varpi\Phi'$. In dimension one, the two polymers cannot cross without meeting, and there is only one first meeting. This bounds the derivative by a factor $e^{C\sqrt{\log t}}$. Hence $F(\ell)-F(0)$ has variance at most $e^{C\sqrt{\log t}}\ell$. If $\ell$ exceeds the transverse displacement of the polymer, then the free energies of two polymers at distance $\ell$ are almost independent, so that $\Var F(0)\le e^{C\sqrt{\log t}}\ell$. The transverse displacement is itself controlled by the fluctuations of $F$, through $\ell^2/t\approx(\Var F(0))^{1/2}$. The two relations give $\ell\approx t^{2/3}$ and $\Var F(0)\approx t^{2/3}$. The scheme that deduces the fluctuation scale from a linear bound on the spatial increments is the one of the draft~\cite{ArmstrongDraft2026} on planar first-passage percolation. The bound on the increments is obtained here in a different way.
+\paragraph{Idea of the proof.} The derivative of $\ell\mapsto\EE[(F(\ell)-F(0))^2]$ is an expected time. It is the time that two polymers in the same environment, started at $0$ and at $\ell$, spend close to each other before they meet, weighted by $-2\varpi\Phi'$. In dimension one, the two polymers cannot cross without meeting, and there is only one first meeting. This bounds the derivative by a factor $e^{C\sqrt{\log t}}$. The factor is the price for comparing the densities of the polymers at two points within the range of the noise. Where such a density is at least $t^{-M}$, its logarithm varies by at most $C\sqrt{M\log t}$ over this range (Lemma~\ref{lem:osc}). Hence $F(\ell)-F(0)$ has variance at most $e^{C\sqrt{\log t}}\ell$. If $\ell$ exceeds the transverse displacement of the polymer, then the free energies of two polymers at distance $\ell$ are almost independent, so that $\Var F(0)\le e^{C\sqrt{\log t}}\ell$. The transverse displacement is itself controlled by the fluctuations of $F$, through $\ell^2/t\approx(\Var F(0))^{1/2}$. The two relations give $\ell\approx t^{2/3}$ and $\Var F(0)\approx t^{2/3}$. The scheme that deduces the fluctuation scale from a linear bound on the spatial increments is the one of the draft~\cite{ArmstrongDraft2026} on planar first-passage percolation. The bound on the increments is obtained here in a different way.
 
 \paragraph{An elementary inequality.} Let $\pi$ be a probability measure on paths, possibly random. Conditionally on $\pi$, let $H_\ast(\gamma)$ be a centered Gaussian family with $\Var(H_\ast(\gamma)\mid\pi)\le\sigma^2$. For every measurable $Y\ge0$, possibly depending on the noise,
 \begin{equation}\label{eq:trick}
@@ -598,6 +608,7 @@ For $a<b$ define
 \[
 J(a,b)\defeq-\int_0^t\varpi(s)\,\bigpol{\Phi'(\gamma'(s)-\gamma(s))}_{a,b}\,ds .
 \]
+Since $\Phi'$ vanishes outside $[-2,2]$, only the times at which the two polymers are close to each other contribute to $J(a,b)$. The next lemma with $\Psi(w)=w^2$ states that $2\,\EE[J(0,\ell)]$ is the derivative of the variance of the increment $F(\ell)-F(0)$.
 
 \begin{lemma}\label{lem:ibp}
 Let $\Psi$ be a function of class $C^2$ on $\R$ such that $\Psi$, $\Psi'$, and $\Psi''$ have at most polynomial growth. For all $\ell>0$,
@@ -663,6 +674,8 @@ J(a,b)&=-\int_0^t\varpi(s)\iint_{x<y}D_s(x,y)\,\Phi'(y-x)\,dx\,dy\,ds,\\
 \end{split}
 \end{equation}
 
+The integral in~\eqref{eq:flux} has a meaning. Given the noise, $\nu\int_0^t\int w_s\,dx\,ds$ is the probability that the two polymers meet before time $t$. Indeed, two polymers that have met are in either order with the same probability, by the exchange of the paths, so that the integral of $\frac\nu2\int w_s$ is half the probability of a meeting. Only the bound~\eqref{eq:flux} is used below.
+
 \begin{remark}[Noise white in space]\label{rem:whitespace}
 If the noise is also white in space, $\Phi$ is a Dirac mass, and~\eqref{eq:JD} reduces formally in the free case to $J(a,b)=\frac12\int_0^t\int w_s\,dx\,ds$. This is $1/(2\nu)$ times the probability, given the noise, that the two polymers meet before time $t$. Rassoul-Agha, Shen, Zhang, and Zheng~\cite{RassoulAghaShenZhangZheng2026} proved such an identity for the O'Connell--Yor polymer, inspired in part by the integration by parts of Gu and Quastel~\cite{GuQuastel2024} for the KPZ equation. For a noise that is smooth in space, $D_s(x,y)$ has to be compared with $w_s$ at distance up to $2$ from the diagonal. This is the purpose of the next subsection.
 \end{remark}
@@ -677,6 +690,8 @@ There exists $C<\infty$ such that the following holds for all $t\ge2$, $s\in[1,t
 \end{lemma}
 
 \begin{proof}
+The idea is the following. Up to a quadratic term and a Gaussian error, the logarithm of $\beta_s$ lies above its tangents. If its slope were large at a point where $\beta_s$ is not very small, then $\beta_s$ would be large on one side of this point, and its integral would exceed $1$.
+
 Set $f\defeq\log\beta_s$. Let $\pol\cdot^x$ be the expectation $\pol\cdot_b$ conditioned on $\gamma(s)=x$. Let $\eta(r)\defeq\max\{1-\abs{r-s},0\}$. For a path $\gamma$ with $\gamma(s)=x$ set
 \[
 H'_\eta(\gamma)\defeq\int\eta(r)\varphi'(\gamma(r)-z)\,\xi(dr,dz),\qquad X_j(\gamma)\defeq H(\gamma+j\eta)-H(\gamma)-jH'_\eta(\gamma).
@@ -863,6 +878,8 @@ m\defeq\big(t\,N(2p)^2\big)^{2/5}.
 \]
 Then $m\ge1$, and $m\le Cp^{2/5}t^{4/5}\le t/2-1$ by~\eqref{eq:apriori}. Since $m^{1/2}=t^{1/5}N(2p)^{2/5}$ and $tN(2p)^2/m^2=t^{1/5}N(2p)^{2/5}$, Proposition~\ref{prop:recursion} gives~\eqref{eq:contract}.
 
+The exponent $\frac13$ is the fixed point of this relation: if $N(p)$ and $N(2p)$ are of order $t^x$, then~\eqref{eq:contract} gives $x\le\frac15+\frac25x$, that is, $x\le\frac13$. The doubling of $p$ at each step is harmless, because the factor $e^{Cp}$ is then raised to the powers $(2\cdot\frac25)^i$, whose sum is finite.
+
 Let $n$ be the smallest integer with $2^np>\log t$. Iterating~\eqref{eq:contract} $n$ times gives
 \[
 \log N(p)\le\sum_{i=0}^{n-1}\Big(\frac25\Big)^i\Big(\frac{\log t}5+C\sqrt{\log t}+C2^ip\Big)+\Big(\frac25\Big)^n\log N(2^np).
@@ -913,7 +930,12 @@ We choose $R=C't$ with a constant $C'$ so large that $\EE[T]\le1$. Since $\log(1
 
 \subsection{Random kicks: proof of Theorem~\ref{thm:kickone}}\label{sec:kickone}
 
-Let $t\ge2$ be an integer. After reversal of time, the energy of a path is $H(\gamma)=\sum_{i=0}^{t-1}\omega_i(\gamma(i))$, where the fields $\omega_i$ are independent, centered, Gaussian, and stationary with covariance function $\Phi$. All integrals over time in~\eqref{eq:covone} and in the definition of $J$ are replaced by sums over $i\in\{0,\dots,t-1\}$. The distribution of the energy is invariant under the maps $(i,z)\mapsto(i,z-g(i))$. The proofs of Lemmas~\ref{lem:ibp}, \ref{lem:increments}, and~\ref{lem:exit}, of Proposition~\ref{prop:recursion}, and of the bounds~\eqref{eq:moments} and~\eqref{eq:strip} use only this invariance, the independence of the noise in disjoint strips, and Proposition~\ref{prop:J}. It remains to prove Proposition~\ref{prop:J} for the kicks. The identity for the total flux in Lemma~\ref{lem:flux} is replaced by a count of the first meetings.
+Let $t\ge2$ be an integer. After reversal of time, the energy of a path is $H(\gamma)=\sum_{i=0}^{t-1}\omega_i(\gamma(i))$, where the fields $\omega_i$ are independent, centered, Gaussian, and stationary with covariance function $\Phi$. All integrals over time in~\eqref{eq:covone} and in the definition of $J$ are replaced by sums over $i\in\{0,\dots,t-1\}$. The distribution of the energy is invariant under the maps $(i,z)\mapsto(i,z-g(i))$. The proofs of Lemmas~\ref{lem:ibp}, \ref{lem:increments}, and~\ref{lem:exit}, of Proposition~\ref{prop:recursion}, and of the bounds~\eqref{eq:moments} and~\eqref{eq:strip} use only this invariance, the independence of the noise in disjoint strips, and Proposition~\ref{prop:J}, except at two places.
+\begin{itemize}
+\item The pinned case of Proposition~\ref{prop:recursion} also uses the reversal of time. Here the starting point is kicked and the endpoint is not. The kick at time $0$ contributes the constant $\omega_0(a)$ to $F(a)$, and $F(a)-\omega_0(a)$ contains only the kicks at the times $1,\dots,t-1$. Its distribution is invariant under reversal of time. Hence the first difference in the pinned case has the same distribution as $(F(\ell)-\omega_0(\ell))-(F(0)-\omega_0(0))$. Since $\norm{\omega_0(\ell)-\omega_0(0)}_{2p}\le C\sqrt p$, the bound~\eqref{eq:twofar} still holds.
+\item The statement~(ii) of the theorem concerns the function $x\mapsto A(0,x;t,y)$, whose argument $x$ is the endpoint that is not kicked. By the same reversal of time, its increments have the distribution of the increments of $a\mapsto F(a)-\omega_0(a)$ in the pinned case. Lemmas~\ref{lem:ibp} and~\ref{lem:increments} hold for this function with the same proofs, if the term $i=0$ is omitted in $J$.
+\end{itemize}
+It remains to prove Proposition~\ref{prop:J} for the kicks. The identity for the total flux in Lemma~\ref{lem:flux} is replaced by a count of the first meetings.
 
 Fix $0\le a<b\le t$. For $1\le i\le t-1$, let $\alpha_i$ and $\beta_i$ be the densities of $\gamma(i)$ under $\pol\cdot_a$ and $\pol\cdot_b$, and let $D_i(x,y)\defeq\alpha_i(x)\beta_i(y)-\alpha_i(y)\beta_i(x)$ for $x<y$.
 
@@ -952,7 +974,7 @@ Lemma~\ref{lem:osc} holds for $\beta_i$ with $1\le i\le t-1$, with the same proo
 As in~\eqref{eq:JD}, the definition of $J$ gives $\abs{J(a,b)}\le\norm{\Phi'}_\infty(1+\sum_{i=1}^{t-1}\iint_{x<y<x+2}D_i(x,y)\,dx\,dy)$, where the first term bounds the contribution of $i=0$. Let $1\le M\le t$. On the intersection of the two events above with $M+2$ in place of $M$, if $\abs y\le t^3$ and $\beta_i(y)\ge t^{-M-2}$, then~\eqref{eq:qlower} gives $q_i(x,y)\ge e^{-C\sqrt{M\log t}}$ for $x<y<x+2$. By~\eqref{eq:meetings}, these pairs contribute at most $e^{C\sqrt{M\log t}}$ to the sum. The other pairs are treated as in the proof of Proposition~\ref{prop:J}. This proves~\eqref{eq:Jtail}, and Step~2 of that proof applies without change.
 \end{proof}
 
-In the lower bound, $X$ is replaced by $\sum_{i=0}^{t-1}\int_{-m}^m\omega_i(z)\,dz$, whose variance is at most $2mt\int\abs\Phi$, and $\varphi$ is replaced by $\Phi$ in~\eqref{eq:strip}, with $\int\Phi=(\int\varphi)^2$. This completes the proof of Theorem~\ref{thm:kickone}.\qed
+In the lower bound, $X$ is replaced by $\sum_{i=0}^{t-1}\int_{-m}^m\omega_i(z)\,dz$, whose variance is at most $2mt\int\abs\Phi$, and $\varphi$ is replaced by $\Phi$ in~\eqref{eq:strip}, with $\int\Phi=(\int\varphi)^2$. As $\Phi$ is supported in $[-2,2]$, the inner integral equals $\int\Phi$ if $\abs{\gamma(i)}\le m-2$, and $m-1$ is replaced by $m-2$ in the rest of the argument. This completes the proof of Theorem~\ref{thm:kickone}.\qed
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -1736,6 +1758,11 @@ Comm. Pure Appl. Math. \textbf{76} (2023), no.~11, 3104--3149.
 D.~Falik and A.~Samorodnitsky,
 \emph{Edge-isoperimetric inequalities and influences},
 Combin. Probab. Comput. \textbf{16} (2007), no.~5, 693--712.
+
+\bibitem{GuKomorowski2022}
+Y.~Gu and T.~Komorowski,
+\emph{Gaussian fluctuations of replica overlap in directed polymers},
+preprint, arXiv:2201.07097 (2022).
 
 \bibitem{GuKomorowski2023}
 Y.~Gu and T.~Komorowski,

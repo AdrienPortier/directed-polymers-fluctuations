@@ -132,15 +132,15 @@ For continuous-space polymers in $\mathbb{R}^d$, Assumption 1.3 of the full manu
   </picture>
 </p>
 
-Theorem 1.5 extends the concentration bound to flat initial data and gives a bound on transverse displacement. Corollaries 1.6 and 1.8 apply the result to the KPZ equation with spatially smooth noise and to the inviscid Burgers equation with random kicks, respectively. The proof uses shear invariance to compare endpoints, then averages over translations in a multiscale induction to reduce the influence of individual noise blocks.
+Theorem 1.5 extends the concentration bound to flat initial data and gives a bound on transverse displacement. Corollaries 1.6 and 1.8 apply the result to the KPZ equation with spatially smooth noise and to the inviscid Burgers equation with random kicks, respectively. For the KPZ equation, the best variance bound known before in every dimension was of order $t/\log t$ (Gu and Komorowski, 2022). For first-passage percolation in the plane, Basu, Sidoravicius, and Sly (2026) also proved a power-law bound. The proof uses shear invariance to compare endpoints, then averages over translations in a multiscale induction to reduce the influence of individual noise blocks.
 
 ![Structure of the proofs in the full manuscript](assets/proof-structure.png)
 
 ## Illustration
 
-![Simulated variance of the KPZ height and four reference growth rates](assets/variance-bounds-dimension-one.png)
+![Simulated variance of the KPZ height and reference growth rates](assets/variance-bounds-dimension-one.png)
 
-> Figure 1 of the full manuscript. The circles show simulated values of Var <i>h</i>(<i>t</i>, 0)/<i>t</i> with two standard errors. The first three lines show the orders of the upper bounds: $t$ (Gaussian concentration), $t/\log t$ (known for lattice polymers), and $`t^{2/3}`$ (Theorem 1.1, without the factor $`e^{C\sqrt{\log t}}`$). The dotted line shows the order $`t^{2/5}`$ of the lower bound. Each constant is fitted to the simulated values, because the constants of the theorems are not computed. The simulation illustrates the different growth rates.
+> Figure 2 of the full manuscript. The circles show simulated values of Var <i>h</i>(<i>t</i>, 0)/<i>t</i> with two standard errors. Three lines show the orders of upper bounds: $t$ (Gaussian concentration), $t/\log t$ (Gu and Komorowski, 2022, for the same equation), and $`t^{2/3}e^{C\sqrt{\log t}}`$ (Theorem 1.1), drawn for the illustrative value $C=1$. The thin line shows the predicted order $`t^{2/3}`$, and the dotted line the order $`t^{2/5}`$ of the lower bound. The constants of the theorems are not computed. For $C=1$ the new bound is below $t/\log t$ only from $t\approx10^{10.6}$ on, so the gain is asymptotic.
 
 ## Reproduce the checks
 
@@ -148,9 +148,9 @@ Theorem 1.5 extends the concentration bound to flat initial data and gives a bou
 | :--- | :--- |
 | [`check_identities.py`](verification/check_identities.py) | Compares both sides of the Gaussian integration-by-parts and flux identities numerically. |
 | [`check_dimension_one.py`](verification/check_dimension_one.py) | Tests by simulation the identities behind Theorems 1.1, 1.2, and 1.7 for polymers with random kicks. |
-| [`simulate_kpz.py`](verification/simulate_kpz.py) | Estimates the height variance for Figure 1 on a periodic spatial grid. |
+| [`simulate_kpz.py`](verification/simulate_kpz.py) | Estimates the height variance for Figure 2 on a periodic spatial grid. |
 | [`check_steps.py`](verification/check_steps.py) | Checks selected inequalities on small explicit examples. |
-| [`simulate.py`](verification/simulate.py) | Simulates the polymers with random kicks illustrated in Figure 2 of the full manuscript. |
+| [`simulate.py`](verification/simulate.py) | Simulates the polymers with random kicks illustrated in Figure 3 of the full manuscript. |
 
 ```sh
 cd verification
