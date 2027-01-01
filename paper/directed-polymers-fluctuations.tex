@@ -73,7 +73,7 @@
 
 \title{Fluctuation bounds for directed polymers\\ and the KPZ equation in every dimension}
 \author{Adrien Portier\thanks{Email: \href{mailto:portier.adrien@outlook.com}{portier.adrien@outlook.com}.}\\[2pt]\small Master's student in Actuarial Science, UCLouvain, Belgium}
-\date{December 2026}
+\date{January 2027}
 
 \begin{document}
 
@@ -82,7 +82,7 @@
 \begin{abstract}
 We prove fluctuation bounds for directed polymers in $\R^d$ and for the Kardar--Parisi--Zhang (KPZ) equation, without using a stationary measure. In dimension one, let $h$ be the solution of the KPZ equation with flat initial condition, driven by a Gaussian noise that is white in time and smooth in space. We show that $c\,t^{2/5}\le\Var h(t,x)\le t^{2/3}e^{C\sqrt{\log t}}$ for all $t\ge2$, where the lower bound requires that the spatial correlation function of the noise has a nonzero integral. The exponent $2/3$ is the one predicted by KPZ universality, and no stationary measure is known explicitly for this noise. The upper bound also holds for the point-to-point free energy, for initial conditions of at most linear growth, and for Gaussian random kicks at integer times. The proof combines a Gaussian integration by parts with the fact that two polymers cannot cross without meeting.
 
-In every dimension $d\ge1$, we consider continuous-space polymers whose random energy is independent across time, local in space, and invariant in distribution under affine shears. Examples are Brownian polymers in Gaussian or Poisson environments. We prove that there exists $\eps>0$ such that the variance of the free energy over time $t$ is at most $Ct^{1-\eps}$, at every strength of the disorder, with an exponential moment on the corresponding scale. For the Gaussian environment, the best previous general bound was of order $t/\log t$. We also show that typical transverse displacements are of order at most $t^{3/4-\eps/4}$, and we extend the variance bound to random kicks at zero temperature. The proof adapts the multiscale induction of Armstrong and Bou-Rabee for first-passage percolation, and shear invariance replaces rotational invariance.
+In every dimension $d\ge1$, we consider continuous-space polymers whose random energy is independent across time, local in space, and invariant in distribution under affine shears. Examples are Brownian polymers in Gaussian or Poisson environments. We prove that there exists $\eps>0$ such that the variance of the free energy over time $t$ is at most $Ct^{1-\eps}$, at every strength of the disorder, with an exponential moment on the corresponding scale. For the Gaussian environment, the best published general bound was of order $t/\log t$. We also show that typical transverse displacements are of order at most $t^{3/4-\eps/4}$, and we extend the variance bound to random kicks at zero temperature. The proof adapts the multiscale induction of Armstrong and Bou-Rabee for first-passage percolation, and shear invariance replaces rotational invariance.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Directed polymer, random environment, free energy, KPZ equation, Burgers equation, fluctuation exponent, superconcentration.
@@ -97,7 +97,7 @@ The simplest example has two paths. They have the same probability $\frac12$ and
 \[
 A=\nu\log\frac{e^{\omega_-/\nu}+e^{\omega_+/\nu}}2 .
 \]
-The polymer chooses the path of energy $\omega_+$ with probability $e^{\omega_+/\nu}/(e^{\omega_-/\nu}+e^{\omega_+/\nu})$. For $\omega_-=0$, $\omega_+=1$, and $\nu=1$, this probability is about $0.73$, and $A\approx0.62$. As $\nu\to\infty$, the probability tends to $\frac12$, and $A$ tends to the mean energy $(\omega_-+\omega_+)/2$. As $\nu\to0$, the polymer concentrates on the path with the larger energy, and $A$ tends to $\max(\omega_-,\omega_+)$. The free energy is thus a smooth version of a maximum over paths. If the energies are random, then $A$ is random, and its variance is the subject of this article. Suppose that $\omega_-$ and $\omega_+$ are independent normal variables with mean $0$ and variance $1$. As $\nu\to\infty$, $\Var A$ tends to $\frac12$, the variance of the mean energy. As $\nu\to0$, it tends to $1-\frac1\pi\approx0.68$, the variance of the maximum. In both cases, it is smaller than the variance $1$ of a single energy.
+The polymer chooses the path of energy $\omega_+$ with probability $e^{\omega_+/\nu}/(e^{\omega_-/\nu}+e^{\omega_+/\nu})$. For $\omega_-=0$, $\omega_+=1$, and $\nu=1$, this probability is about $0.73$, and $A\approx0.62$. As $\nu\to+\infty$, the probability tends to $\frac12$, and $A$ tends to the mean energy $(\omega_-+\omega_+)/2$. As $\nu\to0$, the polymer concentrates on the path with the larger energy, and $A$ tends to $\max(\omega_-,\omega_+)$. The free energy is thus a smooth version of a maximum over paths. If the energies are random, then $A$ is random, and its variance is the subject of this article. Suppose that $\omega_-$ and $\omega_+$ are independent normal variables with mean $0$ and variance $1$. As $\nu\to+\infty$, $\Var A$ tends to $\frac12$, the variance of the mean energy. As $\nu\to0$, it tends to $1-\frac1\pi\approx0.68$, the variance of the maximum. In both cases, it is smaller than the variance $1$ of a single energy.
 
 For a long polymer, the paths are those of a Brownian motion. Figure~\ref{fig:intro} shows a random medium and three paths. A path collects energy from the medium, and it pays a cost for its displacements. The free energy, as a function of the endpoint of the paths, also describes the height of a random growing interface.
 
@@ -187,7 +187,7 @@ By the Feynman--Kac formula and the invariance of $\xi$ under time reversal, the
 
 \begin{mainresult}
 \begin{theorem}\label{thm:one}
-Let $d=1$, and let $h$ be the solution of~\eqref{eq:kpzone}. There exists $C<\infty$, depending only on $\nu$ and $\varphi$, such that the following holds for all $t\ge2$.
+Let $d=1$, and let $h$ be the solution of~\eqref{eq:kpzone}. There exists $C<+\infty$, depending only on $\nu$ and $\varphi$, such that the following holds for all $t\ge2$.
 \begin{enumerate}
 \item[(i)] For all $p\ge1$ and $x\in\R$,
 \[
@@ -200,7 +200,7 @@ In particular, $\Var h(t,x)\le t^{2/3}\,e^{C\sqrt{\log t}}$.
 \]
 \item[(iii)] For all $r\ge1$,
 \[
-\EE\bigpol{\one_{\{\max_{0\le s\le t}\abs{\gamma(s)}>r\,t^{2/3}e^{C\sqrt{\log t}}\}}}_0\le C\,e^{-(\log r)^2/C}.
+\EE\big[\bigpol{\one_{\{\max_{0\le s\le t}\abs{\gamma(s)}>r\,t^{2/3}e^{C\sqrt{\log t}}\}}}_0\big]\le C\,e^{-(\log r)^2/C}.
 \]
 \item[(iv)] If $\int_\R\varphi(z)\,dz\neq0$, then $\Var h(t,x)\ge c\,t^{2/5}$ for all $x\in\R$, where $c>0$ depends only on $\nu$ and $\varphi$.
 \end{enumerate}
@@ -216,7 +216,7 @@ The next theorem concerns other initial conditions. For $x,y\in\R$, let $A(0,x;t
 Let $d=1$ and $t\ge2$.
 \begin{enumerate}
 \item[(i)] The statements of Theorem~\ref{thm:one} hold for $x\mapsto A(0,x;t,y)$ with $y\in\R$ fixed in place of $h(t,\cdot)$, and for the polymer with $\gamma(0)=\gamma(t)=0$ in~(iii).
-\item[(ii)] Let $K\ge1$ and $x\in\R$, and let $h_0$ be a measurable function on $\R$ such that $\abs{h_0(y)-h_0(x)}\le K(1+\abs{y-x})$ for all $y\in\R$. Let $h$ be the solution of~\eqref{eq:kpzone} with $h(0,\cdot)=h_0$ in place of $h(0,\cdot)=0$. There exists $C<\infty$, depending only on $\nu$, $\varphi$, and $K$, such that for all $p\ge1$,
+\item[(ii)] Let $K\ge1$ and $x\in\R$, and let $h_0$ be a measurable function on $\R$ such that $\abs{h_0(y)-h_0(x)}\le K(1+\abs{y-x})$ for all $y\in\R$. Let $h$ be the solution of~\eqref{eq:kpzone} with $h(0,\cdot)=h_0$ in place of $h(0,\cdot)=0$. There exists $C<+\infty$, depending only on $\nu$, $\varphi$, and $K$, such that for all $p\ge1$,
 \[
 \EE\bigg[\Bigabs{h(t,x)-\EE[A_t]-\nu\log\int_\R g_{\nu t}(x-y)\,e^{h_0(y)/\nu}\,dy}^p\bigg]^{1/p}\le t^{1/3}\,e^{C\sqrt{\log t}+Cp}.
 \]
@@ -227,7 +227,7 @@ In particular, $\Var h(t,x)\le t^{2/3}\,e^{C\sqrt{\log t}}$.
 
 The function $\nu\log\int_\R g_{\nu t}(x-y)\,e^{h_0(y)/\nu}\,dy$ is the solution of~\eqref{eq:kpzone} without noise. Theorem~\ref{thm:initial}~(ii) thus states that the noise adds the deterministic term $\EE[A_t]$, which does not depend on $h_0$, and a fluctuation of order at most $t^{1/3}e^{C\sqrt{\log t}}$. Theorem~\ref{thm:kickone} below gives the corresponding statements for random kicks.
 
-For a noise that is also white in space, Bal\'azs, Quastel, and Sepp\"al\"ainen~\cite{BalazsQuastelSeppalainen2011} proved that the variance is of order $t^{2/3}$ when the equation starts from its stationary measure, and Gu and Komorowski~\cite{GuKomorowski2023} gave a second proof. On a torus, Dunlap, Gu, and Komorowski~\cite{DunlapGuKomorowski2023} proved variance bounds of the expected order when the length of the torus is at most of order $t^{2/3}$. They state the extension to noises that are colored in space as a natural conjecture~\cite[Section~5.3]{DunlapGuKomorowski2023}. These proofs use the explicit stationary measure, which is a Brownian motion or a Brownian bridge. For the noise in~\eqref{eq:kpzone}, no explicit stationary measure is known, and the proofs of Theorems~\ref{thm:one} and~\ref{thm:initial} use none. For such a noise, the best general upper bound that we have found in the literature is $Ct/\log t$~\cite{GuKomorowski2022}.
+For a noise that is also white in space, Bal\'azs, Quastel, and Sepp\"al\"ainen~\cite{BalazsQuastelSeppalainen2011} proved that the variance is of order $t^{2/3}$ when the equation starts from its stationary measure, and Gu and Komorowski~\cite{GuKomorowski2023} gave a second proof. On a torus, Dunlap, Gu, and Komorowski~\cite{DunlapGuKomorowski2023} proved variance bounds of the expected order when the length of the torus is at most of order $t^{2/3}$. They state the extension to noises that are colored in space as a natural conjecture~\cite[Section~5.3]{DunlapGuKomorowski2023}. These proofs use the explicit stationary measure, which is a Brownian motion or a Brownian bridge. For the noise in~\eqref{eq:kpzone}, no explicit stationary measure is known, and the proofs of Theorems~\ref{thm:one} and~\ref{thm:initial} use none. For such a noise, the best general upper bound that we have found in the literature is $Ct/\log t$~\cite{GuKomorowski2022}. An AI-generated draft~\cite{KPZHistory2026}, which no person has verified and which calls itself incomplete, claims stronger bounds for this equation: a variance of order $t^{2/3}$ from above, and also from below for the flat initial condition. We do not use it.
 
 For the lower bound, Comets and Yoshida~\cite{CometsYoshida2004b} proved that the variance of the free energy of a Brownian polymer in a Poisson environment in dimension one is at least $ct^{1/4-\delta}$ for every $\delta>0$. They also explained that the relations $2\chi\ge1-\zeta$ and $\chi\ge2\zeta-1$ between the exponent $\chi$ of the fluctuations and the exponent $\zeta$ of the transverse displacement lead to $\chi\ge1/5$ at a heuristic level~\cite[Remark~3.2.2]{CometsYoshida2004b}. The proof of Theorem~\ref{thm:one}~(iv) follows this argument. The invariance of the noise under shears makes the second relation rigorous at every fixed time $t$.
 
@@ -263,9 +263,9 @@ A_i(x,y)\defeq\nu\log\br_{i-1,x}^{i,y}\big[e^{H_i(\gamma)/\nu}\big].
 \item[(1)] \emph{Stationarity in time.} The distribution of $H_i$, viewed as a random functional of the path, does not depend on $i$ up to time translation.
 \item[(2)] \emph{Locality.} $H_i(\gamma)$ depends only on the restriction of $\xi$ to points $(\tau,x)$ with $\tau\in[i-1,i]$ such that $x$ lies at distance at most $1$ from the trace $\gamma([i-1,i])$.
 \item[(3)] \emph{Invariance under shears.} For every affine map $\alpha:[i-1,i]\to\R^d$, the random functionals $\gamma\mapsto H_i(\gamma+\alpha)$ and $\gamma\mapsto H_i(\gamma)$ have the same distribution. Moreover, if $\alpha$ is constant, then $H_i(\gamma+\alpha)$ coincides with $H_i(\gamma)$ evaluated in the environment $\xi$ translated in space by $-\alpha$.
-\item[(4)] \emph{Moments.} The functions $A_i$ are finite and continuous on $\R^d\times\R^d$, and there exists a constant $B<\infty$ such that
+\item[(4)] \emph{Moments.} The functions $A_i$ are finite and continuous on $\R^d\times\R^d$, and there exists a constant $B<+\infty$ such that
 \[
-\EE\exp\Big(\sup_{x,y\in[0,1]^d}\max\Big\{-A_1(x,y),\ \frac\nu2\log\br_{0,x}^{1,y}\big[e^{2H_1(\gamma)/\nu}\big],\ 0\Big\}\Big)\le B .
+\EE\Big[\exp\Big(\sup_{x,y\in[0,1]^d}\max\Big\{-A_1(x,y),\ \frac\nu2\log\br_{0,x}^{1,y}\big[e^{2H_1(\gamma)/\nu}\big],\ 0\Big\}\Big)\Big]\le B .
 \]
 \end{enumerate}
 \end{assumption}
@@ -293,7 +293,7 @@ In particular, the distribution of $A(s,x;t,y)$ depends only on $t-s$. Second, c
 \begin{definition}[Limiting free-energy density]\label{def:lambda}
 Under Assumption~\ref{ass}, the \emph{limiting free-energy density} is
 \[
-\lambda\defeq\lim_{t\to\infty}\frac{\EE[A_t]}t=\sup_{t\ge1}\frac{\EE[A_t]}t\in\R .
+\lambda\defeq\lim_{t\to+\infty}\frac{\EE[A_t]}t=\sup_{t\ge1}\frac{\EE[A_t]}t\in\R .
 \]
 In particular, $\EE[A(0,x;t,y)]=\EE[A_t]\le\lambda t$ for all integers $t\ge1$ and all $x,y\in\R^d$.
 \end{definition}
@@ -302,9 +302,9 @@ The next result establishes, in every dimension, subdiffusive exponential concen
 
 \begin{mainresult}
 \begin{theorem}\label{thm:main}
-Suppose that Assumption~\ref{ass} holds. There exist $\eps\in\mathopen]0,1[$ and $C<\infty$, depending only on $d$ and $B$, such that for all integers $t\ge1$ and all $x,y\in\R^d$,
+Suppose that Assumption~\ref{ass} holds. There exist $\eps\in\mathopen]0,1[$ and $C<+\infty$, depending only on $d$ and $B$, such that for all integers $t\ge1$ and all $x,y\in\R^d$,
 \begin{equation}\label{eq:main}
-\EE\exp\bigg(\frac{\abs{A(0,x;t,y)-\lambda t}}{C\,t^{(1-\eps)/2}}\bigg)\le2 .
+\EE\bigg[\exp\bigg(\frac{\abs{A(0,x;t,y)-\lambda t}}{C\,t^{(1-\eps)/2}}\bigg)\bigg]\le2 .
 \end{equation}
 In particular, $\Var A(0,x;t,y)\le2C^2t^{1-\eps}$ and $0\le\lambda t-\EE[A(0,x;t,y)]\le Ct^{(1-\eps)/2}$.
 \end{theorem}
@@ -314,15 +314,15 @@ The proof gives $\eps>0$ but no usable numerical value. The theorem thus shows t
 
 \begin{mainresult}
 \begin{theorem}\label{thm:conseq}
-Under Assumption~\ref{ass}, there exists a constant $C<\infty$, depending only on $d$ and $B$, such that with the exponent $\eps$ of Theorem~\ref{thm:main} and $\lambda$ from Definition~\ref{def:lambda}, for all integers $t\ge1$,
+Under Assumption~\ref{ass}, there exists a constant $C<+\infty$, depending only on $d$ and $B$, such that with the exponent $\eps$ of Theorem~\ref{thm:main} and $\lambda$ from Definition~\ref{def:lambda}, for all integers $t\ge1$,
 \[
-\EE\exp\bigg(\frac{\abs{A^{\mathrm{flat}}_t-\lambda t}}{C\,t^{(1-\eps)/2}}\bigg)\le2\qquad\text{and}\qquad\EE\Bigpol{\max_{0\le\tau\le t}\abs{\gamma(\tau)}^2}\le C\,t^{(3-\eps)/2}.
+\EE\bigg[\exp\bigg(\frac{\abs{A^{\mathrm{flat}}_t-\lambda t}}{C\,t^{(1-\eps)/2}}\bigg)\bigg]\le2\qquad\text{and}\qquad\EE\Big[\Bigpol{\max_{0\le\tau\le t}\abs{\gamma(\tau)}^2}\Big]\le C\,t^{(3-\eps)/2}.
 \]
 \end{theorem}
 \end{mainresult}
 
 \begin{remark}[Disorder regimes and the exponent $\eps$]\label{rem:regimes}
-The second inequality of Theorem~\ref{thm:conseq} shows that the transverse displacement of the polymer is of order at most $t^{3/4-\eps/4}$. In dimension $d\ge3$ and weak disorder, the fluctuations of the free-endpoint free energy already remain bounded as $t\to\infty$~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, so Theorems~\ref{thm:main} and~\ref{thm:conseq} are non-optimal in that regime. They are of interest in the strong-disorder regime, which for lattice polymers contains all $d\in\{1,2\}$ and sufficiently strong disorder in every $d\ge3$~\cite{Comets2017}. As in~\cite{ArmstrongBouRabee2026}, the multiscale induction yields a strictly positive $\eps$ depending only on $d$ and $B$, but does not provide a practically useful quantitative value of $\eps$. For a Gaussian environment in dimension one, Theorems~\ref{thm:one}, \ref{thm:initial}, and~\ref{thm:kickone} give explicit exponents.
+The second inequality of Theorem~\ref{thm:conseq} shows that the transverse displacement of the polymer is of order at most $t^{3/4-\eps/4}$. In dimension $d\ge3$ and weak disorder, the fluctuations of the free-endpoint free energy already remain bounded as $t\to+\infty$~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, so Theorems~\ref{thm:main} and~\ref{thm:conseq} are non-optimal in that regime. They are of interest in the strong-disorder regime, which for lattice polymers contains all $d\in\{1,2\}$ and sufficiently strong disorder in every $d\ge3$~\cite{Comets2017}. As in~\cite{ArmstrongBouRabee2026}, the multiscale induction yields a strictly positive $\eps$ depending only on $d$ and $B$, but does not provide a practically useful quantitative value of $\eps$. For a Gaussian environment in dimension one, Theorems~\ref{thm:one}, \ref{thm:initial}, and~\ref{thm:kickone} give explicit exponents.
 \end{remark}
 
 \subsection{Models covered: KPZ, Poisson polymers, and zero temperature}\label{sec:examples}
@@ -344,9 +344,9 @@ defined through the Cole--Hopf transformation $h=\nu\log u$, where $u$ solves th
 \end{example}
 
 \begin{corollary}\label{cor:kpz}
-Let $d\ge1$, $\nu>0$, let $\varphi$ be a smooth compactly supported function on $\R^d$, and let $h$ be the solution of~\eqref{eq:kpz}. There exist $\eps\in\mathopen]0,1[$, $C<\infty$, and $\lambda\in\R$ such that
+Let $d\ge1$, $\nu>0$, let $\varphi$ be a smooth compactly supported function on $\R^d$, and let $h$ be the solution of~\eqref{eq:kpz}. There exist $\eps\in\mathopen]0,1[$, $C<+\infty$, and $\lambda\in\R$ such that
 \[
-\EE\exp\bigg(\frac{\abs{h(t,x)-\lambda t}}{C\,t^{(1-\eps)/2}}\bigg)\le2\qquad\text{for all integers }t\ge1\text{ and all }x\in\R^d.
+\EE\bigg[\exp\bigg(\frac{\abs{h(t,x)-\lambda t}}{C\,t^{(1-\eps)/2}}\bigg)\bigg]\le2\qquad\text{for all integers }t\ge1\text{ and all }x\in\R^d.
 \]
 In particular, $\Var h(t,x)\le2C^2t^{1-\eps}$.
 \end{corollary}
@@ -364,7 +364,7 @@ A(0,x;t,y)=\nu\log\br_{0,x}^{t,y}\Big[\exp\Big(\frac1\nu\sum_{i=1}^t\omega_i(\ga
 \]
 studied in~\cite{Mejane2004,BakhtinLi2019}, whose spatial gradient in $y$ relates to the Burgers equation with random kicks. Assumption~\ref{ass}~(3) holds because the fields $\omega_i$ are stationary and independent across $i$. Moreover, since $A_i(x,y)=\omega_i(y)$, Assumption~\ref{ass}~(4) holds with
 \begin{equation}\label{eq:kick}
-B=\EE\exp\Big(\sup_{x\in[0,1]^d}\abs{\omega_1(x)}\Big),
+B=\EE\Big[\exp\Big(\sup_{x\in[0,1]^d}\abs{\omega_1(x)}\Big)\Big],
 \end{equation}
 whenever this expectation is finite. This constant $B$ does not depend on $\nu\in\mathopen]0,1]$, which allows us to pass to the zero-temperature limit $\nu\to0$.
 \end{example}
@@ -384,14 +384,14 @@ Suppose that~\eqref{eq:kick} is finite, and define the zero-temperature free ene
 \[
 A^0_t\defeq\sup\Big\{\sum_{i=1}^t\omega_i(z_i)-\frac12\sum_{i=1}^t\abs{z_i-z_{i-1}}^2:\ z_1,\dots,z_{t-1}\in\R^d,\ z_0=z_t=0\Big\}.
 \]
-Then~\eqref{eq:main} holds with $A_t^0$ in place of $A(0,x;t,y)$, for constants $\eps\in\mathopen]0,1[$ and $C<\infty$ depending only on $d$ and $B$.
+Then there is $\lambda_0\in\R$ such that~\eqref{eq:main} holds with $A_t^0$ and $\lambda_0$ in place of $A(0,x;t,y)$ and $\lambda$, for constants $\eps\in\mathopen]0,1[$ and $C<+\infty$ depending only on $d$ and $B$.
 \end{corollary}
 
 \subsection{Context and comparison with first-passage percolation}
 
-To situate Theorems~\ref{thm:main} and~\ref{thm:conseq} within the literature, recall first the known results on directed polymers and the KPZ equation~\cite{KardarParisiZhang1986}. In dimension $d=1$, variance bounds of order $t^{2/3}$ are known for models with explicit stationary measures~\cite{BalazsQuastelSeppalainen2011,Seppalainen2012}, including a recent class of lattice models with product stationary measures that are not expected to be exactly solvable~\cite{KolodziejekSorensenZeng2026}. In dimensions $d\ge3$, weak disorder produces bounded fluctuations for the free-endpoint free energy~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, whereas at strong disorder (and in $d=2$) the fluctuation exponent remains unsettled~\cite{LapasGomesOliveira2026}. For general lattice directed polymers with nearly gamma disorder in arbitrary dimension, Alexander and Zygouras~\cite{AlexanderZygouras2013} proved subgaussian concentration on the scale $(t/\log t)^{1/2}$, giving a variance of order at most $t/\log t$. Gu and Komorowski~\cite{GuKomorowski2022} proved the bound $Ct/\log t$ for the Gaussian environment of Example~\ref{ex:gauss}. Links between sublinear variance and interface roughness were developed by Chatterjee~\cite{Chatterjee2023}. Regarding transverse fluctuations, M\'ejane~\cite{Mejane2004} proved the upper bound $3/4$ in every dimension for Gaussian random kicks, Bakhtin and Li~\cite{BakhtinLi2019} established concentration on scale $t^{1/2}$ up to logarithms and the $3/4$ transverse exponent bound for one-dimensional kicked polymers, and Bezerra, Tindel, and Viens~\cite{BezerraTindelViens2008} proved superdiffusivity lower bounds in dimension one for Brownian polymers in Gaussian environments. To our knowledge, no previous power-law bound $\Var A_t\le Ct^{1-\eps}$ or transverse bound strictly below $3/4$ was known for directed polymer models without an explicit stationary measure.
+To situate Theorems~\ref{thm:main} and~\ref{thm:conseq} within the literature, recall first the known results on directed polymers and the KPZ equation~\cite{KardarParisiZhang1986}. In dimension $d=1$, variance bounds of order $t^{2/3}$ are known for models with explicit stationary measures~\cite{BalazsQuastelSeppalainen2011,Seppalainen2012}, including a recent class of lattice models with product stationary measures that are not expected to be exactly solvable~\cite{KolodziejekSorensenZeng2026}. In dimensions $d\ge3$, weak disorder produces bounded fluctuations for the free-endpoint free energy~\cite{CometsYoshida2004,Comets2017,MagnenUnterberger2018}, whereas at strong disorder (and in $d=2$) the fluctuation exponent remains unsettled~\cite{LapasGomesOliveira2026}. For general lattice directed polymers with nearly gamma disorder in arbitrary dimension, Alexander and Zygouras~\cite{AlexanderZygouras2013} proved subgaussian concentration on the scale $(t/\log t)^{1/2}$, giving a variance of order at most $t/\log t$. Gu and Komorowski~\cite{GuKomorowski2022} proved the bound $Ct/\log t$ for the Gaussian environment of Example~\ref{ex:gauss}. Links between sublinear variance and interface roughness were developed by Chatterjee~\cite{Chatterjee2023}. Regarding transverse fluctuations, M\'ejane~\cite{Mejane2004} proved the upper bound $3/4$ in every dimension for Gaussian random kicks, Bakhtin and Li~\cite{BakhtinLi2019} established concentration on scale $t^{1/2}$ up to logarithms and the $3/4$ transverse exponent bound for one-dimensional kicked polymers, and Bezerra, Tindel, and Viens~\cite{BezerraTindelViens2008} proved superdiffusivity lower bounds in dimension one for Brownian polymers in Gaussian environments. To our knowledge, apart from the unverified AI-generated texts~\cite{KPZHistory2026,ArmstrongDraft2026} in dimension one, no previous power-law bound $\Var A_t\le Ct^{1-\eps}$ or transverse bound strictly below $3/4$ was known for directed polymer models without an explicit stationary measure.
 
-In first-passage percolation, Kesten~\cite{Kesten1993} asked for a power-law variance bound and Benjamini, Kalai, and Schramm~\cite{BenjaminiKalaiSchramm2003} achieved the first sublinear improvement, of order $t/\log t$. Recently, Basu, Sidoravicius, and Sly~\cite{BasuSidoraviciusSly2026} obtained a power-law bound $t^{1-\eps}$ in two dimensions for rotationally invariant models, and Armstrong and Bou-Rabee~\cite{ArmstrongBouRabee2026} in every dimension $d\ge2$ via an induction on scales. Our proof of Theorem~\ref{thm:main} adapts the multiscale induction of~\cite{ArmstrongBouRabee2026} to shear-invariant directed polymers at positive temperature. In the plane, a recent draft of Armstrong~\cite{ArmstrongDraft2026}, not yet published, proposes the variance bound $Cn^{2/3}$, without a correction factor, for rotationally invariant first-passage percolation over the distance $n$. The proof of the upper bound in Theorem~\ref{thm:one} follows its scheme in the last step, as explained in Section~\ref{sec:one}.
+In first-passage percolation, Kesten~\cite{Kesten1993} asked for a power-law variance bound and Benjamini, Kalai, and Schramm~\cite{BenjaminiKalaiSchramm2003} achieved the first sublinear improvement, of order $t/\log t$. Recently, Basu, Sidoravicius, and Sly~\cite{BasuSidoraviciusSly2026} obtained a power-law bound $t^{1-\eps}$ in two dimensions for rotationally invariant models, and Armstrong and Bou-Rabee~\cite{ArmstrongBouRabee2026} in every dimension $d\ge2$ via an induction on scales. Our proof of Theorem~\ref{thm:main} adapts the multiscale induction of~\cite{ArmstrongBouRabee2026} to shear-invariant directed polymers at positive temperature. In the plane, texts written by an AI research agent and released by Armstrong~\cite{ArmstrongDraft2026} claim fluctuations of order $n^{1/3}$ over the distance $n$, without a correction factor, for first-passage percolation. They are not refereed; the main theorems are formalized in Lean. A note in the same repository claims an upper bound of order $n^{1/3}$ for a one-dimensional model with Gaussian kicks at zero temperature and a special class of covariance functions. The proof of the upper bound in Theorem~\ref{thm:one} follows the scheme of~\cite{ArmstrongDraft2026} in the last step, as explained in Section~\ref{sec:one}.
 
 \begin{remark}[Role of shear invariance and exclusion of lattice models]\label{rem:shear}
 The proof uses exact shear invariance (Assumption~\ref{ass}~(3)) at every scale. In first-passage percolation, rotational invariance forces the limiting norm to be Euclidean, supplying uniform curvature of the limit shape in every direction. In the directed setting, shifting a Brownian bridge from $(s,0)$ to $(t,0)$ by an affine path $\alpha$ with $\alpha(s)=x$ and $\alpha(t)=y$ corresponds, via the Cameron--Martin--Girsanov formula, to the exact quadratic energy cost $\abs{y-x}^2/(2(t-s))$ appearing in~\eqref{eq:ZA}. Under Assumption~\ref{ass}~(3), the residual free-energy field $A(s,x;t,y)$ is therefore strictly stationary in $(x,y)$ for all slopes, as recorded in~\eqref{eq:shear}. The parabolic cost is exact for every slope, whereas rotational invariance gives a parabolic cost only asymptotically at small angles. Discrete lattice polymers lack exact continuous shear invariance and are therefore not covered by Theorem~\ref{thm:main}.
@@ -431,8 +431,8 @@ Theorems~\ref{thm:one}, \ref{thm:initial}, and~\ref{thm:kickone} are proved in S
 The induction step proceeds in four stages:
 \begin{itemize}
 \item \emph{Uniform bounds, confinement, and slab chains} (Sections~\ref{sec:uniform}--\ref{sec:chains}). Pointwise exponential moments on scale $Q_s$ are upgraded to uniform bounds over cubes of side length $\ell_s$ and all spatial endpoints with a quadratic penalty (Proposition~\ref{prop:uniform}), using dyadic chaining for lower bounds and partition-function comparison (Lemma~\ref{lem:compare}) for upper bounds. From these we deduce sub-Gaussian transverse confinement on scale $\ell_s$ (Proposition~\ref{prop:transverse}) and $L^p$ continuity of the free energy in its endpoints on scale $\iota\ell_s$ (Lemma~\ref{lem:cont}). Concatenating independent time slabs then controls sums of independent random arrays evaluated along the polymer trajectory (Lemma~\ref{lem:chain}) and extends a priori exponential moments from $N/2$ up to $8N$ with a $K$-independent constant (Lemma~\ref{lem:extend}).
-\item \emph{Logarithmic gain of variance} (Section~\ref{sec:gain}). We decompose a polymer of length $t\in[N/8,N]$ into $K$ independent time slabs of length $n\approx t/K$ and partition each slab into spatial blocks of side length $L\ell_n$ with a randomized offset. Resampling one block at a time via the Efron--Stein inequality yields only $\Var A_t\le CKQ_n^2\asymp K^{2/K}Q_t^2$, which matches the induction scale without shrinking it. Following~\cite{BenjaminiKalaiSchramm2003,ArmstrongBouRabee2026}, we average $A(0,x;t,x)$ over $m_*=\lceil K^{2/3}\rceil$ spatial translations $x=mL\ell_ne_1$ spanning a distance much smaller than $\ell_t$ (so endpoint continuity keeps the average close to $A_t$). Each block's $L^1$ influence on the averaged free energy drops by a negative power of $K$, and after discretizing block free energies onto finitely many values, the modified Poincar\'e inequality of Falik--Samorodnitsky~\cite{FalikSamorodnitsky2007} and Bena\"im--Rossignol~\cite{BenaimRossignol2008} supplies an extra factor $(\log K)^{-1}$, yielding $\Var A_t\le\delta_KQ_t^2$ with $\delta_K\to0$ as $K\to\infty$ (Proposition~\ref{prop:gain}).
-\item \emph{Controlling the mean and closing the induction} (Section~\ref{sec:mean}). Using the Gibbs variational principle across $M$ slabs of length $t$, the small variance estimate forces $0\le-\EE[A_t]\le\delta_KQ_t$ as $M\to\infty$ (Lemma~\ref{lem:mean}). Combining $\Var A_N\le\delta_KQ_N^2$ with the uniform exponential moment from Lemma~\ref{lem:extend} restores exponential concentration at half the scale, $Q_N/2$, completing Proposition~\ref{prop:step} and Theorem~\ref{thm:main}.
+\item \emph{Logarithmic gain of variance} (Section~\ref{sec:gain}). We decompose a polymer of length $t\in[N/8,N]$ into $K$ independent time slabs of length $n\approx t/K$ and partition each slab into spatial blocks of side length $L\ell_n$ with a randomized offset. Resampling one block at a time via the Efron--Stein inequality yields only $\Var A_t\le CKQ_n^2\asymp K^{2/K}Q_t^2$, which matches the induction scale without shrinking it. Following~\cite{BenjaminiKalaiSchramm2003,ArmstrongBouRabee2026}, we average $A(0,x;t,x)$ over $m_*=\lceil K^{2/3}\rceil$ spatial translations $x=mL\ell_ne_1$ spanning a distance much smaller than $\ell_t$ (so endpoint continuity keeps the average close to $A_t$). Each block's $L^1$ influence on the averaged free energy drops by a negative power of $K$, and after discretizing block free energies onto finitely many values, the modified Poincar\'e inequality of Falik--Samorodnitsky~\cite{FalikSamorodnitsky2007} and Bena\"im--Rossignol~\cite{BenaimRossignol2008} supplies an extra factor $(\log K)^{-1}$, yielding $\Var A_t\le\delta_KQ_t^2$ with $\delta_K\to0$ as $K\to+\infty$ (Proposition~\ref{prop:gain}).
+\item \emph{Controlling the mean and closing the induction} (Section~\ref{sec:mean}). Using the Gibbs variational principle across $M$ slabs of length $t$, the small variance estimate forces $0\le-\EE[A_t]\le\delta_KQ_t$ as $M\to+\infty$ (Lemma~\ref{lem:mean}). Combining $\Var A_N\le\delta_KQ_N^2$ with the uniform exponential moment from Lemma~\ref{lem:extend} restores exponential concentration at half the scale, $Q_N/2$, completing Proposition~\ref{prop:step} and Theorem~\ref{thm:main}.
 \item \emph{Consequences} (Section~\ref{sec:conseq}). Theorem~\ref{thm:conseq} follows directly by feeding Theorem~\ref{thm:main} back into Proposition~\ref{prop:uniform} and Proposition~\ref{prop:transverse}, while Corollary~\ref{cor:zero} follows from the $\nu$-uniformity of Theorem~\ref{thm:main} via Laplace's method and Fatou's lemma.
 \end{itemize}
 
@@ -453,7 +453,6 @@ The induction step proceeds in four stages:
   panel/.style={draw=black!40, rounded corners=4pt, inner sep=6pt, fill=black!2}
 ]
 
-% Generated by maps.py; edit the specification there.
 
 \node[heading] at (0.0,1.00) {Preliminaries (Sec.~\ref*{sec:prelim})};
 \node[heading] at (4.8,1.00) {Under the hypothesis};
@@ -584,7 +583,7 @@ The function $\Phi$ is smooth, even, and supported in $[-2,2]$. For a random var
 \[
 N(p)\defeq\norm{\overline F(0)}_{2p} .
 \]
-In this section, the constants $C<\infty$ and $c>0$ depend only on $\nu$, $\varphi$, and the parameters indicated, and may change from line to line. In particular, they do not depend on $t$ and $p$. We use repeatedly that every power of $p$ is at most $Ce^{Cp}$.
+In this section, the constants $C<+\infty$ and $c>0$ depend only on $\nu$, $\varphi$, and the parameters indicated, and may change from line to line. In particular, they do not depend on $t$ and $p$. We use repeatedly that every power of $p$ is at most $Ce^{Cp}$.
 
 \paragraph{A priori bound.} The Malliavin derivative of $F(0)$ has squared norm $\int_0^t\pol{\Phi(\gamma(s)-\gamma'(s))}_{0,0}\,ds\le\Phi(0)t$. Gaussian concentration therefore gives
 \begin{equation}\label{eq:apriori}
@@ -663,7 +662,7 @@ and the same identity holds for $\beta_s$ with $b$ in place of $a$. Let $\mathca
 \]
 Since $\int\mathcal A_s\beta_s$ is a probability, integrating over $s\in\mathopen]0,t[$ yields $\frac\nu2\int_0^t\int w_s\le1$.
 
-\emph{White noise in time.} Apply the previous steps to the potentials $V^{(n)}$ obtained by convolution of $\xi^\varphi$ in time with a smooth kernel of width $1/n$. For each fixed path, the corresponding energies converge in $L^2$ to $H(\gamma)$ as $n\to\infty$, and their variances are at most $\Phi(0)t$. By Jensen's inequality, $p$, $U$, $c_a$, and $c_b$ converge in probability at each $(s,x)$. For the derivatives, write $p_s(a,x)$ as $g_{\nu s}(x-a)$ times the expectation of $e^{H_{0,s}(\gamma)/\nu}$ for the Brownian bridge from $a$ to $x$, and write this bridge as $r\mapsto a+\frac rs(x-a)$ plus a bridge from $0$ to $0$. The derivative in $x$ then acts on $g_{\nu s}$ and on the energy. For a fixed path, the derivative of the energy is the integral of $\frac rs\,\varphi'(\gamma(r)-z)$ against the noise. It is a centered Gaussian variable, its regularized version converges in $L^2$, and the variances are at most $\norm{\varphi'}_2^2\,t$. Hence $p'$ converges in probability at each $(s,x)$. The same argument applies to $U'$, with the paths on $[s,t]$ written as $x$ plus a Brownian motion in the free case, and as a bridge from $x$ to $0$ in the pinned case. Along a subsequence, all these variables converge almost surely for almost every $(s,x)$. The monotonicity passes to the limit. Since $w_s\ge0$, Fatou's lemma preserves the bound on the total flux.
+\emph{White noise in time.} Apply the previous steps to the potentials $V^{(n)}$ obtained by convolution of $\xi^\varphi$ in time with a smooth kernel of width $1/n$. For each fixed path, the corresponding energies converge in $L^2$ to $H(\gamma)$ as $n\to+\infty$, and their variances are at most $\Phi(0)t$. By Jensen's inequality, $p$, $U$, $c_a$, and $c_b$ converge in probability at each $(s,x)$. For the derivatives, write $p_s(a,x)$ as $g_{\nu s}(x-a)$ times the expectation of $e^{H_{0,s}(\gamma)/\nu}$ for the Brownian bridge from $a$ to $x$, and write this bridge as $r\mapsto a+\frac rs(x-a)$ plus a bridge from $0$ to $0$. The derivative in $x$ then acts on $g_{\nu s}$ and on the energy. For a fixed path, the derivative of the energy is the integral of $\frac rs\,\varphi'(\gamma(r)-z)$ against the noise. It is a centered Gaussian variable, its regularized version converges in $L^2$, and the variances are at most $\norm{\varphi'}_2^2\,t$. Hence $p'$ converges in probability at each $(s,x)$. The same argument applies to $U'$, with the paths on $[s,t]$ written as $x$ plus a Brownian motion in the free case, and as a bridge from $x$ to $0$ in the pinned case. Along a subsequence, all these variables converge almost surely for almost every $(s,x)$. The monotonicity passes to the limit. Since $w_s\ge0$, Fatou's lemma preserves the bound on the total flux.
 \end{proof}
 
 Since $\Phi'$ is odd, the definition of $J$ and Lemma~\ref{lem:flux} give
@@ -683,7 +682,7 @@ If the noise is also white in space, $\Phi$ is a Dirac mass, and~\eqref{eq:JD} r
 \subsection{Comparison near the diagonal}
 
 \begin{lemma}\label{lem:osc}
-There exists $C<\infty$ such that the following holds for all $t\ge2$, $s\in[1,t-1]$, $b\in[0,t]$, and $M\ge1$. With probability at least $1-Ct^{-M}$, for all $y\in[-t^3,t^3]$ with $\beta_s(y)\ge t^{-M}$ and all $x$ with $\abs{x-y}\le2$,
+There exists $C<+\infty$ such that the following holds for all $t\ge2$, $s\in[1,t-1]$, $b\in[0,t]$, and $M\ge1$. With probability at least $1-Ct^{-M}$, for all $y\in[-t^3,t^3]$ with $\beta_s(y)\ge t^{-M}$ and all $x$ with $\abs{x-y}\le2$,
 \[
 \abs{\log\beta_s(x)-\log\beta_s(y)}\le C\sqrt{M\log t}.
 \]
@@ -710,7 +709,7 @@ f(x+j)-f(x)\ge jf'(x)-\frac{j^2}\nu-\frac1\nu\bigpol{\abs{X_j}}^x.
 \end{equation}
 For a fixed path, Taylor's formula gives $\Var X_j(\gamma)\le Cv_j^2$ with $v_j\defeq\min\{j^2,1+\abs j\}$. Let $\pi$ be the measure of $\pol\cdot^x$ computed without the noise of the time slab $[s-1,s+1]$. It is independent of that noise, and $\pol Y^x=\pi[e^{H_{s-1,s+1}/\nu}Y]/\pi[e^{H_{s-1,s+1}/\nu}]$. By~\eqref{eq:trick} and Jensen's inequality, for all $\mu\ge0$, $x$, and $j\neq0$,
 \begin{equation}\label{eq:tail}
-\EE\exp\big(\mu\bigpol{\abs{X_j}}^x/v_j\big)\le Ce^{C\mu^2}.
+\EE\big[\exp\big(\mu\bigpol{\abs{X_j}}^x/v_j\big)\big]\le Ce^{C\mu^2}.
 \end{equation}
 Therefore $\PP(\pol{\abs{X_j}}^x\ge mv_j)\le Ce^{-cm^2}$ for all $m\ge0$.
 
@@ -728,9 +727,9 @@ If $f(x)\ge-2\Lambda$, this gives $f'(x)\le C_1k\Lambda/R=C_1k\sqrt\Lambda$. The
 \[
 f''(x)=-\frac2\nu+\frac1\nu\Bigpol{\int\eta(r)^2\varphi''(\gamma(r)-z)\,\xi(dr,dz)}^x+\pol{\mathcal L^2}^x-\big(\pol{\mathcal L}^x\big)^2.
 \]
-By~\eqref{eq:trick} applied as in Step~1, the second term and $\pol{H'_\eta(\gamma)^2}^x$ have bounded expectation. Let $Y\defeq2x-\gamma(s-1)-\gamma(s+1)$. Apply~\eqref{eq:trick} to the whole noise, with $\sigma^2=\Phi(0)t/\nu^2$ and with $\pi$ the measure of $\br_b$ conditioned on $\gamma(s)=x$. Under this measure, $Y$ is Gaussian with variance at most $C$ and mean at most $\abs{x-b}/s+\abs x/(t-s)\le Ct^3$ in absolute value. For a small constant $\theta>0$, it follows that $\EE\pol{e^{\theta Y^2}}^x\le e^{Ct^6}$, and Jensen's inequality gives $\EE\pol{Y^2}^x\le Ct^6$. Hence
+By~\eqref{eq:trick} applied as in Step~1, the second term and $\pol{H'_\eta(\gamma)^2}^x$ have bounded expectation. Let $Y\defeq2x-\gamma(s-1)-\gamma(s+1)$. Apply~\eqref{eq:trick} to the whole noise, with $\sigma^2=\Phi(0)t/\nu^2$ and with $\pi$ the measure of $\br_b$ conditioned on $\gamma(s)=x$. Under this measure, $Y$ is Gaussian with variance at most $C$ and mean at most $\abs{x-b}/s+\abs x/(t-s)\le Ct^3$ in absolute value. For a small constant $\theta>0$, it follows that $\EE[\pol{e^{\theta Y^2}}^x]\le e^{Ct^6}$, and Jensen's inequality gives $\EE[\pol{Y^2}^x]\le Ct^6$. Hence
 \[
-\EE\abs{f'(0)}+\EE\int_{\abs x\le t^3+3}\abs{f''(x)}\,dx\le Ct^9,
+\EE\big[\abs{f'(0)}\big]+\EE\Big[\int_{\abs x\le t^3+3}\abs{f''(x)}\,dx\Big]\le Ct^9,
 \]
 which proves the claim.
 
@@ -744,7 +743,7 @@ where $C_3$ depends only on $\nu$, $C_1$, and $k$. There are at most $3/\varsigm
 \end{proof}
 
 \begin{proposition}\label{prop:J}
-There exists $C<\infty$ such that for all $t\ge2$, $p\ge1$, and $0\le a<b\le t$,
+There exists $C<+\infty$ such that for all $t\ge2$, $p\ge1$, and $0\le a<b\le t$,
 \[
 \norm{J(a,b)}_p\le e^{C\sqrt{\log t}+Cp}.
 \]
@@ -791,11 +790,11 @@ Hence $(u^{1/p})'\le4p\,e^{C\sqrt{\log t}+Cp}$. Since $u(0)=0$, integration give
 \begin{enumerate}
 \item[(i)] Let $0<s\le t$ and $v>0$. Then
 \[
-\EE\bigpol{\one_{\{\abs{\gamma(s)}\ge v\}}}_0\le2e^{-v^2/(4\nu t)}+4\,\PP\Big(\abs{\overline F(0)}\ge\frac{v^2}{8t}\Big).
+\EE\big[\bigpol{\one_{\{\abs{\gamma(s)}\ge v\}}}_0\big]\le2e^{-v^2/(4\nu t)}+4\,\PP\Big(\abs{\overline F(0)}\ge\frac{v^2}{8t}\Big).
 \]
 \item[(ii)] For all $p\ge1$ and $m>0$,
 \[
-\EE\bigpol{\one_{\{\max_{0\le s\le t}\abs{\gamma(s)}>m\}}}_0\le\bigg(\frac{C\,t\,(p+N(2p))}{m^2}\bigg)^{4p}.
+\EE\big[\bigpol{\one_{\{\max_{0\le s\le t}\abs{\gamma(s)}>m\}}}_0\big]\le\bigg(\frac{C\,t\,(p+N(2p))}{m^2}\bigg)^{4p}.
 \]
 \end{enumerate}
 \end{lemma}
@@ -803,7 +802,7 @@ Hence $(u^{1/p})'\le4p\,e^{C\sqrt{\log t}+Cp}$. Since $u(0)=0$, integration give
 \begin{proof}
 Let $D(\gamma)$ be a linear combination of values of $\gamma$ that is centered Gaussian under $\br_0$, with variance $\nu\sigma^2>0$. We first show that for all $v>0$,
 \begin{equation}\label{eq:linear}
-\EE\bigpol{\one_{\{\abs{D(\gamma)}\ge v\}}}_0\le2e^{-v^2/(4\nu\sigma^2)}+4\,\PP\Big(\abs{\overline F(0)}\ge\frac{v^2}{8\sigma^2}\Big).
+\EE\big[\bigpol{\one_{\{\abs{D(\gamma)}\ge v\}}}_0\big]\le2e^{-v^2/(4\nu\sigma^2)}+4\,\PP\Big(\abs{\overline F(0)}\ge\frac{v^2}{8\sigma^2}\Big).
 \end{equation}
 Let $g(r)$ be the covariance of $\gamma(r)$ and $D(\gamma)$ under $\br_0$, and let $\theta\defeq v/(\nu\sigma^2)$. By the Cameron--Martin formula,
 \[
@@ -890,17 +889,17 @@ The sum is at most $\frac13\log t+\frac53C\sqrt{\log t}+5Cp$, because $\sum(2/5)
 
 \emph{Transverse displacement.} By Lemma~\ref{lem:exit}~(ii) and~\eqref{eq:moments}, there is a constant $C_1$ such that for all $p\ge1$ and $r\ge1$,
 \[
-\EE\bigpol{\one_{\{\max_{0\le s\le t}\abs{\gamma(s)}>r\,t^{2/3}e^{C_1\sqrt{\log t}}\}}}_0\le\big(r^{-2}e^{C_1p}\big)^{4p}.
+\EE\big[\bigpol{\one_{\{\max_{0\le s\le t}\abs{\gamma(s)}>r\,t^{2/3}e^{C_1\sqrt{\log t}}\}}}_0\big]\le\big(r^{-2}e^{C_1p}\big)^{4p}.
 \]
 If $r\ge e^{C_1}$, we take $p=(\log r)/C_1$, and the right-hand side is $e^{-4(\log r)^2/C_1}$. If $r<e^{C_1}$, the bound of Theorem~\ref{thm:one}~(iii) holds trivially for $C$ large enough.
 
 \emph{Lower bound.} Suppose that $\widehat\varphi\defeq\int_\R\varphi\neq0$, and let $V\defeq\Var F(0)$. For $m\ge1$, let $X\defeq\xi([0,t]\times[-m,m])$, which is a centered Gaussian variable with variance $2mt$. The Gaussian integration by parts gives
 \begin{equation}\label{eq:strip}
-\Cov(F(0),X)=\EE\Bigpol{\int_0^t\int_{-m}^m\varphi(\gamma(s)-z)\,dz\,ds}_0 .
+\Cov(F(0),X)=\EE\Big[\Bigpol{\int_0^t\int_{-m}^m\varphi(\gamma(s)-z)\,dz\,ds}_0\Big] .
 \end{equation}
 The inner integral equals $\widehat\varphi$ if $\abs{\gamma(s)}\le m-1$, and it is at most $\norm\varphi_1$ in absolute value. By Lemma~\ref{lem:exit}~(i) and Chebyshev's inequality,
 \[
-\EE\bigpol{\one_{\{\abs{\gamma(s)}>m-1\}}}_0\le2e^{-(m-1)^2/(4\nu t)}+\frac{256\,t^2V}{(m-1)^4} .
+\EE\big[\bigpol{\one_{\{\abs{\gamma(s)}>m-1\}}}_0\big]\le2e^{-(m-1)^2/(4\nu t)}+\frac{256\,t^2V}{(m-1)^4} .
 \]
 There is a constant $C_2$, depending only on $\nu$ and $\varphi$, such that for $m\defeq1+C_2t^{1/2}(1+V^{1/4})$ the right-hand side is at most $\abs{\widehat\varphi}/(4\norm\varphi_1)$. Then~\eqref{eq:strip} gives $\abs{\Cov(F(0),X)}\ge\abs{\widehat\varphi}t/2$, and the Cauchy--Schwarz inequality yields
 \[
@@ -984,7 +983,7 @@ Throughout, Assumption~\ref{ass} is in force. The symbols $C\ge1$ and $c\in\math
 
 \subsection{Exponential bounds}
 
-For a random variable $X$, $\vartheta>0$, and $r\in\{1,2\}$, we write $X\le O_r(\vartheta)$ if $\EE\exp((X_+/\vartheta)^r)\le2$, where $X_+\defeq\max\{X,0\}$, and $X\le a+O_r(\vartheta)$ if $X-a\le O_r(\vartheta)$. We record the following elementary properties. If $X\le O_r(\vartheta)$, then $\PP(X\ge x)\le2e^{-(x/\vartheta)^r}$ for all $x\ge0$ and $\EE[X_+^p]^{1/p}\le C(p)\vartheta$ for all $p\ge1$. Conversely, if $\PP(X\ge\vartheta x)\le ae^{-x^r}$ for all $x\ge0$, then $X\le O_r(C(a)\vartheta)$. Every deterministic constant $a\ge0$ satisfies $a\le O_1(2a)$. By convexity,
+For a random variable $X$, $\vartheta>0$, and $r\in\{1,2\}$, we write $X\le O_r(\vartheta)$ if $\EE[\exp((X_+/\vartheta)^r)]\le2$, where $X_+\defeq\max\{X,0\}$, and $X\le a+O_r(\vartheta)$ if $X-a\le O_r(\vartheta)$. We record the following elementary properties. If $X\le O_r(\vartheta)$, then $\PP(X\ge x)\le2e^{-(x/\vartheta)^r}$ for all $x\ge0$ and $\EE[X_+^p]^{1/p}\le C(p)\vartheta$ for all $p\ge1$. Conversely, if $\PP(X\ge\vartheta x)\le ae^{-x^r}$ for all $x\ge0$, then $X\le O_r(C(a)\vartheta)$. Every deterministic constant $a\ge0$ satisfies $a\le O_1(2a)$. By convexity,
 \begin{equation}\label{eq:Osum}
 X_j\le O_1(\vartheta_j)\text{ for all }j\quad\Longrightarrow\quad\sum_jX_j\le O_1\Big(\sum_j\vartheta_j\Big),
 \end{equation}
@@ -1030,7 +1029,7 @@ For all integers $t\ge1$ and all $k,k'\in\Z^d$,
 \[
 \sup_{x\in k+[0,1]^d,\ y\in k'+[0,1]^d}\abs{A(0,x;t,y)}\le O_1(Ct).
 \]
-The function $A(0,\cdot;t,\cdot)$ is almost surely continuous, and $\lambda\defeq\lim_{t\to\infty}\EE[A_t]/t=\sup_{t\ge1}\EE[A_t]/t$ exists with $\abs\lambda\le C$.
+The function $A(0,\cdot;t,\cdot)$ is almost surely continuous, and $\lambda\defeq\lim_{t\to+\infty}\EE[A_t]/t=\sup_{t\ge1}\EE[A_t]/t$ exists with $\abs\lambda\le C$.
 \end{lemma}
 
 \begin{proof}
@@ -1044,7 +1043,7 @@ e^{A(0,x;t,y)}\le\Big(\sum_j\pi(j)\,e^{\sum_i\mm_i(j_{i-1},j_i)/\nu}\Big)^\nu\le
 \]
 The joint density of the positions at integer times is $\prod_ig_\nu(z_i-z_{i-1})/g_{\nu t}(y-x)$, and $\abs{z_i-z_{i-1}}^2\ge\abs{j_i-j_{i-1}}^2/2-C$. Consequently, $\pi(j)^\nu\le C^t\exp(-\sum_i\abs{j_i-j_{i-1}}^2/4)$ uniformly in $\nu\in\mathopen]0,1]$ and $x,y\in[0,1]^d$. Since the variables $\mm_i$ are independent across $i$, taking expectations gives $\EE[\sup_{x,y}e^{A(0,x;t,y)}]\le C^tB^t\sum_j\exp(-\sum_i\abs{j_i-j_{i-1}}^2/4)\le C^t$, establishing the upper bound.
 
-Because $\sup_kg_\nu(k)^{1/2}e^{\mm_i(k',k)/\nu}<\infty$ almost surely, almost sure continuity of $A(0,\cdot;t,\cdot)$ follows from~\eqref{eq:markov} by dominated convergence. Finally, the existence and finiteness of $\lambda$ follow from~\eqref{eq:superadd} together with the bound on $\abs{A_t}$.
+Because $\sup_kg_\nu(k)^{1/2}e^{\mm_i(k',k)/\nu}<+\infty$ almost surely, almost sure continuity of $A(0,\cdot;t,\cdot)$ follows from~\eqref{eq:markov} by dominated convergence. Finally, the existence and finiteness of $\lambda$ follow from~\eqref{eq:superadd} together with the bound on $\abs{A_t}$.
 \end{proof}
 
 Replacing $H_i$ by $H_i-\lambda$ shifts $A(s,x;t,y)$ by $-\lambda(t-s)$ and preserves Assumption~\ref{ass} with $Be^{\abs\lambda}\le C$ in place of $B$. We may therefore assume without loss of generality from now on that
@@ -1078,20 +1077,20 @@ which yields $\EE[Y_a^2]^{1/2}\le C2^{r/4}(M/a)^{1/2}$. Summing over $1\le a\le 
 \begin{lemma}[Falik and Samorodnitsky~\cite{FalikSamorodnitsky2007}, Bena\"im and Rossignol~\cite{BenaimRossignol2008}]\label{lem:br}
 Let $\beta\in\mathopen]0,1]$, and let $X_1,X_2,\dots$ be independent random variables taking finitely many values, each attained with probability at least $\beta$. Let $f$ be a square-integrable function of these variables, and let $\EE_j$ denote expectation with respect to $X_j$ alone. Then
 \[
-\Var[f]\,\log\frac{\Var[f]}{\sum_j\EE[\abs{f-\EE_jf}]^2}\le\frac4\beta\sum_j\EE\big[(f-\EE_jf)^2\big].
+\Var[f]\,\log\frac{\Var[f]}{\sum_j\EE[\abs{f-\EE_j[f]}]^2}\le\frac4\beta\sum_j\EE\big[(f-\EE_j[f])^2\big].
 \]
 \end{lemma}
 
 \begin{proof}
 Define $\Ent[g^2]\defeq\EE[g^2\log g^2]-\EE[g^2]\log\EE[g^2]$. For any function $g$ of a single variable $X_j$, we have $g^2\le\EE[g^2]/\beta$, and therefore
 \[
-\Ent[g^2]\le\frac{\Var[g^2]}{\EE[g^2]}\le\frac{\EE[(g-\EE g)^2(g+\EE g)^2]}{\EE[g^2]}\le\frac4\beta\Var[g].
+\Ent[g^2]\le\frac{\Var[g^2]}{\EE[g^2]}\le\frac{\EE[(g-\EE[g])^2(g+\EE[g])^2]}{\EE[g^2]}\le\frac4\beta\Var[g].
 \]
-By subadditivity of entropy for independent variables, $\Ent[g^2]\le\frac4\beta\sum_j\EE[(g-\EE_jg)^2]$ for any function $g$ of all variables. Set $f_j\defeq\EE[f\mid X_1,\dots,X_j]-\EE[f\mid X_1,\dots,X_{j-1}]$. For each fixed $i$, the variables $f_j-\EE_if_j$ are the martingale differences of $f-\EE_if$, so
+By subadditivity of entropy for independent variables, $\Ent[g^2]\le\frac4\beta\sum_j\EE[(g-\EE_j[g])^2]$ for any function $g$ of all variables. Set $f_j\defeq\EE[f\mid X_1,\dots,X_j]-\EE[f\mid X_1,\dots,X_{j-1}]$. For each fixed $i$, the variables $f_j-\EE_i[f_j]$ are the martingale differences of $f-\EE_i[f]$, so
 \[
-\sum_j\Ent[f_j^2]\le\frac4\beta\sum_i\sum_j\EE[(f_j-\EE_if_j)^2]=\frac4\beta\sum_i\EE[(f-\EE_if)^2].
+\sum_j\Ent[f_j^2]\le\frac4\beta\sum_i\sum_j\EE[(f_j-\EE_i[f_j])^2]=\frac4\beta\sum_i\EE[(f-\EE_i[f])^2].
 \]
-On the other hand, Jensen's inequality under the probability measure with density $f_j^2/\EE[f_j^2]$ gives $\Ent[f_j^2]\ge\EE[f_j^2]\log(\EE[f_j^2]/\EE[\abs{f_j}]^2)$, while $\EE[\abs{f_j}]\le\EE[\abs{f-\EE_jf}]$ because $f_j=\EE[f-\EE_jf\mid X_1,\dots,X_j]$. Since $\sum_j\EE[f_j^2]=\Var[f]$, the claim follows from the convexity inequality $\sum_ja_j\log(a_j/b_j)\ge(\sum_ja_j)\log(\sum_ja_j/\sum_jb_j)$ for nonnegative numbers.
+On the other hand, Jensen's inequality under the probability measure with density $f_j^2/\EE[f_j^2]$ gives $\Ent[f_j^2]\ge\EE[f_j^2]\log(\EE[f_j^2]/\EE[\abs{f_j}]^2)$, while $\EE[\abs{f_j}]\le\EE[\abs{f-\EE_j[f]}]$ because $f_j=\EE[f-\EE_j[f]\mid X_1,\dots,X_j]$. Since $\sum_j\EE[f_j^2]=\Var[f]$, the claim follows from the convexity inequality $\sum_ja_j\log(a_j/b_j)\ge(\sum_ja_j)\log(\sum_ja_j/\sum_jb_j)$ for nonnegative numbers.
 \end{proof}
 
 \section{The induction}\label{sec:induction}
@@ -1230,7 +1229,7 @@ Suppose that~\eqref{eq:HT} holds. There exists a constant $c_0\in\mathopen]0,1]$
 \end{proposition}
 
 \begin{proof}
-By Assumption~\ref{ass}~(3) we may translate and shear so that $\zeta_{j,k}=0$ and $u,v\in[-\frac32\ell_t,\frac32\ell_t]^d$. Fix $\rho\ge8\sqrt d$. Throughout this proof, $Y$ denotes a random variable satisfying $Y\le O_1(CQ_t)$ that does not depend on $u$, $v$, or $\rho$, and may change from line to line.
+By Assumption~\ref{ass}~(3) we may translate and shear so that $\zeta_{j,k}=0$ and $u,v\in[-\frac32\ell_t,\frac32\ell_t]^d$. Fix $\rho\ge4\sqrt d$. Throughout this proof, $Y$ denotes a random variable satisfying $Y\le O_1(CQ_t)$ that does not depend on $u$, $v$, or $\rho$, and may change from line to line.
 
 \emph{Integer times.} Set $a=(1-t,0)$ and $b=(r+t-1,0)$. For each integer $i\in[1,r-1]$, applying Lemma~\ref{lem:compare} at both ends with $\Phi=\one\{\abs{\gamma(i)}\ge\rho\ell_t\}$ together with~\eqref{eq:markov} yields
 \[
@@ -1279,7 +1278,7 @@ which is at most $\delta Q_t$ once $\kappa$ is chosen sufficiently small (depend
 \end{proof}
 \section{Chains of slabs}\label{sec:chains}
 
-The remaining steps of the induction slice a polymer into $M$ consecutive time slabs $[t_{i-1},t_i]\times\R^d$ of length $s$ or $s+1$. This section serves two purposes. First, Lemma~\ref{lem:chain} controls a polymer traversing $M$ independent slabs: it bounds both $\abs{A(0,x;t_M,x)}$ and the cumulative squared lateral jumps $\sum_{i=1}^M\abs{k_i-k_{i-1}}^2$ (measured in units of $\ell_s$) under the polymer measure, and combines this with Lemma~\ref{lem:arrays} to bound $\EE\pol{\sum_{i=1}^MV_i(k_{i-1},k_i)}_x$ for arbitrary independent slab arrays $V_i$—even when the $V_i$ depend on the same environment that selects the random path indices $(k_i)$. Second, applying Lemma~\ref{lem:chain} with a large fixed $M=M(d,B)$ extends the induction hypothesis~\eqref{eq:IH} from $N/2$ all the way to $T=8N$ with a $K$-independent constant $C_*$, while supplying the uniform exponential moment~\eqref{eq:expmom} needed at the end of the induction (Lemma~\ref{lem:extend}).
+The remaining steps of the induction slice a polymer into $M$ consecutive time slabs $[t_{i-1},t_i]\times\R^d$ of length $s$ or $s+1$. This section serves two purposes. First, Lemma~\ref{lem:chain} controls a polymer traversing $M$ independent slabs: it bounds both $\abs{A(0,x;t_M,x)}$ and the cumulative squared lateral jumps $\sum_{i=1}^M\abs{k_i-k_{i-1}}^2$ (measured in units of $\ell_s$) under the polymer measure, and combines this with Lemma~\ref{lem:arrays} to bound $\EE[\pol{\sum_{i=1}^MV_i(k_{i-1},k_i)}_x]$ for arbitrary independent slab arrays $V_i$—even when the $V_i$ depend on the same environment that selects the random path indices $(k_i)$. Second, applying Lemma~\ref{lem:chain} with a large fixed $M=M(d,B)$ extends the induction hypothesis~\eqref{eq:IH} from $N/2$ all the way to $T=8N$ with a $K$-independent constant $C_*$, while supplying the uniform exponential moment~\eqref{eq:expmom} needed at the end of the induction (Lemma~\ref{lem:extend}).
 
 Let $M\ge1$ and $s\ge1$ be integers, and let $0=t_0<t_1<\dots<t_M$ be integers with $t_i-t_{i-1}\in\{s,s+1\}$. For $x\in\R^d$, denote by $\pol\cdot_x$ expectation under the polymer measure from $(0,x)$ to $(t_M,x)$, and let $k_i\in\Z^d$ be the random index defined by $\gamma(t_i)\in I_s(k_i)$ for $0\le i\le M$.
 
@@ -1290,7 +1289,7 @@ Suppose that~\eqref{eq:HT} holds. For large $s$ with $6s\le T$, all $M\ge1$, and
 \end{equation}
 Furthermore, if $V_1,\dots,V_M$ are independent random arrays of nonnegative variables $V_i(j,k)$, $j,k\in\Z^d$, satisfying $\EE[(V_i(j,k)-\abs{j-k}^2)_+^{4(d+1)}]\le1$, then
 \begin{equation}\label{eq:chainV}
-\EE\Bigpol{\sum_{i=1}^MV_i(k_{i-1},k_i)}_x\le CM .
+\EE\Big[\Bigpol{\sum_{i=1}^MV_i(k_{i-1},k_i)}_x\Big]\le CM .
 \end{equation}
 \end{lemma}
 
@@ -1329,7 +1328,7 @@ We now extend the induction hypothesis to longer polymers with a constant indepe
 \begin{lemma}\label{lem:extend}
 Suppose that~\eqref{eq:IH} holds and that $N$ is large. Then~\eqref{eq:HT} holds for $T=8N$ with a constant $C_*$ depending only on $d$ and $B$. Moreover, for all integers $t\in[N/8,8N]$,
 \begin{equation}\label{eq:expmom}
-\EE\exp\big(8\abs{A_t-\EE[A_t]}/Q_t\big)\le C .
+\EE\big[\exp\big(8\abs{A_t-\EE[A_t]}/Q_t\big)\big]\le C .
 \end{equation}
 \end{lemma}
 
@@ -1343,13 +1342,13 @@ which implies both $\abs{A_t}\le O_1(CQ_t)$ and~\eqref{eq:expmom}. The remaining
 
 \section{A logarithmic gain of variance}\label{sec:gain}
 
-This section proves the bound $\Var[A_t]\le\delta_KQ_t^2$ for $t\in[N/8,N]$ (Proposition~\ref{prop:gain}). We decompose $[0,t]$ into $K$ independent time slabs of length $n\approx t/K$ and partition each slab spatially into cubic blocks $G$ of side length $L\ell_n$ with a slab-dependent offset $\sigma_i\in\{0,\dots,L-1\}^d$. Applying the Efron--Stein inequality directly to these blocks gives only $\Var[A_t]\le CKQ_n^2\asymp K^{2/K}Q_t^2$, reproducing the induction scale without any contraction. To gain a factor vanishing as $K\to\infty$, we combine three ingredients. First, we quantify each block's influence under the polymer measure (Lemma~\ref{lem:influence}). Second, we approximate each block's interior free-energy profile by a finitely valued function $X_G$ of $\xi|_G$ whose atom probabilities are bounded below by $\beta_L>0$ (Lemma~\ref{lem:finite}); averaging over the random slab offsets $\sigma$ ensures that typical polymer segments stay deep inside a single block with high probability, reducing the residual conditional variance $\EE[\Var[\overline F\mid\mathcal X]]$ to $\delta_LKQ_n^2$ (Lemma~\ref{lem:condvar}). Third, we average $F_x=A(0,x;t,x)$ over $m_*=\lceil K^{2/3}\rceil$ spatial translates $x=mL\ell_ne_1$ spanning a total distance $m_*L\ell_n\ll\ell_t$: endpoint continuity keeps $\overline F$ close in $L^2$ to $A_t$, while translation invariance spreads each block's $L^1$ influence across $m_*$ disjoint shifts, driving it down to $O(K^{-1/8})$. The modified Poincar\'e inequality (Lemma~\ref{lem:br}) then supplies a $(\beta_L\log K)^{-1}$ factor (Lemma~\ref{lem:average}), and letting $L=L(K)\to\infty$ slowly enough that $\beta_L\ge(\log K)^{-1/2}$ closes Proposition~\ref{prop:gain}.
+This section proves the bound $\Var[A_t]\le\delta_KQ_t^2$ for $t\in[N/8,N]$ (Proposition~\ref{prop:gain}). We decompose $[0,t]$ into $K$ independent time slabs of length $n\approx t/K$ and partition each slab spatially into cubic blocks $G$ of side length $L\ell_n$ with a slab-dependent offset $\sigma_i\in\{0,\dots,L-1\}^d$. Applying the Efron--Stein inequality directly to these blocks gives only $\Var[A_t]\le CKQ_n^2\asymp K^{2/K}Q_t^2$, reproducing the induction scale without any contraction. To gain a factor vanishing as $K\to+\infty$, we combine three ingredients. First, we quantify each block's influence under the polymer measure (Lemma~\ref{lem:influence}). Second, we approximate each block's interior free-energy profile by a finitely valued function $X_G$ of $\xi|_G$ whose atom probabilities are bounded below by $\beta_L>0$ (Lemma~\ref{lem:finite}); averaging over the random slab offsets $\sigma$ ensures that typical polymer segments stay deep inside a single block with high probability, reducing the residual conditional variance $\EE[\Var[\overline F\mid\mathcal X]]$ to $\delta_LKQ_n^2$ (Lemma~\ref{lem:condvar}). Third, we average $F_x=A(0,x;t,x)$ over $m_*=\lceil K^{2/3}\rceil$ spatial translates $x=mL\ell_ne_1$ spanning a total distance $m_*L\ell_n\ll\ell_t$: endpoint continuity keeps $\overline F$ close in $L^2$ to $A_t$, while translation invariance spreads each block's $L^1$ influence across $m_*$ disjoint shifts, driving it down to $O(K^{-1/8})$. The modified Poincar\'e inequality (Lemma~\ref{lem:br}) then supplies a $(\beta_L\log K)^{-1}$ factor (Lemma~\ref{lem:average}), and letting $L=L(K)\to+\infty$ slowly enough that $\beta_L\ge(\log K)^{-1/2}$ closes Proposition~\ref{prop:gain}.
 
 From now on we assume~\eqref{eq:IH}, and invoke the results of Sections~\ref{sec:uniform}--\ref{sec:chains} with $T=8N$ and the constant $C_*$ of Lemma~\ref{lem:extend}. Fix an integer $t\in[N/8,N]$, set $n\defeq\lfloor t/K\rfloor$, and choose integers $0=t_0<\dots<t_K=t$ with $t_i-t_{i-1}\in\{n,n+1\}$. Write $\ell\defeq\ell_n$ and $I(j)\defeq I_n(j)$, and denote the free energy across the $i$-th slab $[t_{i-1},t_i]\times\R^d$ by $A_{(i)}(u,v)\defeq A(t_{i-1},u;t_i,v)$; the random functions $A_{(1)},\dots,A_{(K)}$ are independent. For $j,k\in\Z^d$, let $\varrho_i(j,k)$ be the confinement threshold defined before Proposition~\ref{prop:transverse} for the $i$-th slab. For $x\in\R^d$, set
 \[
 F_x\defeq A(0,x;t,x),
 \]
-and let $\pol\cdot_x$ and $k_i$ be as in Section~\ref{sec:chains} with $M=K$ and $s=n$. All estimates below hold for large $N$, depending on $K$ and the block parameter $L$. We denote by $\delta_K$ and $\delta_L$ positive numbers depending only on $(d,B,K)$ and $(d,B,L)$, respectively, that tend to zero as $K\to\infty$ or $L\to\infty$, and may change from line to line.
+and let $\pol\cdot_x$ and $k_i$ be as in Section~\ref{sec:chains} with $M=K$ and $s=n$. All estimates below hold for large $N$, depending on $K$ and the block parameter $L$. We denote by $\delta_K$ and $\delta_L$ positive numbers depending only on $(d,B,K)$ and $(d,B,L)$, respectively, that tend to zero as $K\to+\infty$ or $L\to+\infty$, and may change from line to line.
 
 \subsection{Blocks and resampling}
 
@@ -1476,7 +1475,7 @@ so $\Delta_G(j,k)\le2e^{-cD^2}$ on $\{\varrho_i(j,k)<D/2\}$. The complementary e
 
 (c) For every $r\ge1$, the number of blocks $G\in\mathcal G_i$ with $\dist_G(j,k)\le r$ is at most $C(1+\abs{j-k})r^d$. The claim follows from~(b) and Minkowski's inequality.
 
-(d) By exchangeability of $(\xi,\xi^G)$, we have $\EE[(F_x-F^G_x)^2]=2\EE[(F_x-F_x^G)_+^2]$ and $\EE[\abs{F_x-F^G_x}]=2\EE[(F_x-F_x^G)_+]$. Part~(a) and Jensen's inequality bound the two sums by $2Q_n^2\,\EE\pol{\sum_iV_i^{(2)}(k_{i-1},k_i)}_x$ and $2Q_n\,\EE\pol{\sum_iV_i^{(1)}(k_{i-1},k_i)}_x$, respectively. Since $(V-\abs{j-k}^2)_+\le V^2/\abs{j-k}^2$ for $j\ne k$, part~(c) shows that the rescaled arrays $cV_i^{(q)}$ satisfy the hypothesis of~\eqref{eq:chainV} for a sufficiently small constant $c>0$.
+(d) By exchangeability of $(\xi,\xi^G)$, we have $\EE[(F_x-F^G_x)^2]=2\EE[(F_x-F_x^G)_+^2]$ and $\EE[\abs{F_x-F^G_x}]=2\EE[(F_x-F_x^G)_+]$. Part~(a) and Jensen's inequality bound the two sums by $2Q_n^2\,\EE[\pol{\sum_iV_i^{(2)}(k_{i-1},k_i)}_x]$ and $2Q_n\,\EE[\pol{\sum_iV_i^{(1)}(k_{i-1},k_i)}_x]$, respectively. Since $(V-\abs{j-k}^2)_+\le V^2/\abs{j-k}^2$ for $j\ne k$, part~(c) shows that the rescaled arrays $cV_i^{(q)}$ satisfy the hypothesis of~\eqref{eq:chainV} for a sufficiently small constant $c>0$.
 \end{proof}
 
 \subsection{Variables with finitely many values}
@@ -1517,13 +1516,13 @@ Let $\xi^G$ denote the environment resampled inside $G$ conditionally on $X_G$. 
 \end{lemma}
 
 \begin{proof}
-Treat $\sigma$ as a random vector uniformly distributed on $\{0,\dots,L-1\}^{dK}$, independent of $\xi$. Just as in the proof of Lemma~\ref{lem:influence}~(d), the left-hand side is bounded by $2Q_n^2\,\EE\pol{\sum_iV_i^{(2)}(k_{i-1},k_i)}_x$. Applying~\eqref{eq:chainV} to the rescaled arrays $V_i^{(2)}/\eta$, it suffices to show that for every $\eta\in\mathopen]0,1]$ and all $L\ge L_1(\eta)$,
+Treat $\sigma$ as a random vector uniformly distributed on $\{0,\dots,L-1\}^{dK}$, independent of $\xi$. Just as in the proof of Lemma~\ref{lem:influence}~(d), the left-hand side is bounded by $2Q_n^2\,\EE[\pol{\sum_iV_i^{(2)}(k_{i-1},k_i)}_x]$. Applying~\eqref{eq:chainV} to the rescaled arrays $V_i^{(2)}/\eta$, it suffices to show that for every $\eta\in\mathopen]0,1]$ and all $L\ge L_1(\eta)$,
 \begin{equation}\label{eq:smallV}
 \EE\Big[\big(V_i^{(2)}(j,k)-\eta\abs{j-k}^2\big)_+^{4(d+1)}\Big]^{1/(4(d+1))}\le\eta\qquad\text{for all }j,k\in\Z^d .
 \end{equation}
 For $j\ne k$, we have $(V-\eta\abs{j-k}^2)_+\le V^3/(\eta\abs{j-k}^2)^2$, so Lemma~\ref{lem:influence}~(c) bounds the left-hand side of~\eqref{eq:smallV} by $C/(\eta^2\abs{j-k})$, which is at most $\eta$ whenever $\abs{j-k}\ge C\eta^{-3}$.
 
-Assume now that $\abs{j-k}<C\eta^{-3}$, and let $\mathcal F$ be the event that the segment $[j,k]$ lies inside a cube $o+[0,L]^d$ ($o\in\sigma_i+L\Z^d$) at distance at least $2\sqrt L$ from its complement. Then $\PP(\mathcal F^c)\le C(1+\abs{j-k}+\sqrt L)/L$, so by Lemma~\ref{lem:influence}~(c) and H\"older's inequality, the contribution of $\mathcal F^c$ to~\eqref{eq:smallV} vanishes as $L\to\infty$. On $\mathcal F$, denote by $G_0$ the block containing $[j,k]$. Every other block $G\ne G_0$ satisfies $\dist_G(j,k)\ge2\sqrt L$, so Lemma~\ref{lem:influence}~(b) and the block count from the proof of~(c) ensure that the sum of the $L^{4(d+1)}$ norms of $\Delta_G(j,k)^2$ over $G\ne G_0$ tends to zero as $L\to\infty$. Furthermore, $I(j)\cup I(k)\subset G_0^\circ$ on $\mathcal F$, and $X_{G_0}$ takes the same value for $\xi$ and $\xi^{G_0}$. Consequently,
+Assume now that $\abs{j-k}<C\eta^{-3}$, and let $\mathcal F$ be the event that the segment $[j,k]$ lies inside a cube $o+[0,L]^d$ ($o\in\sigma_i+L\Z^d$) at distance at least $2\sqrt L$ from its complement. Then $\PP(\mathcal F^c)\le C(1+\abs{j-k}+\sqrt L)/L$, so by Lemma~\ref{lem:influence}~(c) and H\"older's inequality, the contribution of $\mathcal F^c$ to~\eqref{eq:smallV} vanishes as $L\to+\infty$. On $\mathcal F$, denote by $G_0$ the block containing $[j,k]$. Every other block $G\ne G_0$ satisfies $\dist_G(j,k)\ge2\sqrt L$, so Lemma~\ref{lem:influence}~(b) and the block count from the proof of~(c) ensure that the sum of the $L^{4(d+1)}$ norms of $\Delta_G(j,k)^2$ over $G\ne G_0$ tends to zero as $L\to+\infty$. Furthermore, $I(j)\cup I(k)\subset G_0^\circ$ on $\mathcal F$, and $X_{G_0}$ takes the same value for $\xi$ and $\xi^{G_0}$. Consequently,
 \[
 \Delta_{G_0}(j,k)\le\sup_{u,v\in G_0^\circ}\Bigabs{\frac{A_{(i)}(u,v)}{Q_n}-X_{G_0}(u,v)}+\sup_{u,v\in G_0^\circ}\Bigabs{\frac{A^{G_0}_{(i)}(u,v)}{Q_n}-X_{G_0}(u,v)},
 \]
@@ -1552,25 +1551,25 @@ Let $\mathcal X$ be the $\sigma$-algebra generated by all discrete block summari
 \]
 where $\xi^G$ is resampled given $X_G$. Averaging over $\sigma$ and applying Lemma~\ref{lem:condvar} gives~(a).
 
-(b) Now let $\xi^G|_G$ be an independent copy of $\xi|_G$ (unconditional resampling), and let $\EE_G$ denote expectation with respect to $X_G$ alone. Then $f-\EE_Gf=\EE[\overline F-\overline F^G\mid\mathcal X]$. By Jensen's inequality and Lemma~\ref{lem:influence}~(d),
+(b) Now let $\xi^G|_G$ be an independent copy of $\xi|_G$ (unconditional resampling), and let $\EE_G$ denote expectation with respect to $X_G$ alone. Then $f-\EE_G[f]=\EE[\overline F-\overline F^G\mid\mathcal X]$. By Jensen's inequality and Lemma~\ref{lem:influence}~(d),
 \begin{equation}\label{eq:br1}
-\sum_{G\in\mathcal G}\EE[(f-\EE_Gf)^2]\le CKQ_n^2 .
+\sum_{G\in\mathcal G}\EE[(f-\EE_G[f])^2]\le CKQ_n^2 .
 \end{equation}
 On the other hand, exchangeability and Lemma~\ref{lem:influence}~(a) imply
 \[
-\EE[\abs{f-\EE_Gf}]\le2Q_n\,a_G,\qquad a_G\defeq\frac1{m_*}\sum_{m=0}^{m_*-1}\EE\bigpol{\Delta_G(k_{i-1},k_i)}_{mL\ell e_1},\qquad G\in\mathcal G_i .
+\EE[\abs{f-\EE_G[f]}]\le2Q_n\,a_G,\qquad a_G\defeq\frac1{m_*}\sum_{m=0}^{m_*-1}\EE\big[\bigpol{\Delta_G(k_{i-1},k_i)}_{mL\ell e_1}\big],\qquad G\in\mathcal G_i .
 \]
-As in Lemma~\ref{lem:influence}~(d), we have $\sum_{G\in\mathcal G}a_G\le CK$. To bound each individual $a_G$, note that translation by $-mL\ell e_1$ maps blocks to blocks and cubes $I(j)$ to cubes, so by spatial translation invariance the $m$-th term in $a_G$ equals $\EE\pol{\Delta_{G-mL\ell e_1}(k_{i-1},k_i)}_0$. Since the shifted blocks $G-mL\ell e_1$ are pairwise distinct across $m$,
+As in Lemma~\ref{lem:influence}~(d), we have $\sum_{G\in\mathcal G}a_G\le CK$. To bound each individual $a_G$, note that translation by $-mL\ell e_1$ maps blocks to blocks and cubes $I(j)$ to cubes, so by spatial translation invariance the $m$-th term in $a_G$ equals $\EE[\pol{\Delta_{G-mL\ell e_1}(k_{i-1},k_i)}_0]$. Since the shifted blocks $G-mL\ell e_1$ are pairwise distinct across $m$,
 \[
-a_G\le\frac1{m_*}\,\EE\bigpol{V_i^{(1)}(k_{i-1},k_i)}_0 .
+a_G\le\frac1{m_*}\,\EE\big[\bigpol{V_i^{(1)}(k_{i-1},k_i)}_0\big] .
 \]
 Set $W_i(j,k)\defeq V_i^{(1)}(j,k)/(1+\abs{j-k})$. By Lemma~\ref{lem:influence}~(c), all moments of $W_i(j,k)$ are uniformly bounded, so~\eqref{eq:chainV} applies to the rescaled arrays $cW_i^{24}$ for a small constant $c>0$. Applying H\"older's inequality (since $1/24+1/2<1$) together with~\eqref{eq:chainA} gives
 \[
-\EE\bigpol{V_i^{(1)}(k_{i-1},k_i)}_0\le\big(\EE\pol{W_i(k_{i-1},k_i)^{24}}_0\big)^{1/24}\big(\EE\pol{(1+\abs{k_i-k_{i-1}})^2}_0\big)^{1/2}\le CK^{1/24+1/2}.
+\EE\big[\bigpol{V_i^{(1)}(k_{i-1},k_i)}_0\big]\le\big(\EE[\pol{W_i(k_{i-1},k_i)^{24}}_0]\big)^{1/24}\big(\EE[\pol{(1+\abs{k_i-k_{i-1}})^2}_0]\big)^{1/2}\le CK^{1/24+1/2}.
 \]
 Since $m_*\ge K^{2/3}$, this gives $a_G\le CK^{-1/8}$ uniformly in $G$, and therefore
 \begin{equation}\label{eq:br2}
-\sum_{G\in\mathcal G}\EE[\abs{f-\EE_Gf}]^2\le4Q_n^2\max_Ga_G\sum_Ga_G\le CK^{-1/8}KQ_n^2 .
+\sum_{G\in\mathcal G}\EE[\abs{f-\EE_G[f]}]^2\le4Q_n^2\max_Ga_G\sum_Ga_G\le CK^{-1/8}KQ_n^2 .
 \end{equation}
 Combining~\eqref{eq:br1} and~\eqref{eq:br2} in Lemma~\ref{lem:br} with $\beta=\beta_L$ yields
 \[
@@ -1588,7 +1587,7 @@ Since $\overline F$ does not depend on $\sigma$, averaging the variance decompos
 \[
 \Var[\overline F]\le\Big(\delta_L+K^{-1/16}+\frac C{\beta_L\log K}\Big)KQ_n^2 .
 \]
-Choose $L=L(K)$ to be the largest integer in $[L_0,K^{1/24}]$ satisfying $\beta_L\ge(\log K)^{-1/2}$; this choice exists for large $K$ and satisfies $L(K)\to\infty$ as $K\to\infty$. Since $n\le t/K$, we have $KQ_n^2\le K^{2/K}Q_t^2\le CQ_t^2$, whence $\Var[\overline F]\le\delta_KQ_t^2$.
+Choose $L=L(K)$ to be the largest integer in $[L_0,K^{1/24}]$ satisfying $\beta_L\ge(\log K)^{-1/2}$; this choice exists for large $K$ and satisfies $L(K)\to+\infty$ as $K\to+\infty$. Since $n\le t/K$, we have $KQ_n^2\le K^{2/K}Q_t^2\le CQ_t^2$, whence $\Var[\overline F]\le\delta_KQ_t^2$.
 
 Finally, we compare $\overline F$ with $F_0=A_t$. The maximum endpoint shift satisfies
 \[
@@ -1599,7 +1598,7 @@ Applying Lemma~\ref{lem:cont} at scale $t$ with $p=2$ gives $\EE[(\overline F-F_
 
 \section{The mean and the end of the induction}\label{sec:mean}
 
-To close the induction step (Proposition~\ref{prop:step}), it remains to turn the variance contraction $\Var[A_t]\le\delta_KQ_t^2$ into two bounds: first, a matching estimate on the deterministic mean gap $0\le-\EE[A_t]\le\delta_KQ_t$ (Lemma~\ref{lem:mean}), obtained by comparing $A_{Mt}$ against a sum of $M$ slab free energies via the Gibbs variational principle and sending $M\to\infty$; second, an upgrade from small $L^2$ variance to the halved exponential-moment bound $\abs{A_N}\le O_1(Q_N/2)$, achieved by interpolating the variance bound against the uniform exponential moment~\eqref{eq:expmom}.
+To close the induction step (Proposition~\ref{prop:step}), it remains to turn the variance contraction $\Var[A_t]\le\delta_KQ_t^2$ into two bounds: first, a matching estimate on the deterministic mean gap $0\le-\EE[A_t]\le\delta_KQ_t$ (Lemma~\ref{lem:mean}), obtained by comparing $A_{Mt}$ against a sum of $M$ slab free energies via the Gibbs variational principle and sending $M\to+\infty$; second, an upgrade from small $L^2$ variance to the halved exponential-moment bound $\abs{A_N}\le O_1(Q_N/2)$, achieved by interpolating the variance bound against the uniform exponential moment~\eqref{eq:expmom}.
 
 \begin{lemma}\label{lem:mean}
 If $K$ is large (depending on $d$ and $B$) and $N$ is large (depending on $K$), then~\eqref{eq:IH} implies $0\le-\EE[A_t]\le\delta_KQ_t$ for all integers $t\in[N/8,N]$.
@@ -1619,13 +1618,13 @@ A_{Mt}&=\nu\log\br_{0,0}^{Mt,0}\Big[\exp\Big(\frac1\nu\sum_{i=1}^MA\big(t_{i-1},
 &\le\Bigpol{\sum_{i=1}^MA\big(t_{i-1},\gamma(t_{i-1});t_i,\gamma(t_i)\big)}_0\le M\,\EE[A_t]+Q_t\Bigpol{\sum_{i=1}^MU_i(k_{i-1},k_i)}_0 .
 \end{split}
 \]
-Because the arrays $U_i$ are independent across $i$, applying~\eqref{eq:chainV} to $U_i/\delta_K$ yields $\EE[A_{Mt}]\le M\EE[A_t]+C\delta_KMQ_t$ for every $M\ge1$. Dividing by $M$ and letting $M\to\infty$, where $\EE[A_{Mt}]/M\to\lambda t=0$, establishes the lemma.
+Because the arrays $U_i$ are independent across $i$, applying~\eqref{eq:chainV} to $U_i/\delta_K$ yields $\EE[A_{Mt}]\le M\EE[A_t]+C\delta_KMQ_t$ for every $M\ge1$. Dividing by $M$ and letting $M\to+\infty$, where $\EE[A_{Mt}]/M\to\lambda t=0$, establishes the lemma.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:step}]
 Using the elementary inequality $e^x\le1+xe^x$ for $x\ge0$ together with the Cauchy--Schwarz inequality and~\eqref{eq:expmom}, we obtain
 \[
-\EE\exp\Big(\frac{4\abs{A_N-\EE[A_N]}}{Q_N}\Big)\le1+\frac{4\Var[A_N]^{1/2}}{Q_N}\,\EE\Big[\exp\Big(\frac{8\abs{A_N-\EE[A_N]}}{Q_N}\Big)\Big]^{1/2}\le1+C\,\frac{\Var[A_N]^{1/2}}{Q_N}.
+\EE\Big[\exp\Big(\frac{4\abs{A_N-\EE[A_N]}}{Q_N}\Big)\Big]\le1+\frac{4\Var[A_N]^{1/2}}{Q_N}\,\EE\Big[\exp\Big(\frac{8\abs{A_N-\EE[A_N]}}{Q_N}\Big)\Big]^{1/2}\le1+C\,\frac{\Var[A_N]^{1/2}}{Q_N}.
 \]
 By Proposition~\ref{prop:gain} and Lemma~\ref{lem:mean}, we may fix an integer $K\ge10$, depending only on $d$ and $B$, such that for all large $N$ the right-hand side is at most $2$ and $\abs{\EE[A_N]}\le Q_N/8$. Then $\abs{A_N-\EE[A_N]}\le O_1(Q_N/4)$ and $\abs{\EE[A_N]}\le O_1(Q_N/4)$, whence~\eqref{eq:Osum} yields $\abs{A_N}\le O_1(Q_N/2)$.
 \end{proof}
@@ -1641,7 +1640,7 @@ Assume~\eqref{eq:lambda0}. By Theorem~\ref{thm:main}, \eqref{eq:HT} holds for ev
 \[
 \pol\Phi\le\pol\Phi^{q\nu}\le e^{-qA_t}\bigg(\sum_{j:\,\max_i\abs{j_i}\ge\rho/2}\pi(j)^\nu\,e^{\sum_i\mm_i(j_{i-1},j_i)}\bigg)^q .
 \]
-The expectation of the sum is at most $C(t_0)e^{-c(t_0)\rho^2}$, so taking $q$ small and applying the Cauchy--Schwarz inequality yields $\EE\pol\Phi\le C(t_0)e^{-c(t_0)\rho^2}$. Non-integer times are handled exactly as in the proof of Proposition~\ref{prop:transverse}, settling $t\le t_0$. Suppose now that $t$ is large.
+The expectation of the sum is at most $C(t_0)e^{-c(t_0)\rho^2}$, so taking $q$ small and applying the Cauchy--Schwarz inequality yields $\EE[\pol\Phi]\le C(t_0)e^{-c(t_0)\rho^2}$. Non-integer times are handled exactly as in the proof of Proposition~\ref{prop:transverse}, settling $t\le t_0$. Suppose now that $t$ is large.
 
 \emph{Flat initial condition.} Set $Y\defeq\sup_{x\in\R^d}(\abs{A(0,x;t,0)}-\abs x^2/(4t))$. By~\eqref{eq:upper}, $Y\le O_1(CQ_t)$, and therefore
 \[
@@ -1653,13 +1652,13 @@ A_t^{\mathrm{flat}}&\ge-Y+\nu\log\int_{\R^d}g_{\nu t}(x)\,e^{-\abs x^2/(4\nu t)}
 
 \emph{Transverse displacement.} Let $\varrho=\varrho(0,0)$ be the threshold from Proposition~\ref{prop:transverse} for $r=t$, and let $R\defeq\max_{0\le\tau\le t}\abs{\gamma(\tau)-\zeta_{0,0}(\tau)}/\ell_t$. By~\eqref{eq:rho},
 \[
-\pol{R^2}\le\varrho^2+\int_\varrho^\infty2\rho\,e^{-c_0\rho^2Q_t/\nu}\,d\rho\le\varrho^2+C .
+\pol{R^2}\le\varrho^2+\int_\varrho^{+\infty}2\rho\,e^{-c_0\rho^2Q_t/\nu}\,d\rho\le\varrho^2+C .
 \]
-Since $\abs{\zeta_{0,0}}\le\sqrt d\,\ell_t$ and $\varrho\le O_2(C)$, we conclude that $\EE\pol{\max_{0\le\tau\le t}\abs{\gamma(\tau)}^2}\le C\ell_t^2=C\Theta t^{(3-\eps)/2}$.
+Since $\abs{\zeta_{0,0}}\le\sqrt d\,\ell_t$ and $\varrho\le O_2(C)$, we conclude that $\EE[\pol{\max_{0\le\tau\le t}\abs{\gamma(\tau)}^2}]\le C\ell_t^2=C\Theta t^{(3-\eps)/2}$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:zero}]
-Let $A_t^\nu$ denote the free energy at temperature $\nu\in\mathopen]0,1]$ for $H_i(\gamma)=\omega_i(\gamma(i))$, and let $\lambda_\nu$ be its limiting free-energy density. By Theorem~\ref{thm:main} and~\eqref{eq:kick}, the constants $\eps$ and $C$ are independent of $\nu$, and $\abs{\lambda_\nu}\le C$ by Lemma~\ref{lem:crude}. From~\eqref{eq:kick} and the Borel--Cantelli lemma, $\abs{\omega_i(z)}\le C(\omega)\log(2+\abs z)$ for all $z\in\R^d$ and $1\le i\le t$, almost surely. By continuity of the fields $\omega_i$, Laplace's method gives $A_t^\nu\to A_t^0$ almost surely as $\nu\to0$ for every integer $t\ge1$. Extracting a sequence $\nu\to0$ along which $\lambda_\nu$ converges to a limit $\lambda_0\in\R$, Fatou's lemma yields~\eqref{eq:main} for $A_t^0$ with $\lambda_0$ for all $t\ge1$. In particular, $\lambda_0=\lim_{t\to\infty}\EE[A_t^0]/t$.
+Let $A_t^\nu$ denote the free energy at temperature $\nu\in\mathopen]0,1]$ for $H_i(\gamma)=\omega_i(\gamma(i))$, and let $\lambda_\nu$ be its limiting free-energy density. By Theorem~\ref{thm:main} and~\eqref{eq:kick}, the constants $\eps$ and $C$ are independent of $\nu$, and $\abs{\lambda_\nu}\le C$ by Lemma~\ref{lem:crude}. From~\eqref{eq:kick} and the Borel--Cantelli lemma, $\abs{\omega_i(z)}\le C(\omega)\log(2+\abs z)$ for all $z\in\R^d$ and $1\le i\le t$, almost surely. By continuity of the fields $\omega_i$, Laplace's method gives $A_t^\nu\to A_t^0$ almost surely as $\nu\to0$ for every integer $t\ge1$. Extracting a sequence $\nu\to0$ along which $\lambda_\nu$ converges to a limit $\lambda_0\in\R$, Fatou's lemma yields~\eqref{eq:main} for $A_t^0$ with $\lambda_0$ for all $t\ge1$. In particular, $\lambda_0=\lim_{t\to+\infty}\EE[A_t^0]/t$.
 \end{proof}
 
 \section*{Declarations}
@@ -1690,7 +1689,7 @@ S.~Armstrong and A.~Bou-Rabee,
 preprint, arXiv:2610.42124 (2026).
 
 \bibitem{ArmstrongDraft2026}
-S.~Armstrong,
+AI-generated text, not refereed, released by S.~Armstrong,
 \emph{Two sources and the fluctuation scale in planar first-passage percolation},
 research draft, \url{https://github.com/scottnarmstrong/FPP-fluctuations} (December 2026).
 
@@ -1762,7 +1761,7 @@ Combin. Probab. Comput. \textbf{16} (2007), no.~5, 693--712.
 \bibitem{GuKomorowski2022}
 Y.~Gu and T.~Komorowski,
 \emph{Gaussian fluctuations of replica overlap in directed polymers},
-preprint, arXiv:2201.07097 (2022).
+Electron. Commun. Probab. \textbf{27} (2022), 1--12.
 
 \bibitem{GuKomorowski2023}
 Y.~Gu and T.~Komorowski,
@@ -1783,6 +1782,11 @@ Phys. Rev. Lett. \textbf{56} (1986), no.~9, 889--892.
 H.~Kesten,
 \emph{On the speed of convergence in first-passage percolation},
 Ann. Appl. Probab. \textbf{3} (1993), no.~2, 296--338.
+
+\bibitem{KPZHistory2026}
+AI-generated text, unverified,
+\emph{General SPDE update},
+produced with AI agents run by A.~Bou-Rabee, Z.~Yang, and L.~Zhang, version of 15 December 2026, \url{https://github.com/nitromannitol/KPZ-universality-history}.
 
 \bibitem{KolodziejekSorensenZeng2026}
 B.~Ko\l odziejek, E.~Sorensen, and X.~Zeng,

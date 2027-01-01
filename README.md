@@ -103,7 +103,7 @@ A shear preserves area and therefore the law of a homogeneous Poisson cloud. For
 Let $h$ be the solution of the KPZ equation on $\mathbb{R}$ with $h(0,\cdot)=0$ and Gaussian noise that is white in time and smoothed in space by a smooth, compactly supported kernel. Theorem 1.1 of the manuscript gives a constant $C$ that depends only on the viscosity and on the kernel, such that for every $`p\ge 1`$, $`t\ge 2`$, and $`x\in\mathbb{R}`$,
 
 ```math
-\Bigl(\mathbb{E}\bigl|h(t,x)-\mathbb{E}h(t,x)\bigr|^p\Bigr)^{1/p}\le t^{1/3}\,e^{C\sqrt{\log t}+Cp}.
+\Bigl(\mathbb{E}\bigl[\,|h(t,x)-\mathbb{E}[h(t,x)]|^p\,\bigr]\Bigr)^{1/p}\le t^{1/3}\,e^{C\sqrt{\log t}+Cp}.
 ```
 
 With $p=2$ this is the upper bound below. The lower bound holds if the integral of the kernel is not zero.
@@ -132,7 +132,13 @@ For continuous-space polymers in $\mathbb{R}^d$, Assumption 1.3 of the full manu
   </picture>
 </p>
 
-Theorem 1.5 extends the concentration bound to flat initial data and gives a bound on transverse displacement. Corollaries 1.6 and 1.8 apply the result to the KPZ equation with spatially smooth noise and to the inviscid Burgers equation with random kicks, respectively. For the KPZ equation, the best variance bound known before in every dimension was of order $t/\log t$ (Gu and Komorowski, 2022). For first-passage percolation in the plane, Basu, Sidoravicius, and Sly (2026) also proved a power-law bound. The proof uses shear invariance to compare endpoints, then averages over translations in a multiscale induction to reduce the influence of individual noise blocks.
+Theorem 1.5 extends the concentration bound to flat initial data and gives a bound on transverse displacement. Corollaries 1.6 and 1.8 apply the result to the KPZ equation with spatially smooth noise and to the inviscid Burgers equation with random kicks, respectively. For the KPZ equation, the best published variance bound in every dimension was of order $t/\log t$ (Gu and Komorowski, 2022). For first-passage percolation in the plane, Basu, Sidoravicius, and Sly (2026) also proved a power-law bound. The proof uses shear invariance to compare endpoints, then averages over translations in a multiscale induction to reduce the influence of individual noise blocks.
+
+![Time slabs and spatial blocks crossed by three polymers with translated endpoints](assets/slabs-and-blocks.png)
+
+> Figure 5 of the full manuscript, schematic, for $d=1$. Time runs horizontally and is cut into slabs, and each slab is cut into blocks with its own random offset. The colored paths are polymers with translated endpoints. If the noise in the shaded block $G$ is resampled, only the polymers that pass near it change appreciably. After averaging over many translated polymers, each block has little influence.
+
+**Related unverified work.** Two AI-generated projects released in December 2026 claim stronger results in dimension one. An incomplete [draft on the KPZ equation](https://github.com/nitromannitol/KPZ-universality-history), which no person has verified, claims a variance of order $`t^{2/3}`$ without the factor $`e^{C\sqrt{\log t}}`$. A [repository on first-passage percolation](https://github.com/scottnarmstrong/FPP-fluctuations), with its main theorems formalized in Lean, also contains a note on random kicks at zero temperature. The manuscript cites both and does not rely on them. To our knowledge, no earlier power-law bound is known for directed polymers in dimension two or more.
 
 ![Structure of the proofs in the full manuscript](assets/proof-structure.png)
 
@@ -141,6 +147,10 @@ Theorem 1.5 extends the concentration bound to flat initial data and gives a bou
 ![Simulated variance of the KPZ height and reference growth rates](assets/variance-bounds-dimension-one.png)
 
 > Figure 2 of the full manuscript. The circles show simulated values of Var <i>h</i>(<i>t</i>, 0)/<i>t</i> with two standard errors. Three lines show the orders of upper bounds: $t$ (Gaussian concentration), $t/\log t$ (Gu and Komorowski, 2022, for the same equation), and $`t^{2/3}e^{C\sqrt{\log t}}`$ (Theorem 1.1), drawn for the illustrative value $C=1$. The thin line shows the predicted order $`t^{2/3}`$, and the dotted line the order $`t^{2/5}`$ of the lower bound. The constants of the theorems are not computed. For $C=1$ the new bound is below $t/\log t$ only from $t\approx10^{10.6}$ on, so the gain is asymptotic.
+
+![Estimated standard deviation of the free energy in dimensions one, two and three](assets/fluctuations-by-dimension.png)
+
+> Figure 3 of the full manuscript. Estimated standard deviation of the free energy with a free endpoint, for polymers with Gaussian random kicks of standard deviation $a$, on logarithmic axes. Slope $1/2$ (dashed) is diffusive scaling and slope $1/3$ (dotted) is the scale predicted in dimension one. The error bars show one standard error. The simulation uses a periodic box, so the values at the largest times may contain finite-size effects.
 
 ## Reproduce the checks
 
