@@ -10,11 +10,12 @@ authors:
 date-released: "2027-01-01"
 license: Apache-2.0
 repository-code: "https://github.com/AdrienPortier/directed-polymers-fluctuations"
-url: "https://github.com/AdrienPortier/directed-polymers-fluctuations"
+url: "https://doi.org/10.5281/zenodo.25870610"
+doi: "10.5281/zenodo.25870610"
 identifiers:
-  - type: url
-    value: "https://github.com/AdrienPortier/directed-polymers-fluctuations"
-    description: "Repository"
+  - type: doi
+    value: "10.5281/zenodo.25870610"
+    description: "Zenodo record"
 keywords:
   - directed polymers
   - kpz equation
@@ -32,5 +33,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-5975-0419"
   year: 2027
   month: 1
-  url: "https://github.com/AdrienPortier/directed-polymers-fluctuations"
-  notes: "Preprint"
+  doi: "10.5281/zenodo.25870610"
+  url: "https://doi.org/10.5281/zenodo.25870610"
+  notes: "Preprint, Zenodo"
