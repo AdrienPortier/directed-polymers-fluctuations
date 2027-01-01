@@ -183,7 +183,7 @@ latexmk -pdf directed-polymers-fluctuations.tex
 
 ## Use of AI
 
-This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has not checked every step of the proofs. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. No part of the paper has been checked by a human so far. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
 
 ## Citation
 
