@@ -1,9 +1,11 @@
-# Fluctuation bounds for directed polymers and the KPZ equation in every dimension
+# Fluctuation Bounds for Directed Polymers and the KPZ Equation in Every Dimension
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/directed-polymers-fluctuations.pdf)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 The free energy of a directed polymer typically grows linearly with time. How large are its fluctuations around that growth? The full manuscript gives a power-law improvement over the diffusive variance bound $O(t)$ for a class of continuous-space polymers in every dimension. For the one-dimensional KPZ equation with a flat initial condition and spatially smooth noise, it proves that the variance is at most of order $`t^{2/3}`$, the predicted order, up to the factor $`e^{C\sqrt{\log t}}`$, and at least of order $`t^{2/5}`$.
 
@@ -15,16 +17,16 @@ The free energy of a directed polymer typically grows linearly with time. How la
 
 Fix a realization of a smooth, bounded potential $`V(t,x)`$ and an observation point $`(t,x)`$. Let $`B`$ be Brownian motion starting at $`x`$, with variance $`\nu`$ per unit time and generator $`(\nu/2)\partial_{xx}`$. We trace paths backward from the observation point, so $`B_s`$ is the position at physical time $`t-s`$. Along a fixed path, the weight $`w_s`$ accumulates according to the ordinary differential equation
 
-$$
+```math
 \frac{\mathrm{d}w_s}{\mathrm{d}s}=\frac{V(t-s,B_s)}{\nu} w_s,\qquad w_0=1.
-$$
+```
 
 Its terminal value is $`w_t=\exp(H_t/\nu)`$, where $`H_t=\int_0^t V(t-s,B_s)\,\mathrm{d}s`$ is the energy collected along the path. Write $`\mathbb{P}_x`$ for the Brownian path law and $`\mathbb{E}_x`$ for expectation under that law. The partition function $`Z(t,x)`$ and the polymer measure $`\mathbb{Q}_{t,x}`$ are
 
-$$
+```math
 Z(t,x)=\mathbb{E}_x[w_t],\qquad
 \frac{\mathrm{d}\mathbb{Q}_{t,x}}{\mathrm{d}\mathbb{P}_x}=\frac{w_t}{Z(t,x)}.
-$$
+```
 
 The expectation in $`Z`$ is over paths with the environment held fixed. Varying the environment makes $`Z`$ a random field. The energy $`H_t`$ belongs to a single path, while the free energy $`h(t,x)=\nu\log Z(t,x)`$ summarizes the weighted ensemble of paths.
 
@@ -32,21 +34,21 @@ The expectation in $`Z`$ is over paths with the environment held fixed. Varying 
 
 The Feynman–Kac formula identifies $`Z`$ with the bounded solution of the heat equation with potential and flat initial data.
 
-$$
+```math
 \partial_t Z = \frac{\nu}{2}\partial_{xx}Z+\frac{V}{\nu}Z,
 \qquad Z(0,x)=1.
-$$
+```
 
 To see the representation, apply Itô's formula to $`w_s Z(t-s,B_s)`$. Its drift vanishes by the equation. For a bounded solution and bounded $`V`$ on a finite time interval the product is a martingale. Its values at $`s=0`$ and $`s=t`$ give $`Z(t,x)`$ and $`w_t`$, respectively, so taking expectations recovers the partition function.
 
 Now use $`Z=e^{h/\nu}`$. Differentiation gives
 
-$$
+```math
 \frac{\partial_{xx}Z}{Z}
 =\frac{\partial_{xx}h}{\nu}+\frac{(\partial_xh)^2}{\nu^2},
 \qquad
 \partial_t h=\frac{\nu}{2}\partial_{xx}h+\frac12(\partial_xh)^2+V.
-$$
+```
 
 This is the Cole–Hopf relation. The Brownian diffusion term produces both the smoothing term and the squared slope in the equation for the free energy.
 
@@ -152,7 +154,7 @@ Theorem 1.5 extends the concentration bound to flat initial data and gives a bou
 
 > Figure 3 of the full manuscript. Estimated standard deviation of the free energy with a free endpoint, for polymers with Gaussian random kicks of standard deviation $a$, on logarithmic axes. Slope $1/2$ (dashed) is diffusive scaling and slope $1/3$ (dotted) is the scale predicted in dimension one. The error bars show one standard error. The simulation uses a periodic box, so the values at the largest times may contain finite-size effects.
 
-## Reproduce the checks
+## Reproduce the results
 
 | Script | What it does |
 | :--- | :--- |
@@ -172,20 +174,29 @@ for seed in 1 2 3 4 5 6; do python simulate_kpz.py "$seed" "block$seed.npz"; don
 python simulate_kpz.py average block1.npz block2.npz block3.npz block4.npz block5.npz block6.npz
 ```
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf directed-polymers-fluctuations.tex
 ```
 
+## Use of AI
+
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has not checked every step of the proofs. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
+
 ## Citation
 
 ```bibtex
-@misc{portier2026polymers,
-  title  = {Fluctuation bounds for directed polymers and the {KPZ} equation in every dimension},
+@misc{portier2027polymers,
+  title  = {Fluctuation Bounds for Directed Polymers and the {KPZ} Equation in Every Dimension},
   author = {Portier, Adrien},
-  year   = {2026},
-  note   = {Preprint}
+  year   = {2027},
+  note   = {Preprint},
+  url    = {https://github.com/AdrienPortier/directed-polymers-fluctuations}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).

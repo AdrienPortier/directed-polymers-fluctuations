@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "Fluctuation Bounds for Directed Polymers and the KPZ Equation in Every Dimension"
+type: software
+authors:
+  - family-names: Portier
+    given-names: Adrien
+    affiliation: "UCLouvain, Belgium"
+    orcid: "https://orcid.org/0009-0008-5975-0419"
+date-released: "2027-01-01"
+license: Apache-2.0
+repository-code: "https://github.com/AdrienPortier/directed-polymers-fluctuations"
+url: "https://github.com/AdrienPortier/directed-polymers-fluctuations"
+identifiers:
+  - type: url
+    value: "https://github.com/AdrienPortier/directed-polymers-fluctuations"
+    description: "Repository"
+keywords:
+  - directed polymers
+  - kpz equation
+  - stochastic pde
+  - random media
+  - superconcentration
+  - probability
+preferred-citation:
+  type: generic
+  title: "Fluctuation Bounds for Directed Polymers and the KPZ Equation in Every Dimension"
+  authors:
+    - family-names: Portier
+      given-names: Adrien
+      affiliation: "UCLouvain, Belgium"
+      orcid: "https://orcid.org/0009-0008-5975-0419"
+  year: 2027
+  month: 1
+  url: "https://github.com/AdrienPortier/directed-polymers-fluctuations"
+  notes: "Preprint"
